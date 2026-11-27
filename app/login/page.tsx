@@ -9,7 +9,7 @@ import { ArrowLeft, Wallet, Loader2, AlertTriangle } from "lucide-react"
 import WalletModal from "@/components/WalletModal"
 import AccountModal from "@/components/AccountModal"
 import { useAccount } from "@starknet-react/core"
-import toast from "react-hot-toast"
+import { toast } from "sonner";
 import { useAccountDeployment } from "@/hooks/useAccountDeployment"
 import { AuthManager } from "@/lib/auth-utils"
 

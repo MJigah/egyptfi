@@ -77,7 +77,7 @@ import { useRouter } from "next/navigation";
 import { InvoiceService, Invoice } from "@/services/invoiceService";
 import ContractMerchantService from "@/services/contractMerchantService";
 import { PaymentModeIndicator } from "@/components/PaymentModeIndicator";
-import { useWithdrawMerchantCalls } from "@/hooks/useWithdrawMerchantCalls"; // New import
+import { useWithdrawMerchantCalls } from "@/hooks/useWithdrawMerchantCalls";
 import { usePaymaster } from "@/hooks/usePayMaster";
 import { WithdrawalService } from "@/services/WithdrawService";
 import {
@@ -144,7 +144,7 @@ export default function DashboardPage() {
       publicKey: "0xYourCustodialPublicKeyHere", // e.g., platform-managed wallet holding the balance
       encryptedPrivateKey: "YourEncryptedPrivateKeyDataHere", // Securely stored/fetched
     }),
-    []
+    [],
   );
   // const {
   //   transferAsync,
@@ -161,26 +161,26 @@ export default function DashboardPage() {
   const [businessName, setBusinessName] = useState(
     AuthManager.getMerchantInfo()?.businessName ||
       AuthManager.getMerchantInfo()?.businessName ||
-      initialMerchantData.name
+      initialMerchantData.name,
   );
   const [businessLogo, setBusinessLogo] = useState(
-    AuthManager.getMerchantInfo()?.businessLogo || initialMerchantData.logo
+    AuthManager.getMerchantInfo()?.businessLogo || initialMerchantData.logo,
   );
   const [defaultCurrency, setDefaultCurrency] = useState(
-    initialMerchantData.defaultCurrency
+    initialMerchantData.defaultCurrency,
   );
   const [email, setEmail] = useState(
-    AuthManager.getMerchantInfo()?.businessEmail
+    AuthManager.getMerchantInfo()?.businessEmail,
   );
   const [phone, setPhone] = useState(AuthManager.getMerchantInfo()?.phone);
   const [settlementWallet, setSettlementWallet] = useState(
-    AuthManager.getMerchantInfo()?.walletAddress
+    AuthManager.getMerchantInfo()?.walletAddress,
   );
   const [webhookUrl, setWebhookUrl] = useState(
-    AuthManager.getMerchantInfo()?.webhookUrl || initialMerchantData.webhookUrl
+    AuthManager.getMerchantInfo()?.webhookUrl || initialMerchantData.webhookUrl,
   );
   const [merchantwallet, setmerchantwallet] = useState(
-    AuthManager.getMerchantInfo()?.walletAddress || "0x0"
+    AuthManager.getMerchantInfo()?.walletAddress || "0x0",
   );
   // Update states
   const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
@@ -202,7 +202,7 @@ export default function DashboardPage() {
   const [createPaymentCurrency, setCreatePaymentCurrency] = useState("NGN");
   const [createPaymentDescription, setCreatePaymentDescription] = useState("");
   const [authMethod, setAuthMethod] = useState<"wallet" | "google" | null>(
-    null
+    null,
   );
   const [showWalletModal, setShowWalletModal] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
@@ -248,7 +248,7 @@ export default function DashboardPage() {
   // Helper to scale amount to u256 with decimals (adjust DECIMALS if needed, e.g., for USDC)
   const DECIMALS = 6;
   const scaleAmountToUint256 = (
-    amountStr: string
+    amountStr: string,
   ): { low: string; high: string } => {
     const scaled = BigInt(Math.round(Number(amountStr) * 10 ** DECIMALS));
     const u = cairo.uint256(scaled); // Now correctly callable via cairo
@@ -514,7 +514,7 @@ export default function DashboardPage() {
         description: description.trim(),
         chain: "starknet",
         secondary_endpoint:
-        webhookUrl || "https://egyptfi.online/confirm" || undefined,
+          webhookUrl || "https://egyptfi.online/confirm" || undefined,
         email: email.trim(),
         api_key: keys.publicKey,
         wallet_address: merchantInfo.walletAddress,
@@ -579,11 +579,11 @@ export default function DashboardPage() {
 
   const projectedMonthly = useMemo(
     () => (yieldAmount * strategyApy) / 100 / 12,
-    [yieldAmount, strategyApy]
+    [yieldAmount, strategyApy],
   );
   const projectedYearly = useMemo(
     () => (yieldAmount * strategyApy) / 100,
-    [yieldAmount, strategyApy]
+    [yieldAmount, strategyApy],
   );
 
   // Check if branding data has changes
@@ -613,30 +613,23 @@ export default function DashboardPage() {
     return Number(value) / 10 ** decimals;
   };
 
-  // Authentication check commented out for development
+  // Authentication check
   useEffect(() => {
     const checkAuth = async () => {
       setIsCheckingAuth(true);
 
       try {
         const isAuthenticated = await AuthManager.isAuthenticated();
-        console.log("AuthManager.isAuthenticated:", isAuthenticated);
 
         if (!isAuthenticated) {
           const merchant = AuthManager.getMerchantInfo();
           const currentEnv = AuthManager.getCurrentEnvironment();
           const keys = AuthManager.getApiKeys(currentEnv);
-          console.log(merchant);
-          console.log(currentEnv);
-          console.log(keys);
 
           if (merchant && keys) {
-            console.log(
-              "Stored auth data exists but verification failed - token may be expired"
-            );
+            // Stored auth data exists but verification failed: token likely expired
             setIsSessionExpired(true);
           } else {
-            console.log("No stored auth data - redirecting to login");
             router.push("/");
           }
           setIsCheckingAuth(false);
@@ -644,7 +637,6 @@ export default function DashboardPage() {
         }
 
         const merchant = AuthManager.getMerchantInfo();
-        console.log(merchant);
         if (!merchant) {
           toast({
             title: "Authentication required",
@@ -763,9 +755,8 @@ export default function DashboardPage() {
   const refetchMerchantInfo = async () => {
     try {
       const contractService = new ContractMerchantService(provider);
-      const contractMerchant = await contractService.getMerchant(
-        merchantwallet
-      );
+      const contractMerchant =
+        await contractService.getMerchant(merchantwallet);
       console.log("contractMerchant", contractMerchant);
 
       const balance = bigintToNumber(contractMerchant?.merchant?.usdc_balance);
@@ -872,7 +863,7 @@ export default function DashboardPage() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(updates),
-        }
+        },
       );
 
       // const response = await fetch("/api/merchants/profile", {
@@ -1016,10 +1007,9 @@ export default function DashboardPage() {
     } finally {
       setIsUpdatingSettings(false);
     }
-  }; 
+  };
 
   // Handle withdrawal
- 
 
   if (isCheckingAuth) {
     return (
@@ -1093,7 +1083,7 @@ export default function DashboardPage() {
           payment.chain,
           payment.status,
           payment.created_at,
-        ].join(",")
+        ].join(","),
       ),
     ].join("\n");
 
@@ -1103,7 +1093,7 @@ export default function DashboardPage() {
     link.setAttribute("href", url);
     link.setAttribute(
       "download",
-      `payment_history_${new Date().toISOString().split("T")[0]}.csv`
+      `payment_history_${new Date().toISOString().split("T")[0]}.csv`,
     );
     link.style.visibility = "hidden";
     document.body.appendChild(link);
@@ -1420,7 +1410,7 @@ export default function DashboardPage() {
                 <DialogTrigger asChild>
                   <Button
                     className="bg-background text-foreground border-2"
-                    style={{ borderColor: "#d4af37" }}
+                    style={{ borderColor: "var(--primary)" }}
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Create Payment Link
@@ -1437,60 +1427,60 @@ export default function DashboardPage() {
 
                   {!paymentLinkResult ? (
                     // Form view
-                  <div className="space-y-4">
+                    <div className="space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
+                        <div>
                           <Label htmlFor="amount">Amount *</Label>
                           <div className="relative">
-                      <Input
-                        id="amount"
+                            <Input
+                              id="amount"
                               placeholder="Enter amount"
-                        type="number"
+                              type="number"
                               min="0"
                               step="0.01"
-                        value={createPaymentAmount}
+                              value={createPaymentAmount}
                               onChange={(e) =>
                                 setCreatePaymentAmount(e.target.value)
                               }
-                      />
+                            />
                             <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-muted-foreground">
                               {createPaymentCurrency}
                             </span>
-                    </div>
+                          </div>
                         </div>
 
-                    <div>
+                        <div>
                           <Label htmlFor="currency">Currency *</Label>
-                      <Select
-                        value={createPaymentCurrency}
-                        onValueChange={setCreatePaymentCurrency}
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="NGN">
-                            Nigerian Naira (NGN)
-                          </SelectItem>
+                          <Select
+                            value={createPaymentCurrency}
+                            onValueChange={setCreatePaymentCurrency}
+                          >
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="NGN">
+                                Nigerian Naira (NGN)
+                              </SelectItem>
                               <SelectItem value="USD">
                                 US Dollar (USD)
                               </SelectItem>
-                          <SelectItem value="EUR">Euro (EUR)</SelectItem>
-                          <SelectItem value="GBP">
-                            British Pound (GBP)
-                          </SelectItem>
+                              <SelectItem value="EUR">Euro (EUR)</SelectItem>
+                              <SelectItem value="GBP">
+                                British Pound (GBP)
+                              </SelectItem>
                               <SelectItem value="GHS">
                                 Ghanaian Cedi (GHS)
                               </SelectItem>
                               <SelectItem value="KES">
                                 Kenyan Shilling (KES)
                               </SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                            </SelectContent>
+                          </Select>
+                        </div>
                       </div>
 
-                    <div>
+                      <div>
                         <Label htmlFor="email">Customer Email *</Label>
                         <Input
                           id="email"
@@ -1508,16 +1498,16 @@ export default function DashboardPage() {
 
                       <div>
                         <Label htmlFor="description">Description *</Label>
-                      <Textarea
-                        id="description"
+                        <Textarea
+                          id="description"
                           placeholder="e.g., Premium Coffee Blend x2, Monthly Subscription, etc."
-                        value={createPaymentDescription}
-                        onChange={(e) =>
-                          setCreatePaymentDescription(e.target.value)
-                        }
+                          value={createPaymentDescription}
+                          onChange={(e) =>
+                            setCreatePaymentDescription(e.target.value)
+                          }
                           rows={3}
-                      />
-                    </div>
+                        />
+                      </div>
 
                       <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
                         <div className="flex items-start">
@@ -1538,12 +1528,12 @@ export default function DashboardPage() {
                         </div>
                       </div>
 
-                    <Button
+                      <Button
                         onClick={handleCreatePayment}
                         disabled={isCreatingPayment}
-                      className="w-full bg-background text-foreground border-2"
-                      style={{ borderColor: "#d4af37" }}
-                    >
+                        className="w-full bg-background text-foreground border-2"
+                        style={{ borderColor: "var(--primary)" }}
+                      >
                         {isCreatingPayment ? (
                           <>
                             <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -1552,11 +1542,11 @@ export default function DashboardPage() {
                         ) : (
                           <>
                             <Plus className="w-4 h-4 mr-2" />
-                      Create Payment Link
+                            Create Payment Link
                           </>
                         )}
-                    </Button>
-                  </div>
+                      </Button>
+                    </div>
                   ) : (
                     // Result view
                     <div className="space-y-6">
@@ -1593,7 +1583,7 @@ export default function DashboardPage() {
                                 size="icon"
                                 onClick={() =>
                                   copyPaymentLink(
-                                    paymentLinkResult.authorization_url
+                                    paymentLinkResult.authorization_url,
                                   )
                                 }
                               >
@@ -1650,7 +1640,7 @@ export default function DashboardPage() {
                             <div className="mt-2">
                               <p className="text-sm">
                                 {new Date(
-                                  paymentLinkResult.expires_at
+                                  paymentLinkResult.expires_at,
                                 ).toLocaleString()}
                               </p>
                             </div>
@@ -1663,7 +1653,7 @@ export default function DashboardPage() {
                               onClick={() =>
                                 window.open(
                                   paymentLinkResult.authorization_url,
-                                  "_blank"
+                                  "_blank",
                                 )
                               }
                             >
@@ -1675,7 +1665,7 @@ export default function DashboardPage() {
                               className="flex-1"
                               onClick={() =>
                                 copyPaymentLink(
-                                  paymentLinkResult.authorization_url
+                                  paymentLinkResult.authorization_url,
                                 )
                               }
                             >
@@ -1706,7 +1696,7 @@ export default function DashboardPage() {
                             onClick={() =>
                               downloadQRCode(
                                 paymentLinkResult.qr_code,
-                                paymentLinkResult.reference
+                                paymentLinkResult.reference,
                               )
                             }
                           >
@@ -1734,7 +1724,7 @@ export default function DashboardPage() {
                         <Button
                           onClick={handleCloseDialog}
                           className="flex-1 bg-background text-foreground border-2"
-                          style={{ borderColor: "#d4af37" }}
+                          style={{ borderColor: "var(--primary)" }}
                         >
                           Done
                         </Button>
@@ -1771,7 +1761,7 @@ export default function DashboardPage() {
               <Button
                 variant="outline"
                 className="bg-background text-foreground border-2"
-                style={{ borderColor: "#d4af37" }}
+                style={{ borderColor: "var(--primary)" }}
                 onClick={exportToCSV}
               >
                 <Download className="w-4 h-4 mr-2" />
@@ -1870,7 +1860,7 @@ export default function DashboardPage() {
                                     onClick={() =>
                                       copyToClipboard(
                                         payment.secondary_endpoint,
-                                        payment.payment_ref
+                                        payment.payment_ref,
                                       )
                                     }
                                   >
@@ -1891,7 +1881,7 @@ export default function DashboardPage() {
                                       onClick={() =>
                                         copyToClipboard(
                                           payment.tx_hash,
-                                          `tx-${payment.payment_ref}`
+                                          `tx-${payment.payment_ref}`,
                                         )
                                       }
                                     >
@@ -2042,7 +2032,7 @@ export default function DashboardPage() {
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   <Button
                     disabled
-                    style={{ backgroundColor: "#d4af37" }}
+                    style={{ backgroundColor: "var(--primary)" }}
                     className="disabled:opacity-70"
                   >
                     <Lock className="w-4 h-4 mr-2" />
@@ -2209,7 +2199,7 @@ export default function DashboardPage() {
                             onClick={() => fileInputRef.current?.click()}
                             disabled={isUploadingLogo}
                             className="bg-background text-foreground border-2"
-                            style={{ borderColor: "#d4af37" }}
+                            style={{ borderColor: "var(--primary)" }}
                           >
                             <Upload className="w-4 h-4 mr-2" />
                             {logoPreview ? "Change Logo" : "Upload Logo"}
@@ -2220,7 +2210,7 @@ export default function DashboardPage() {
                               onClick={handleRemoveLogo}
                               disabled={isUploadingLogo}
                               className="bg-background text-foreground border-2"
-                              style={{ borderColor: "#d4af37" }}
+                              style={{ borderColor: "var(--primary)" }}
                             >
                               <X className="w-4 h-4" />
                             </Button>
@@ -2285,16 +2275,16 @@ export default function DashboardPage() {
                         {defaultCurrency === "NGN"
                           ? "₦"
                           : defaultCurrency === "USD"
-                          ? "$"
-                          : defaultCurrency === "EUR"
-                          ? "€"
-                          : defaultCurrency === "GBP"
-                          ? "£"
-                          : defaultCurrency === "GHS"
-                          ? "GH₵"
-                          : defaultCurrency === "KES"
-                          ? "KSh"
-                          : ""}
+                            ? "$"
+                            : defaultCurrency === "EUR"
+                              ? "€"
+                              : defaultCurrency === "GBP"
+                                ? "£"
+                                : defaultCurrency === "GHS"
+                                  ? "GH₵"
+                                  : defaultCurrency === "KES"
+                                    ? "KSh"
+                                    : ""}
                         5,000
                       </p>
                       <p className="text-sm text-muted-foreground">
@@ -2313,7 +2303,7 @@ export default function DashboardPage() {
                       isUploadingLogo
                     }
                     className="flex-1 bg-background text-foreground border-2"
-                    style={{ borderColor: "#d4af37" }}
+                    style={{ borderColor: "var(--primary)" }}
                   >
                     {isUpdatingProfile ? (
                       <>
@@ -2338,7 +2328,7 @@ export default function DashboardPage() {
                       }}
                       disabled={isUpdatingProfile}
                       className="bg-background text-foreground border-2"
-                      style={{ borderColor: "#d4af37" }}
+                      style={{ borderColor: "var(--primary)" }}
                     >
                       Reset
                     </Button>
@@ -2467,7 +2457,7 @@ export default function DashboardPage() {
                     onClick={handleUpdateSettings}
                     disabled={!hasSettingsChanges || isUpdatingSettings}
                     className="flex-1 bg-background text-foreground border-2"
-                    style={{ borderColor: "#d4af37" }}
+                    style={{ borderColor: "var(--primary)" }}
                   >
                     {isUpdatingSettings ? (
                       <>
@@ -2489,7 +2479,7 @@ export default function DashboardPage() {
                       }}
                       disabled={isUpdatingSettings}
                       className="bg-background text-foreground border-2"
-                      style={{ borderColor: "#d4af37" }}
+                      style={{ borderColor: "var(--primary)" }}
                     >
                       Reset
                     </Button>
@@ -2603,7 +2593,7 @@ export default function DashboardPage() {
                     router.push("/kyc?type=individual");
                   }}
                   className="w-full h-auto p-6 flex flex-col items-center space-y-3 bg-background text-foreground border-2 hover:bg-muted/50"
-                  style={{ borderColor: "#d4af37" }}
+                  style={{ borderColor: "var(--primary)" }}
                   variant="outline"
                 >
                   <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
@@ -2623,7 +2613,7 @@ export default function DashboardPage() {
                     router.push("/kyc?type=business");
                   }}
                   className="w-full h-auto p-6 flex flex-col items-center space-y-3 bg-background text-foreground border-2 hover:bg-muted/50"
-                  style={{ borderColor: "#d4af37" }}
+                  style={{ borderColor: "var(--primary)" }}
                   variant="outline"
                 >
                   <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">

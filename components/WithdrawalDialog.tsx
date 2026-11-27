@@ -126,7 +126,7 @@
 //       <DialogTrigger asChild>
 //         <Button
 //           className="w-full mt-4 bg-background text-foreground border-2"
-//           style={{ borderColor: "#d4af37" }}
+//           style={{ borderColor: "var(--primary)" }}
 //         >
 //           <ArrowDownToLine className="w-4 h-4 mr-2" />
 //           Withdraw USDC
@@ -370,7 +370,7 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
       <DialogTrigger asChild>
         <Button
           className="bg-background text-foreground border-2"
-          style={{ borderColor: "#d4af37" }}
+          style={{ borderColor: "var(--primary)" }}
         >
           Withdraw USDC
         </Button>
@@ -433,7 +433,7 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
               onClick={() => setCustomSettlementAddress(settlementWallet || "")}
               disabled={isWalletLoading || isWithdrawing || isTransferLoading}
               className="mt-2 bg-background text-foreground border-2"
-              style={{ borderColor: "#d4af37" }}
+              style={{ borderColor: "var(--primary)" }}
             >
               Use Default Address
             </Button> */}
@@ -449,7 +449,7 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
               !isValidStarknetAddress(customSettlementAddress)
             }
             className="bg-background text-foreground border-2"
-            style={{ borderColor: "#d4af37" }}
+            style={{ borderColor: "var(--primary)" }}
           >
             {isWalletLoading || isWithdrawing || isTransferLoading ? (
               <>
