@@ -24,12 +24,14 @@ The UI should feel **animated, responsive and reassuring**. Money is moving, so 
 ## Rules (read the relevant file before working)
 - `.claude/rules/architecture.md` — folders, naming, data fetching, dependencies
 - `.claude/rules/ui-motion.md` — motion kit, states, tokens, accessibility, responsive
+- `.claude/rules/design-principles.md` — hierarchy, composition, balance, spacing, theme; read before **any** visual change, including small tweaks
 - `.claude/rules/3d-elements.md` — hero physics, footer wordmark, .glb sourcing/budgets; read before any 3D work
 - `.claude/rules/workflow.md` — how to patch, add a feature, refactor, commit, and what "done" means
 - `.claude/rules/security-hygiene.md` — frontend security and logging
 - `.claude/BACKLOG.md` — prioritised known issues; pick work from here and update it when items are done
 
 ## Working agreement
+- **Every UI change, however small, goes through the design step in `design-principles.md`:** research the existing pattern and convention first, then say which principle drove the choice.
 - For anything beyond a small fix, state the plan (states, motion, a11y, responsive) before coding.
 - Prefer the smallest change that solves the problem. Refactor only the surface you are touching, in a separate commit.
 - Verify in the browser (mobile and desktop widths, light and dark) before calling UI work done. If you cannot, say so.
