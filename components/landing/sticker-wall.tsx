@@ -2,10 +2,24 @@
 
 import { useEffect, useRef } from "react"
 import { useReducedMotion } from "framer-motion"
-import { loadImages, loadMatter, startPhysics, startStatic } from "@/components/landing/sticker-engine"
+import {
+  heroScene,
+  loadImages,
+  loadMatter,
+  startPhysics,
+  startStatic,
+  type StickerScene,
+} from "@/components/landing/sticker-engine"
+import { getPerformanceTier } from "@/lib/performance-tier"
 import { cn } from "@/lib/utils"
 
-export function StickerWall({ className }: { className?: string }) {
+interface StickerWallProps {
+  className?: string
+  /** Art and sizing. Pass a module-level constant so the effect does not restart. */
+  scene?: StickerScene
+}
+
+export function StickerWall({ className, scene = heroScene }: StickerWallProps) {
   const reduceMotion = useReducedMotion()
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -16,19 +30,18 @@ export function StickerWall({ className }: { className?: string }) {
     const ctx = canvas?.getContext("2d")
     if (!container || !canvas || !ctx) return
 
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    const lowPower =
-      reduceMotion === true || connection?.saveData === true || (navigator.hardwareConcurrency ?? 4) <= 2
+    const tier = getPerformanceTier()
+    const lowPower = reduceMotion === true || tier === "low"
 
     let disposed = false
     let cleanup = () => {}
 
-    Promise.all([lowPower ? null : loadMatter(), loadImages()])
+    Promise.all([lowPower ? null : loadMatter(), loadImages(scene.assets)])
       .then(([matter, images]) => {
         if (disposed) return
         cleanup = matter
-          ? startPhysics(matter, images, canvas, container, ctx)
-          : startStatic(images, canvas, container, ctx)
+          ? startPhysics(matter, images, canvas, container, ctx, scene, tier === "mid" ? "mid" : "high")
+          : startStatic(images, canvas, container, ctx, scene)
       })
       .catch(() => {
         // Decorative: if an image or the physics library fails to load, the hero stays empty.
@@ -38,7 +51,7 @@ export function StickerWall({ className }: { className?: string }) {
       disposed = true
       cleanup()
     }
-  }, [reduceMotion])
+  }, [reduceMotion, scene])
 
   return (
     <div ref={containerRef} aria-hidden className={cn("overflow-hidden", className)}>

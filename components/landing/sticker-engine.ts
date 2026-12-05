@@ -1,10 +1,64 @@
 import type Matter from "matter-js"
-import { stickerAssets } from "@/components/landing/sticker-assets"
+import { stickerAssets, type StickerAsset } from "@/components/landing/sticker-assets"
+import { markDegraded } from "@/lib/performance-tier"
+
+/**
+ * What the engine draws and how big. Defaults reproduce the landing hero; other surfaces
+ * (for example the auth pages) pass their own art and sizing instead of a second engine.
+ */
+export interface StickerScene {
+  assets: StickerAsset[]
+  /** Copies of the full set to drop. Defaults to 1 below 640px wide and 2 above. */
+  copies?: number
+  /** Sticker size as a fraction of the container width, clamped to [minSize, maxSize] px. */
+  sizeRatio?: number
+  minSize?: number
+  maxSize?: number
+}
+
+/** Figma hero: one set of 11, about 187px each on the 1440px frame. */
+export const heroScene: StickerScene = { assets: stickerAssets, copies: 1, sizeRatio: 0.13, maxSize: 200 }
 
 const STEP = 1000 / 60
 const TAP_MAX_MOVE = 6
 const TAP_MAX_MS = 300
 const THROW_POWER = 0.9
+/** Sticker and floor springiness (was 0.45 and 0.05): stickers visibly rebound before settling. */
+const BOUNCE = 0.72
+const FLOOR_BOUNCE = 0.35
+
+/** Physics quality. "mid" trades pixel ratio and solver passes for frame rate on weaker laptops. */
+export type StickerQuality = "mid" | "high"
+const QUALITY = {
+  high: { maxDpr: 2, positionIterations: 8, velocityIterations: 6 },
+  mid: { maxDpr: 1.5, positionIterations: 5, velocityIterations: 4 },
+} as const
+/** Last-resort solver settings used once the frame governor sees sustained slow frames. */
+const MINIMAL_ITERATIONS = { positionIterations: 3, velocityIterations: 2 }
+/** Longest settle fast-forward, in 60Hz steps (6s of simulated time). */
+const MAX_FAST_FORWARD_STEPS = 360
+
+/** Frame-time governor: ignores warm-up and hidden-tab gaps, then reports each window of mostly slow frames (under ~30fps). */
+const WARMUP_FRAMES = 20
+const WINDOW_FRAMES = 40
+const SLOW_FRAME_MS = 34
+const HIDDEN_GAP_MS = 250
+
+function createFrameGovernor(onJank: () => void) {
+  let seen = 0
+  let frames = 0
+  let slow = 0
+  return (delta: number) => {
+    if (delta > HIDDEN_GAP_MS || ++seen <= WARMUP_FRAMES) return
+    frames++
+    if (delta > SLOW_FRAME_MS) slow++
+    if (frames < WINDOW_FRAMES) return
+    const janky = slow / frames > 0.5
+    frames = 0
+    slow = 0
+    if (janky) onJank()
+  }
+}
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min)
 
@@ -25,9 +79,9 @@ export async function loadMatter(): Promise<typeof Matter> {
   return mod.default ?? mod
 }
 
-export function loadImages(): Promise<HTMLImageElement[]> {
+export function loadImages(assets: StickerAsset[] = stickerAssets): Promise<HTMLImageElement[]> {
   return Promise.all(
-    stickerAssets.map(
+    assets.map(
       (asset) =>
         new Promise<HTMLImageElement>((resolve, reject) => {
           const img = new Image()
@@ -40,12 +94,18 @@ export function loadImages(): Promise<HTMLImageElement[]> {
   )
 }
 
-const stickerBase = (width: number) => Math.min(190, Math.max(84, width * 0.12))
+const stickerBase = (width: number, scene: StickerScene) =>
+  Math.min(scene.maxSize ?? 190, Math.max(scene.minSize ?? 84, width * (scene.sizeRatio ?? 0.12)))
 
-function spriteSize(index: number, size: number) {
-  const { width, height } = stickerAssets[index]
+function spriteSize(assets: StickerAsset[], index: number, size: number) {
+  const { width, height, hit } = assets[index]
   const k = size / Math.max(width, height)
-  return { w: width * k, h: height * k }
+  return {
+    w: width * k,
+    h: height * k,
+    hitW: (hit?.width ?? width) * k,
+    hitH: (hit?.height ?? height) * k,
+  }
 }
 
 function drawSticker(
@@ -64,8 +124,8 @@ function drawSticker(
   ctx.restore()
 }
 
-function sizeCanvas(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, box: DOMRect) {
-  const dpr = Math.min(2, window.devicePixelRatio || 1)
+function sizeCanvas(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, box: DOMRect, maxDpr = 2) {
+  const dpr = Math.min(maxDpr, window.devicePixelRatio || 1)
   canvas.width = Math.floor(Math.max(1, box.width) * dpr)
   canvas.height = Math.floor(Math.max(1, box.height) * dpr)
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -77,13 +137,14 @@ export function startStatic(
   canvas: HTMLCanvasElement,
   container: HTMLElement,
   ctx: CanvasRenderingContext2D,
+  scene: StickerScene = heroScene,
 ) {
   const render = () => {
     const box = container.getBoundingClientRect()
-    sizeCanvas(canvas, ctx, box)
-    const base = stickerBase(box.width)
+    sizeCanvas(canvas, ctx, box, 1.5)
+    const base = stickerBase(box.width, scene)
     images.forEach((img, i) => {
-      const { w, h } = spriteSize(i, base * (0.95 + ((i * 7) % 5) * 0.06))
+      const { w, h } = spriteSize(scene.assets, i, base)
       const x = ((i + 0.5) / images.length) * box.width
       const y = box.height - h / 2 - (i % 2) * h * 0.35
       drawSticker(ctx, img, x, y, (((i * 5) % 7) - 3) * 0.07, w, h)
@@ -107,9 +168,13 @@ export function startPhysics(
   canvas: HTMLCanvasElement,
   container: HTMLElement,
   ctx: CanvasRenderingContext2D,
+  scene: StickerScene = heroScene,
+  quality: StickerQuality = "high",
 ) {
+  const { assets } = scene
   const { Engine, Bodies, Body, Composite, Constraint, Query, Sleeping } = M
-  const engine = Engine.create({ enableSleeping: true, positionIterations: 8, velocityIterations: 6 })
+  const { maxDpr, positionIterations, velocityIterations } = QUALITY[quality]
+  const engine = Engine.create({ enableSleeping: true, positionIterations, velocityIterations })
   engine.gravity.y = 1
 
   const stickers: Sticker[] = []
@@ -129,7 +194,7 @@ export function startPhysics(
   const buildWalls = () => {
     Composite.remove(engine.world, walls)
     const t = 200
-    const opts = { isStatic: true, friction: 0.9, restitution: 0.05 }
+    const opts = { isStatic: true, friction: 0.9, restitution: FLOOR_BOUNCE }
     walls = [
       Bodies.rectangle(width / 2, height + t / 2, width * 3, t, opts),
       Bodies.rectangle(-t / 2, 0, t, height * 6, opts),
@@ -139,17 +204,18 @@ export function startPhysics(
   }
 
   const spawn = () => {
-    const base = stickerBase(width)
-    const count = width < 640 ? images.length : images.length * 2
+    const base = stickerBase(width, scene)
+    const copies = scene.copies ?? (width < 640 ? 1 : 2)
+    const count = images.length * copies
     const order = Array.from({ length: count }, (_, i) => i).sort(() => Math.random() - 0.5)
     for (let i = 0; i < count; i++) {
       const idx = i % images.length
-      const size = base * rand(0.85, 1.2)
-      const { w, h } = spriteSize(idx, size)
+      const size = base
+      const { w, h, hitW, hitH } = spriteSize(assets, idx, size)
       const x = ((i + 0.5) / count) * width + rand(-width * 0.04, width * 0.04)
       const y = -size * 0.6 - order[i] * size * 0.7 - rand(0, 120)
       const opts = {
-        restitution: 0.45,
+        restitution: BOUNCE,
         friction: 0.25,
         frictionAir: 0.012,
         slop: 0.05,
@@ -157,11 +223,11 @@ export function startPhysics(
         angle: rand(-0.6, 0.6),
       }
       const body =
-        stickerAssets[idx].shape === "circle"
-          ? Bodies.circle(x, y, (Math.min(w, h) / 2) * 0.96, opts)
-          : Bodies.rectangle(x, y, w * 0.86, h * 0.86, {
+        assets[idx].shape === "circle"
+          ? Bodies.circle(x, y, (Math.min(hitW, hitH) / 2) * 0.96, opts)
+          : Bodies.rectangle(x, y, hitW * 0.86, hitH * 0.86, {
               ...opts,
-              chamfer: { radius: Math.min(w, h) * 0.12 },
+              chamfer: { radius: Math.min(hitW, hitH) * 0.12 },
             })
       stickers.push({ body, img: images[idx], w, h })
     }
@@ -175,9 +241,29 @@ export function startPhysics(
 
   const settled = () => !grab && stickers.every((s) => s.body.isSleeping)
 
+  /** Runs the sim ahead off-screen until everything rests, so a struggling machine never watches the fall. */
+  const fastForward = () => {
+    for (let i = 0; i < MAX_FAST_FORWARD_STEPS && !stickers.every((s) => s.body.isSleeping); i++) {
+      Engine.update(engine, STEP)
+    }
+  }
+
+  let jankStage = 0
+  const onJank = () => {
+    if (jankStage === 0) {
+      Object.assign(engine, MINIMAL_ITERATIONS)
+      jankStage = 1
+    } else if (!grab) {
+      fastForward()
+      markDegraded()
+    }
+  }
+  const sampleFrame = createFrameGovernor(onJank)
+
   const tick = (now: number) => {
     raf = 0
     if (!visible) return
+    sampleFrame(now - last)
     acc += Math.min(now - last, 34)
     last = now
     while (acc >= STEP) {
@@ -198,7 +284,7 @@ export function startPhysics(
     const box = container.getBoundingClientRect()
     width = Math.max(1, box.width)
     height = Math.max(1, box.height)
-    sizeCanvas(canvas, ctx, box)
+    sizeCanvas(canvas, ctx, box, maxDpr)
     buildWalls()
     for (const s of stickers) {
       const { x, y } = s.body.position
@@ -275,7 +361,7 @@ export function startPhysics(
       if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId)
       canvas.style.cursor = e.pointerType === "mouse" && bodyAt(p) ? "grab" : "default"
     } else if (wasTap && press && !press.hit) {
-      const radius = stickerBase(width) * 3.2
+      const radius = stickerBase(width, scene) * 3.2
       for (const s of stickers) {
         const dx = s.body.position.x - p.x
         const dy = s.body.position.y - p.y
