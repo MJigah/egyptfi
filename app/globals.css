@@ -20,7 +20,7 @@
   --secondary: #f4f4f4;
   --secondary-foreground: #252525;
   --muted: #f8f8f8;
-  --muted-foreground: #66625f;
+  --muted-foreground: #7c7b7b; /* Figma body copy: card and step descriptions */
   --accent: #f1f1f1;
   --accent-foreground: #1a1c20;
   --destructive: #dc2626;
@@ -59,7 +59,18 @@
   /* Hero text (Figma: heading #444, subtitle #5d5c5c) */
   --hero-title: #444444;
   --hero-subtitle: #5d5c5c;
+  --wordmark: #323030;
 
+  /*
+   * Copy greys from Figma, dark to light: foreground #252525, copy-secondary, copy-tertiary,
+   * muted-foreground, copy-subtle.
+   * secondary: eyebrows, step titles, footer links. tertiary: nav links, footer note.
+   * subtle: section descriptions. hairline: footer dividers.
+   */
+  --copy-secondary: #4a4949;
+  --copy-tertiary: #666565;
+  --copy-subtle: #9a9696;
+  --hairline: #eeeaea;
 
   /* Fonts are provided by next/font in app/layout.tsx */
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -110,6 +121,11 @@
   --surface: #0f0f12;
   --hero-title: #f1efef;
   --hero-subtitle: #b9b5b5;
+  --wordmark: #e4e1e1;
+  --copy-secondary: #d9d6d6;
+  --copy-tertiary: #bfbbbb;
+  --copy-subtle: #8a8686;
+  --hairline: #232327;
 }
 
 @theme inline {
@@ -162,6 +178,11 @@
   --color-tint-gold: var(--tint-gold);
   --color-hero-title: var(--hero-title);
   --color-hero-subtitle: var(--hero-subtitle);
+  --color-wordmark: var(--wordmark);
+  --color-copy-secondary: var(--copy-secondary);
+  --color-copy-tertiary: var(--copy-tertiary);
+  --color-copy-subtle: var(--copy-subtle);
+  --color-hairline: var(--hairline);
   --font-display: var(--font-heading);
   --font-sans: var(--font-body);
   --font-inter: var(--font-ui);

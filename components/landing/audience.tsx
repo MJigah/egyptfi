@@ -30,7 +30,7 @@ function Pills({ items }: { items: string[] }) {
       {items.map((label, i) => (
         <span
           key={`${label}-${i}`}
-          className="shrink-0 whitespace-nowrap rounded-[40px] border border-muted-foreground/50 p-5 font-body text-lg text-muted-foreground"
+          className="shrink-0 whitespace-nowrap rounded-[40px] border border-muted-foreground/50 p-5 font-body text-base text-muted-foreground"
         >
           {label}
         </span>
@@ -60,11 +60,11 @@ export function Audience() {
       />
 
       <FadeIn className="relative mx-auto flex max-w-[787px] flex-col items-center gap-2.5 text-center">
-        <p className="font-body text-lg text-foreground md:text-[22px]">Who it&apos;s for</p>
-        <h2 className="font-display text-2xl font-medium text-foreground md:text-[30px]">
+        <p className="font-body text-base text-copy-secondary md:text-xl">Who it&apos;s for</p>
+        <h2 className="font-display text-xl font-medium text-foreground md:text-2xl">
           Built for digitally native Nigerian businesses
         </h2>
-        <p className="font-body text-lg text-muted-foreground md:text-[22px]">
+        <p className="font-body text-base font-light text-copy-subtle md:text-lg">
           Especially ones already serving customers who prefer to pay in digital assets.
         </p>
       </FadeIn>

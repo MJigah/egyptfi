@@ -43,8 +43,8 @@ export function WhyEgyptfi() {
   return (
     <section id="why-egyptfi" className="bg-background px-4 py-16 md:px-[100px] md:py-[100px]">
       <FadeIn className="mx-auto flex max-w-[787px] flex-col items-center gap-2.5 text-center">
-        <p className="font-body text-lg text-foreground md:text-[22px]">Why EgyptFi?</p>
-        <h2 className="font-display text-2xl font-medium text-foreground md:text-[30px]">
+        <p className="font-body text-base text-copy-secondary md:text-xl">Why EgyptFi?</p>
+        <h2 className="font-display text-xl font-medium text-foreground md:text-2xl">
           Built to remove blockchain complexity, not hide it badly
         </h2>
       </FadeIn>
@@ -69,9 +69,9 @@ export function WhyEgyptfi() {
                   aria-hidden
                   className="shrink-0 dark:invert"
                 />
-                <h3 className="font-display text-xl font-medium text-foreground">{card.title}</h3>
+                <h3 className="font-display text-lg font-medium text-foreground">{card.title}</h3>
               </div>
-              <p className="font-body text-base text-muted-foreground">{card.body}</p>
+              <p className="font-body text-sm text-muted-foreground">{card.body}</p>
             </motion.article>
           </StaggerItem>
         ))}
