@@ -60,6 +60,7 @@
   --hero-title: #444444;
   --hero-subtitle: #5d5c5c;
 
+
   /* Fonts are provided by next/font in app/layout.tsx */
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
@@ -164,6 +165,42 @@
   --font-display: var(--font-heading);
   --font-sans: var(--font-body);
   --font-inter: var(--font-ui);
+  --shadow-layer: 0 -6px 16px -8px rgb(0 0 0 / 0.18);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float var(--float-duration, 2.8s) var(--float-delay, 0s) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  /* Same hop as the old JS loop: quick rise, slower at the top, fall, small rebound, short rest. */
+  @keyframes float {
+    0% {
+      transform: translate3d(0, 0, 0);
+      animation-timing-function: ease-out;
+    }
+    30% {
+      transform: translate3d(0, calc(var(--float-distance, 24px) * -1), 0);
+      animation-timing-function: ease-in;
+    }
+    55% {
+      transform: translate3d(0, 0, 0);
+      animation-timing-function: ease-out;
+    }
+    68% {
+      transform: translate3d(0, calc(var(--float-distance, 24px) * -0.2), 0);
+      animation-timing-function: ease-in;
+    }
+    80%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
 }
 
 @layer base {

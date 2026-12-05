@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, type PointerEvent } from "react"
+import { useEffect, useMemo, useRef, type PointerEvent } from "react"
 import {
   animate,
   motion,
@@ -11,7 +11,7 @@ import {
 } from "framer-motion"
 import { cn } from "@/lib/utils"
 
-const WORD = "EGYPTFI"
+const WORD = "Egyptfi"
 /** Soft, slightly bouncy: letters overshoot a little when they spring back. */
 const SPRING = { stiffness: 220, damping: 14, mass: 0.6 }
 
@@ -66,6 +66,11 @@ export function FooterWordmark({ className }: { className?: string }) {
     [],
   )
 
+  // High-rate mice fire many moves per frame: keep the latest point and measure once per frame.
+  const pending = useRef<{ x: number; y: number } | null>(null)
+  const frame = useRef(0)
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+
   const letterCenter = (el: HTMLSpanElement, px: number, py: number) => {
     const rect = el.getBoundingClientRect()
     const dx = rect.left + rect.width / 2 - px
@@ -74,6 +79,9 @@ export function FooterWordmark({ className }: { className?: string }) {
   }
 
   const release = () => {
+    cancelAnimationFrame(frame.current)
+    frame.current = 0
+    pending.current = null
     for (const t of targets) {
       t.x.set(0)
       t.y.set(0)
@@ -99,6 +107,17 @@ export function FooterWordmark({ className }: { className?: string }) {
       const ny = dist === 0 ? -1 : dy / dist
       targets[i].x.set(nx * strength * maxPush)
       targets[i].y.set(ny * strength * maxPush)
+    })
+  }
+
+  const queueRepel = (px: number, py: number) => {
+    pending.current = { x: px, y: py }
+    if (frame.current) return
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0
+      const point = pending.current
+      pending.current = null
+      if (point) repel(point.x, point.y)
     })
   }
 
@@ -138,7 +157,7 @@ export function FooterWordmark({ className }: { className?: string }) {
       // pan-y keeps vertical page scrolling working on touch devices.
       style={{ touchAction: "pan-y" }}
       className={cn("select-none py-6 text-center font-display font-extrabold", className)}
-      onPointerMove={(e) => repel(e.clientX, e.clientY)}
+      onPointerMove={(e) => queueRepel(e.clientX, e.clientY)}
       onPointerLeave={release}
       onPointerDown={onPointerDown}
       onPointerUp={(e) => e.pointerType === "touch" && release()}
