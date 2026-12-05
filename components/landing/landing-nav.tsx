@@ -4,10 +4,11 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Menu } from "lucide-react"
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs"
+import { SignedIn, SignedOut } from "@clerk/nextjs"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { CtaButton } from "@/components/landing/cta-button"
+import { AccountMenu } from "@/components/landing/account-menu"
+import { CtaButton, ctaCompactClass } from "@/components/landing/cta-button"
 
 interface LandingNavProps {
   onGetStarted: () => void
@@ -61,7 +62,7 @@ export function LandingNav({ onGetStarted, onLogin, onScrollToSection }: Landing
             key={link.target}
             type="button"
             onClick={() => go(link.target)}
-            className="font-body text-lg text-muted-foreground transition-colors hover:text-foreground md:text-[22px]"
+            className="font-body text-lg text-copy-tertiary transition-colors hover:text-foreground"
           >
             {link.label}
           </button>
@@ -73,18 +74,19 @@ export function LandingNav({ onGetStarted, onLogin, onScrollToSection }: Landing
           <Button
             variant="ghost"
             onClick={onLogin}
-            className="hidden h-11 rounded-full px-5 text-base md:inline-flex"
+            className="hidden h-11 rounded-full px-4 text-sm md:inline-flex"
           >
             Sign in
           </Button>
           <div className="hidden md:block">
-            <CtaButton onClick={onGetStarted}>Get Started</CtaButton>
+            <CtaButton onClick={onGetStarted} className={ctaCompactClass}>
+              Get Started
+            </CtaButton>
           </div>
         </SignedOut>
         <SignedIn>
-          <div className="hidden items-center gap-3 md:flex">
-            <CtaButton href="/dashboard">Dashboard</CtaButton>
-            <UserButton />
+          <div className="hidden md:block">
+            <AccountMenu className={ctaCompactClass} />
           </div>
         </SignedIn>
 
@@ -103,7 +105,7 @@ export function LandingNav({ onGetStarted, onLogin, onScrollToSection }: Landing
                   key={link.target}
                   type="button"
                   onClick={() => go(link.target)}
-                  className="min-h-11 rounded-md px-3 py-2 text-left text-lg font-medium text-foreground transition-colors hover:bg-accent"
+                  className="min-h-11 rounded-md px-3 py-2 text-left text-base font-medium text-foreground transition-colors hover:bg-accent"
                 >
                   {link.label}
                 </button>
@@ -113,7 +115,7 @@ export function LandingNav({ onGetStarted, onLogin, onScrollToSection }: Landing
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-md px-3 py-2 text-lg font-medium text-foreground transition-colors hover:bg-accent"
+                  className="flex min-h-11 items-center rounded-md px-3 py-2 text-base font-medium text-foreground transition-colors hover:bg-accent"
                 >
                   {link.label}
                 </Link>
