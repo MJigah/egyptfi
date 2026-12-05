@@ -9,6 +9,7 @@ import { WhyEgyptfi } from "@/components/landing/why-egyptfi";
 import { Audience } from "@/components/landing/audience";
 import { About } from "@/components/landing/about";
 import { LandingFooter } from "@/components/landing/landing-footer";
+import { StackLayer } from "@/components/landing/stack-layer";
 import { SignupModal } from "@/components/signup-modal";
 import { LoginModal } from "@/components/signin-modal";
 
@@ -25,20 +26,22 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Nav sits over the hero, so the coins can drop in behind it */}
-      <div className="relative bg-background">
-        <Hero onGetStarted={handleGetStarted} />
-        <div className="absolute inset-x-0 top-0 z-20 md:pt-[30px]">
-          <LandingNav
-            onGetStarted={handleGetStarted}
-            onLogin={handleLogin}
-            onScrollToSection={scrollToSection}
-          />
-        </div>
-      </div>
-
       <main>
-        <HowItWorks />
+        {/* Scroll stack: the hero and each "How it works" panel stick, the next slides over. */}
+        <div className="relative">
+          {/* Nav sits over the hero, so the stickers can drop in behind it */}
+          <StackLayer className="relative bg-background motion-safe:md:sticky motion-safe:md:top-[min(0px,calc(100svh-640px))]">
+            <Hero onGetStarted={handleGetStarted} />
+            <div className="absolute inset-x-0 top-0 z-20 md:pt-[30px]">
+              <LandingNav
+                onGetStarted={handleGetStarted}
+                onLogin={handleLogin}
+                onScrollToSection={scrollToSection}
+              />
+            </div>
+          </StackLayer>
+          <HowItWorks />
+        </div>
         <Treasury onGetStarted={handleGetStarted} />
         <WhyEgyptfi />
         <Audience />

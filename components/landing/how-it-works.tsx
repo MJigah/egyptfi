@@ -1,9 +1,12 @@
 "use client"
 
+import type { ReactNode } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { FadeIn } from "@/components/motion/fade-in"
 import { cn } from "@/lib/utils"
+import { Float } from "@/components/motion/float"
+import { StackLayer } from "@/components/landing/stack-layer"
 import { revealViewport, transition } from "@/lib/motion"
 
 interface Step {
@@ -20,7 +23,7 @@ const steps: Step[] = [
   {
     title: "Create a payment",
     body: "Set an amount, share a link or QR code. No wallet setup required on your end.",
-    src: "/landing/step-create-payment.png",
+    src: "/landing/step-create-payment.webp",
     tint: "bg-tint-pink",
     imageSide: "left",
     image: { x: 72, y: 51, size: 482 },
@@ -28,7 +31,7 @@ const steps: Step[] = [
   {
     title: "Customer pays",
     body: "They choose a supported asset and network and confirm . EgyptFi validates it before anything is marked complete.",
-    src: "/landing/step-customer-pays.png",
+    src: "/landing/step-customer-pays.webp",
     tint: "bg-tint-lavender",
     imageSide: "right",
     image: { x: 62.5, y: 26, size: 544 },
@@ -36,7 +39,7 @@ const steps: Step[] = [
   {
     title: "Settled in USDC",
     body: "Converted and routed to your balance on Starknet — one settlement asset, regardless of what the customer paid with.",
-    src: "/landing/step-settled-usdc.png",
+    src: "/landing/step-settled-usdc.webp",
     tint: "bg-tint-violet",
     imageSide: "left",
     image: { x: 120, y: 137, size: 396 },
@@ -44,7 +47,7 @@ const steps: Step[] = [
   {
     title: "Manage & grow",
     body: "Track everything from one dashboard, and put eligible idle funds to work in approved treasury products.",
-    src: "/landing/step-manage-grow.png",
+    src: "/landing/step-manage-grow.webp",
     tint: "bg-tint-sky",
     imageSide: "right",
     image: { x: 88, y: 93, size: 421 },
@@ -54,7 +57,7 @@ const steps: Step[] = [
 const PANEL_W = 620
 const PANEL_H = 465
 
-function StepVisual({ step }: { step: Step }) {
+function StepVisual({ step, index }: { step: Step; index: number }) {
   const { x, y, size } = step.image
   return (
     <div className="relative aspect-[620/465] w-full overflow-hidden">
@@ -78,13 +81,16 @@ function StepVisual({ step }: { step: Step }) {
         viewport={revealViewport}
         transition={{ ...transition.slow, delay: 0.1 }}
       >
-        <Image
-          src={step.src}
-          alt=""
-          width={1254}
-          height={1254}
-          className="pointer-events-none h-full w-full max-w-none object-contain"
-        />
+        <Float className="h-full w-full" delay={index * 0.6}>
+          <Image
+            src={step.src}
+            alt=""
+            width={1254}
+            height={1254}
+            sizes="(min-width: 1280px) 500px, (min-width: 768px) 40vw, 90vw"
+            className="pointer-events-none h-full w-full max-w-none object-contain"
+          />
+        </Float>
       </motion.div>
     </div>
   )
@@ -93,7 +99,7 @@ function StepVisual({ step }: { step: Step }) {
 function StepCard({ step, index }: { step: Step; index: number }) {
   const imageLeft = step.imageSide === "left"
   return (
-    <FadeIn className="mx-auto w-full max-w-[1242px]">
+    <div className="mx-auto w-full max-w-[1242px]">
       <article
         className="grid overflow-hidden rounded-t-[32px] border border-border md:grid-cols-2 md:rounded-t-[50px]"
         aria-label={`Step ${index + 1}: ${step.title}`}
@@ -104,8 +110,8 @@ function StepCard({ step, index }: { step: Step; index: number }) {
             imageLeft ? "md:order-2 md:border-l md:border-border" : "md:order-1",
           )}
         >
-          <h3 className="font-display text-2xl font-bold text-foreground md:text-[30px]">{step.title}</h3>
-          <p className="font-body text-lg text-muted-foreground md:text-[22px]">{step.body}</p>
+          <h3 className="font-display text-xl font-bold text-copy-secondary md:text-2xl">{step.title}</h3>
+          <p className="font-body text-base text-muted-foreground md:text-xl">{step.body}</p>
         </div>
         <div
           className={cn(
@@ -113,31 +119,66 @@ function StepCard({ step, index }: { step: Step; index: number }) {
             imageLeft ? "md:order-1" : "md:order-2 md:border-l md:border-border",
           )}
         >
-          <StepVisual step={step} />
+          <StepVisual step={step} index={index} />
         </div>
       </article>
-    </FadeIn>
+    </div>
   )
 }
 
+interface PanelProps {
+  id?: string
+  /** The first panel also holds the section heading, so it is taller (890px vs 667px). */
+  tall?: boolean
+  children: ReactNode
+}
+
+/**
+ * One layer of the scroll stack. From md up (and unless reduced motion is on) it sticks to the
+ * top of the viewport so the next panel slides over it. The negative top offset on short
+ * viewports lets the panel's lower part scroll into view before it is covered.
+ */
+function Panel({ id, tall, children }: PanelProps) {
+  return (
+    <StackLayer
+      as="section"
+      id={id}
+      className={cn(
+        "relative flex flex-col justify-center rounded-t-[32px] bg-surface px-4 py-16 shadow-layer md:rounded-t-[50px] md:px-[100px] md:py-[50px]",
+        "motion-safe:md:sticky",
+        tall
+          ? "motion-safe:md:top-[min(0px,calc(100svh-890px))] md:min-h-[max(100svh,890px)]"
+          : "motion-safe:md:top-[min(0px,calc(100svh-667px))] md:min-h-[max(100svh,667px)]",
+      )}
+    >
+      {children}
+    </StackLayer>
+  )
+}
+
+/** Returns the stack's panels as siblings so each can stick within the shared parent. */
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-surface px-4 py-16 md:px-[100px] md:py-[100px]">
-      <FadeIn className="mx-auto flex max-w-[787px] flex-col items-center gap-2.5 text-center">
-        <p className="font-body text-lg text-foreground md:text-[22px]">How it works</p>
-        <h2 className="font-display text-2xl font-medium text-foreground md:text-[30px]">
-          From a customer&apos;s payment to a settled balance
-        </h2>
-        <p className="font-body text-lg text-muted-foreground md:text-[22px]">
-          The blockchain routing happens underneath — you only ever see a clean, predictable result.
-        </p>
-      </FadeIn>
-
-      <div className="mt-12 flex flex-col gap-12 md:mt-[60px] lg:gap-[140px]">
-        {steps.map((step, i) => (
-          <StepCard key={step.title} step={step} index={i} />
-        ))}
-      </div>
-    </section>
+    <>
+      <Panel id="how-it-works" tall>
+        <FadeIn className="mx-auto flex max-w-[787px] flex-col items-center gap-2.5 text-center">
+          <p className="font-body text-base text-copy-secondary md:text-xl">How it works</p>
+          <h2 className="font-display text-xl font-medium text-foreground md:text-2xl">
+            From a customer&apos;s payment to a settled balance
+          </h2>
+          <p className="font-body text-base font-light text-copy-subtle md:text-lg">
+            The blockchain routing happens underneath — you only ever see a clean, predictable result.
+          </p>
+        </FadeIn>
+        <div className="mt-12 md:mt-[60px]">
+          <StepCard step={steps[0]} index={0} />
+        </div>
+      </Panel>
+      {steps.slice(1).map((step, i) => (
+        <Panel key={step.title}>
+          <StepCard step={step} index={i + 1} />
+        </Panel>
+      ))}
+    </>
   )
 }
