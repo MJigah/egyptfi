@@ -27,7 +27,7 @@ export function VerificationBanner({ verified }: VerificationBannerProps) {
         </p>
       </div>
       <Link
-        href="/dashboard/legacy?tab=verification"
+        href="/dashboard/verification"
         className="inline-flex min-h-11 items-center self-start font-sans text-base font-bold text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-[22px] sm:self-auto"
       >
         {verified ? "View details" : "Verify now"}

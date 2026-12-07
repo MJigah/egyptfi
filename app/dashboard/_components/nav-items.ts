@@ -43,7 +43,7 @@ export const NAV_ITEMS: NavItem[] = [
   { key: "treasury", label: "Treasury", href: "/dashboard/treasury", icon: Lock, group: "money" },
   { key: "analytics", label: "Analytics", href: "/dashboard/analytics", icon: ChartLine, group: "manage" },
   { key: "integration", label: "Integration", href: "/dashboard/integration", icon: Code, group: "manage" },
-  { key: "verification", label: "Verification", href: "/dashboard/legacy?tab=verification", icon: Shield, group: "account" },
+  { key: "verification", label: "Verification", href: "/dashboard/verification", icon: Shield, group: "account" },
   { key: "notification", label: "Notification", href: "/dashboard/notifications", icon: Bell, group: "account", mobileOnly: true },
   { key: "settings", label: "Setting", href: "/dashboard/legacy?tab=settings", icon: Settings, group: "account", pinned: true },
 ]
