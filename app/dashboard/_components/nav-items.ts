@@ -39,7 +39,7 @@ export const NAV_GROUP_LABELS: Record<NavGroup, string> = {
 export const NAV_ITEMS: NavItem[] = [
   { key: "overview", label: "Overview", href: "/dashboard", icon: LayoutGrid, group: "home" },
   { key: "payment", label: "Payment", href: "/dashboard/payments", icon: Wallet, group: "money" },
-  { key: "settlement", label: "Settlement", href: "/dashboard/legacy?tab=settlement", icon: HandCoins, group: "money" },
+  { key: "settlement", label: "Settlement", href: "/dashboard/settlement", icon: HandCoins, group: "money" },
   { key: "treasury", label: "Treasury", href: "/dashboard/treasury", icon: Lock, group: "money" },
   { key: "analytics", label: "Analytics", href: "/dashboard/analytics", icon: ChartLine, group: "manage" },
   { key: "integration", label: "Integration", href: "/dashboard/legacy?tab=developer", icon: Code, group: "manage" },
