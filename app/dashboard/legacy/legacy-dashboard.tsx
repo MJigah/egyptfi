@@ -9,10 +9,6 @@ import {
   EyeOff,
   RefreshCw,
   ExternalLink,
-  Settings,
-  CreditCard,
-  Code,
-  Palette,
   Search,
   Filter,
   Download,
@@ -29,12 +25,11 @@ import {
   X,
   Save,
   Shield,
-  Plane,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -69,10 +64,9 @@ import {
   formatFileSize,
 } from "@/lib/form-validation";
 import DeveloperTab from "@/components/ApiKeysDisplay";
-import AccountModal from "@/components/AccountModal";
-import WalletModal from "@/components/WalletModal";
-import { useAccount, useProvider } from "@starknet-react/core";
+import { useProvider } from "@starknet-react/core";
 import { useRouter } from "next/navigation";
+import { useDashboard } from "../_components/dashboard-context";
 
 import { InvoiceService, Invoice } from "@/services/invoiceService";
 import ContractMerchantService from "@/services/contractMerchantService";
@@ -87,7 +81,6 @@ import {
 import WithdrawalDialog from "@/components/WithdrawalDialog";
 import WithdrawFromPoolDialog from "@/components/WithdrawFromPoolDialog";
 import WithdrawFromVaultDialog from "@/components/WithdrawFromVaultDialog";
-import Image from "next/image";
 import YieldOptionsPage from "./components/yield-view";
 import { initiate_payment } from "@/services/paymentService";
 import { useCallAnyContract, WalletData } from "@chipi-stack/chipi-react";
@@ -95,7 +88,6 @@ import MerchantRegistrationService from "@/services/merchantRegistrationService"
 import { verifyPin } from "@/lib/wallet-auth-integration";
 import { PinVerificationDialog } from "@/components/PinVerificationDialog";
 
-import { SignedOut, SignInButton, SignedIn, UserButton } from "@clerk/nextjs";
 import { useAuth } from "@clerk/nextjs";
 import { cairo } from "starknet"; // For u256 splitting
 
@@ -113,10 +105,14 @@ const USDC_TOKEN = {
   decimals: 6,
 };
 
-export default function DashboardPage() {
+interface LegacyDashboardProps {
+  initialTab: string;
+  openKyc: boolean;
+}
+
+export function LegacyDashboard({ initialTab, openKyc }: LegacyDashboardProps) {
   const { toast } = useToast();
   const router = useRouter();
-  const { address, isConnected } = useAccount();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Existing state
@@ -201,13 +197,6 @@ export default function DashboardPage() {
   const [createPaymentAmount, setCreatePaymentAmount] = useState("");
   const [createPaymentCurrency, setCreatePaymentCurrency] = useState("NGN");
   const [createPaymentDescription, setCreatePaymentDescription] = useState("");
-  const [authMethod, setAuthMethod] = useState<"wallet" | "google" | null>(
-    null,
-  );
-  const [showWalletModal, setShowWalletModal] = useState(false);
-  const [showAccountModal, setShowAccountModal] = useState(false);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
-  const [isSessionExpired, setIsSessionExpired] = useState(false);
   const [yieldAmount, setYieldAmount] = useState<number>(100);
   const [yieldStrategy, setYieldStrategy] = useState<
     "conservative" | "balanced" | "aggressive"
@@ -613,108 +602,31 @@ export default function DashboardPage() {
     return Number(value) / 10 ** decimals;
   };
 
-  // Authentication check
+  const { session } = useDashboard();
+
   useEffect(() => {
-    const checkAuth = async () => {
-      setIsCheckingAuth(true);
-
-      try {
-        const isAuthenticated = await AuthManager.isAuthenticated();
-
-        if (!isAuthenticated) {
-          const merchant = AuthManager.getMerchantInfo();
-          const currentEnv = AuthManager.getCurrentEnvironment();
-          const keys = AuthManager.getApiKeys(currentEnv);
-
-          if (merchant && keys) {
-            // Stored auth data exists but verification failed: token likely expired
-            setIsSessionExpired(true);
-          } else {
-            router.push("/");
-          }
-          setIsCheckingAuth(false);
-          return;
-        }
-
-        const merchant = AuthManager.getMerchantInfo();
-        if (!merchant) {
-          toast({
-            title: "Authentication required",
-            description: "Please log in to access your dashboard.",
-            variant: "destructive",
-          });
-          router.push("/login");
-          return;
-        }
-
-        // Set original values for change tracking
-        setOriginalValues({
-          businessName: merchant.businessName || initialMerchantData.name,
-          phone: merchant.phone || "",
-          defaultCurrency:
-            merchant.defaultCurrency || initialMerchantData.defaultCurrency,
-          businessLogo: merchant.businessLogo || initialMerchantData.logo,
-        });
-
-        // Check wallet connection
-        if (!isConnected || !address) {
-          setShowWalletModal(true);
-          setIsCheckingAuth(false);
-          return;
-        }
-
-        await refetchMerchantInfo(); // Fetch balance on load
-        await fetchPoolBalance(); // Fetch pool balance on load
-        await fetchVaultBalance(); // Fetch vault balance on load
-
-        setmerchantwallet(merchant.walletAddress.toLowerCase());
-
-        setmerchantwallet(merchant.walletAddress.toLowerCase());
-
-        // Verify wallet matches merchant
-        if (merchant.walletAddress.toLowerCase() !== address.toLowerCase()) {
-          toast({
-            title: "Wallet mismatch",
-            description:
-              "Connected wallet does not match registered merchant wallet. Please reconnect the correct wallet.",
-            variant: "destructive",
-          });
-          setShowWalletModal(true);
-          setIsCheckingAuth(false);
-          return;
-        }
-
-        setIsCheckingAuth(false);
-      } catch (error) {
-        console.error("Authentication check error:", error);
-        setIsCheckingAuth(false);
-        toast({
-          title: "Authentication error",
-          description:
-            "There was an error checking your authentication. Please try refreshing the page.",
-          variant: "destructive",
-        });
-      }
-    };
-
-    checkAuth();
-  }, [router, isConnected, address]);
-
-  // Set default merchant data for development (bypassing auth)
-  useEffect(() => {
+    const merchant = session.merchant;
+    if (session.status !== "ready" || !merchant) return;
     setOriginalValues({
-      businessName: initialMerchantData.name,
-      phone: "",
-      defaultCurrency: initialMerchantData.defaultCurrency,
-      businessLogo: initialMerchantData.logo,
+      businessName: merchant.businessName || initialMerchantData.name,
+      phone: merchant.phone || "",
+      defaultCurrency:
+        merchant.defaultCurrency || initialMerchantData.defaultCurrency,
+      businessLogo: merchant.businessLogo || initialMerchantData.logo,
     });
+    setmerchantwallet(merchant.walletAddress.toLowerCase());
+  }, [session.status, session.merchant]);
 
-    // Set default merchant wallet for development
-    setmerchantwallet("0x1234567890abcdef1234567890abcdef12345678");
+  useEffect(() => {
+    if (session.status !== "ready" || merchantwallet === "0x0") return;
+    refetchMerchantInfo();
+    fetchPoolBalance();
+    fetchVaultBalance();
+  }, [session.status, merchantwallet]);
 
-    // Skip wallet connection check for development
-    setIsCheckingAuth(false);
-  }, []);
+  useEffect(() => {
+    if (openKyc) setShowKycModal(true);
+  }, [openKyc]);
 
   // Logo upload handler
   const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -1009,45 +921,6 @@ export default function DashboardPage() {
     }
   };
 
-  // Handle withdrawal
-
-  if (isCheckingAuth) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="text-center">
-          <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2" />
-          <p className="text-muted-foreground">Checking authentication...</p>
-        </div>
-      </div>
-    );
-  }
-
-  // if (isSessionExpired) {
-  //   return (
-  //     <div className="min-h-screen flex items-center justify-center bg-background">
-  //       <div className="text-center">
-  //         <AlertCircle className="w-12 h-12 text-red-600 mx-auto mb-4" />
-  //         <h2 className="text-2xl font-bold text-foreground mb-2">
-  //           Session Expired
-  //         </h2>
-  //         <p className="text-muted-foreground mb-6">
-  //           Your session has expired or is invalid. Please log in again to
-  //           continue.
-  //         </p>
-  //         <Button
-  //           onClick={() => {
-  //             AuthManager.clearAuth();
-  //             router.push("/login");
-  //           }}
-  //           className="bg-gradient-to-r from-blue-600 to-purple-600"
-  //         >
-  //           Log In Again
-  //         </Button>
-  //       </div>
-  //     </div>
-  //   );
-  // }
-
   const copyToClipboard = async (text: string, id: string) => {
     await navigator.clipboard.writeText(text);
     setCopiedItem(id);
@@ -1123,139 +996,10 @@ export default function DashboardPage() {
     }
   };
 
-  const handleWalletModalClose = () => {
-    setShowWalletModal(false);
-    if (!isConnected) {
-      toast({
-        title: "Wallet connection required",
-        description: "Please connect your wallet to continue.",
-        variant: "destructive",
-      });
-      // router.push("/login");
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b bg-background/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            {/* <div className="flex-shrink-0"> */}
-            <Link href="/" className="flex items-center">
-              <Image
-                src="/egyptfi_logo-03.png"
-                alt="EGYPTFI"
-                width={840}
-                height={280}
-                className="h-56 w-auto dark:hidden"
-              />
-              <Image
-                src="/egyptfi_white-03.png"
-                alt="EGYPTFI"
-                width={840}
-                height={280}
-                className="h-56 w-auto hidden dark:block"
-              />
-            </Link>
-            {/* </div> */}
-            <div className="hidden md:flex items-center space-x-2 text-sm text-muted-foreground">
-              <span>/</span>
-              <span>Dashboard</span>
-            </div>
-          </div>
-          <div className="flex items-center space-x-4">
-            <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-500 rounded-lg flex items-center justify-center text-sm">
-              {logoPreview ? (
-                <img
-                  src={logoPreview}
-                  alt="Business logo"
-                  className="w-full h-full object-cover rounded-lg"
-                />
-              ) : typeof businessLogo === "string" &&
-                businessLogo.startsWith("/") ? (
-                <img
-                  src={businessLogo}
-                  alt="Business logo"
-                  className="w-full h-full object-cover rounded-lg"
-                />
-              ) : (
-                businessLogo
-              )}
-            </div>
-
-            <span className="font-medium text-foreground">{businessName}</span>
-            {isConnected && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowAccountModal(true)}
-                className="text-xs"
-              >
-                <Wallet className="w-3 h-3 mr-1" />
-                {address?.slice(0, 6)}...{address?.slice(-4)}
-              </Button>
-            )}
-
-            <SignedIn>
-              <UserButton />
-            </SignedIn>
-          </div>
-        </div>
-      </header>
-
-      <div className="container mx-auto px-4 py-8 max-w-7xl">
-        {/* KYC Completion CTA - Only show if not verified */}
-        {kycStatus !== "verified" && (
-          <div className="mb-6">
-            <div className="bg-gradient-to-r from-primary to-yellow-600 rounded-lg p-6 text-center">
-              <h2 className="text-2xl font-bold text-primary-foreground mb-2">
-                Complete Your KYC
-              </h2>
-              <p className="text-primary-foreground/90 mb-4">
-                Verify your identity to unlock full access to all EgyptFi
-                features and increase your transaction limits.
-              </p>
-              <Button
-                onClick={() => setShowKycModal(true)}
-                className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-semibold px-8 py-3"
-              >
-                Start KYC Verification
-              </Button>
-            </div>
-          </div>
-        )}
-
-        <Tabs defaultValue="payments" className="w-full">
-          <TabsList className="grid w-full grid-cols-5">
-            <TabsTrigger value="payments" className="flex items-center">
-              <CreditCard className="w-4 h-4 mr-2" />
-              Payments
-            </TabsTrigger>
-            <TabsTrigger value="yields" className="flex items-center">
-              <Plane className="w-4 h-4 mr-2" />
-              Yields
-            </TabsTrigger>
-            <TabsTrigger value="developer" className="flex items-center">
-              <Code className="w-4 h-4 mr-2" />
-              Developer
-            </TabsTrigger>
-            <TabsTrigger value="branding" className="flex items-center">
-              <Palette className="w-4 h-4 mr-2" />
-              Branding
-              {hasBrandingChanges && (
-                <div className="w-2 h-2 bg-orange-500 rounded-full ml-1" />
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="settings" className="flex items-center">
-              <Settings className="w-4 h-4 mr-2" />
-              Settings
-              {hasSettingsChanges && (
-                <div className="w-2 h-2 bg-orange-500 rounded-full ml-1" />
-              )}
-            </TabsTrigger>
-          </TabsList>
-
+    <div>
+      <div>
+        <Tabs key={initialTab} defaultValue={initialTab} className="w-full">
           {/* Payments Tab */}
           <TabsContent value="payments" className="space-y-6">
             {/* Stats Cards with Withdraw */}
@@ -2489,18 +2233,6 @@ export default function DashboardPage() {
             </Card>
           </TabsContent>
         </Tabs>
-
-        {/* // Wallet Modal
-        <WalletModal
-          isOpen={showWalletModal}
-          onClose={handleWalletModalClose}
-        /> */}
-
-        {/* Account Modal */}
-        <AccountModal
-          isOpen={showAccountModal}
-          onClose={() => setShowAccountModal(false)}
-        />
 
         {/* KYC Modal */}
         <Dialog open={showKycModal} onOpenChange={setShowKycModal}>
