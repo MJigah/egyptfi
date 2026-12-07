@@ -89,6 +89,9 @@ export class AuthManager {
     localStorage.removeItem("testnet_keys");
     localStorage.removeItem("mainnet_keys");
     localStorage.removeItem("current_environment");
+    // Older versions stored the Clerk token and user id here. Nothing reads them; clear any that remain.
+    localStorage.removeItem("clerkToken");
+    localStorage.removeItem("clerkUserId");
   }
 
   static async makeAuthenticatedRequest(

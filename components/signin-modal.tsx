@@ -193,9 +193,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
         saveMerchantLogin(data.merchant);
 
-        localStorage.setItem("clerkUserId", clerkUserId);
-        localStorage.setItem("clerkToken", token);
-
         // Success - redirect to dashboard
         setTimeout(() => {
           onClose();

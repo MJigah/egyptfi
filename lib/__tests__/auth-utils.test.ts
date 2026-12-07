@@ -56,3 +56,18 @@ describe("AuthManager.isAuthenticated", () => {
     await expect(AuthManager.isAuthenticated()).rejects.toThrow()
   })
 })
+
+describe("AuthManager.clearAuth", () => {
+  it("removes the session and any Clerk token left in storage by older versions", () => {
+    const storage = stubBrowserStorage()
+    seedSession()
+    storage.setItem("clerkToken", "jwt")
+    storage.setItem("clerkUserId", "user_1")
+
+    AuthManager.clearAuth()
+
+    for (const key of ["merchant", "testnet_keys", "mainnet_keys", "current_environment", "clerkToken", "clerkUserId"]) {
+      expect(storage.getItem(key)).toBeNull()
+    }
+  })
+})

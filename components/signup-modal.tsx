@@ -300,9 +300,6 @@ const [isResending, setIsResending] = useState(false);
           );
         }
 
-        localStorage.setItem("clerkUserId", clerkUserId);
-        localStorage.setItem("clerkToken", token);
-
         // Proceed with merchant registration and wallet creation
         await registerMerchantAndCreateWallet(clerkUserId, token);
       } else {
