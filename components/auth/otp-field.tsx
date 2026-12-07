@@ -17,9 +17,9 @@ function OtpSlot({ index, invalid }: { index: number; invalid: boolean }) {
     <div
       data-active={active}
       className={cn(
-        "relative flex h-[59px] min-w-0 flex-1 items-center justify-center rounded-2xl border-[0.6px] border-input font-display text-2xl text-foreground",
+        "relative flex h-[59px] min-w-0 flex-1 items-center justify-center rounded-2xl border-[0.6px] border-primary font-display text-2xl text-foreground",
         "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
-        active && "border-2 border-ring/60",
+        active && "border-2 border-primary",
         invalid && "border-destructive data-[active=true]:border-destructive",
       )}
     >
