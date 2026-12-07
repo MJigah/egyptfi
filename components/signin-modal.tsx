@@ -52,7 +52,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   const [error, setError] = useState<string | null>("");
   const router = useRouter();
   const { signIn, isLoaded, setActive } = useSignIn();
-  const { getToken } = useAuth();
+  const { getToken, isSignedIn, signOut } = useAuth();
 
   const steps = [
     { key: "email", title: "Email", icon: Mail },
@@ -111,6 +111,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
     try {
       // Create password from PIN (same format as signup)
       const strongPassword = `${pin}EgyptFi2024!`;
+
+      // Clerk refuses a new sign-in while an earlier, unfinished one is still open
+      if (isSignedIn) await signOut(async () => {});
 
       // Attempt to sign in with Clerk
       const result = await signIn.create({

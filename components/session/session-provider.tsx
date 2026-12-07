@@ -14,7 +14,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { useAuth, useClerk } from "@clerk/nextjs"
 import { useDisconnect } from "@starknet-react/core"
 import { AuthManager } from "@/lib/auth-utils"
-import { SIGN_IN_ROUTE, isAuthFlowPath, isGatedPath } from "@/lib/auth-routes"
+import { SIGN_IN_ROUTE, isGatedPath } from "@/lib/auth-routes"
 
 export type MerchantSession = NonNullable<ReturnType<typeof AuthManager.getMerchantInfo>>
 
@@ -46,18 +46,20 @@ function readStoredMerchant(): MerchantSession | null {
 /**
  * One source of truth for who is signed in, shared by every page. Identity is the merchant session
  * (written by wallet login) verified against the server on gated routes. A Clerk session without a
- * merchant session is stale, so it is ended silently everywhere except the sign-in flow itself.
+ * merchant session is stale, so it is ended silently when a gated route is opened without one. Public pages
+ * and the sign-in flow leave it alone: the sign-in dialog holds a Clerk session for a moment before the
+ * merchant session is saved, and ending it there would cancel that sign-in.
  */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const router = useRouter()
   const pathname = usePathname()
   const gated = isGatedPath(pathname)
-  const authFlow = isAuthFlowPath(pathname)
   const { isLoaded, isSignedIn } = useAuth()
   const clerk = useClerk()
   const { disconnect } = useDisconnect()
 
-  const [hydrated, setHydrated] = useState(false)
+  // The route whose stored session has been read. A render for a new route must not trust the merchant read for the old one.
+  const [syncedPath, setSyncedPath] = useState<string | null>(null)
   const [merchant, setMerchant] = useState<MerchantSession | null>(null)
   const [verification, setVerification] = useState<Verification>("unknown")
   const [attempt, setAttempt] = useState(0)
@@ -65,10 +67,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const refreshStored = useCallback(() => {
     setMerchant(readStoredMerchant())
-    setHydrated(true)
   }, [])
 
-  useEffect(refreshStored, [pathname, refreshStored])
+  useEffect(() => {
+    refreshStored()
+    setSyncedPath(pathname)
+  }, [pathname, refreshStored])
+
+  const hydrated = syncedPath === pathname
 
   useEffect(() => {
     window.addEventListener("storage", refreshStored)
@@ -109,10 +115,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [clerk])
 
   useEffect(() => {
-    if (!hydrated || !isLoaded || !isSignedIn || authFlow) return
+    if (!hydrated || !isLoaded || !isSignedIn || !gated) return
     if (merchant) return
     void endClerkSession()
-  }, [hydrated, isLoaded, isSignedIn, authFlow, merchant, endClerkSession])
+  }, [hydrated, isLoaded, isSignedIn, gated, merchant, endClerkSession])
 
   const status: SessionStatus = !hydrated
     ? "checking"

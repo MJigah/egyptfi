@@ -77,7 +77,7 @@ export const SignupModal: React.FC<SignupModalProps> = ({
   const router = useRouter();
   const { createWalletAsync } = useCreateWallet();
   const { user } = useUser();
-  const { getToken } = useAuth();
+  const { getToken, isSignedIn, signOut } = useAuth();
   const { signUp, isLoaded, setActive } = useSignUp();
   const { callAnyContractAsync, data } = useCallAnyContract();
 const [isResending, setIsResending] = useState(false);
@@ -175,7 +175,8 @@ const [isResending, setIsResending] = useState(false);
       // Step 1: Create Clerk user account with proper password
       const strongPassword = `${signupData.pin}EgyptFi2024!`;
 
-      console.log("Creating Clerk user with email:", signupData.email);
+      // Clerk refuses a new account while an earlier, unfinished session is still open
+      if (isSignedIn) await signOut(async () => {});
 
       const clerkSignUpResult = await signUp.create({
         emailAddress: signupData.email,

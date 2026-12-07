@@ -12,17 +12,10 @@ export const SSO_CALLBACK = "/sso-callback"
 /** Routes that need a verified merchant session. Everything else (landing, customer pages) stays public. */
 const GATED_PREFIXES = ["/dashboard", "/kyc"]
 
-/** Routes that run the sign-in flow itself, so an in-progress Clerk session must be left alone there. */
-const AUTH_FLOW_PREFIXES = ["/login", "/signup", SSO_CALLBACK]
-
 function matchesPrefix(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
 }
 
 export function isGatedPath(pathname: string | null | undefined): boolean {
   return !!pathname && matchesPrefix(pathname, GATED_PREFIXES)
-}
-
-export function isAuthFlowPath(pathname: string | null | undefined): boolean {
-  return !!pathname && matchesPrefix(pathname, AUTH_FLOW_PREFIXES)
 }
