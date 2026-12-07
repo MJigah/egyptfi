@@ -13,6 +13,8 @@ import { toast } from "sonner";
 import { useAccountDeployment } from "@/hooks/useAccountDeployment"
 import { AuthManager } from "@/lib/auth-utils"
 import { useWalletLogin, type WalletLoginStage } from "./_hooks/use-wallet-login"
+import { useEmailSession } from "./_hooks/use-email-session"
+import { EmailSessionNotice } from "./_components/email-session-notice"
 
 const STAGE_TEXT: Record<WalletLoginStage, string> = {
   idle: "Authenticating...",
@@ -31,6 +33,7 @@ export default function LoginPage() {
 
   const { address, isConnected } = useAccount()
   const { signIn, stage } = useWalletLogin()
+  const emailSession = useEmailSession()
   const router = useRouter()
 
   // Someone who already has a merchant session has nothing to do here (for example straight after email sign-in).
@@ -71,7 +74,8 @@ export default function LoginPage() {
       isConnected && 
       address && 
       !hasProcessedConnection &&
-      !isCheckingDeployment
+      !isCheckingDeployment &&
+      !emailSession.isSigningIn
     ) {
       setHasProcessedConnection(true)
       setIsProcessing(true)
@@ -95,7 +99,7 @@ export default function LoginPage() {
         router.push("/dashboard")
       }, 1500)
     }
-  }, [authMethod, isConnected, address, hasProcessedConnection, isCheckingDeployment, isDeployed, deploymentError, router, signIn])
+  }, [authMethod, isConnected, address, hasProcessedConnection, isCheckingDeployment, isDeployed, deploymentError, router, signIn, emailSession.isSigningIn])
 
   // Process wallet connection when conditions are met
   useEffect(() => {
@@ -141,6 +145,15 @@ export default function LoginPage() {
             Back to home
           </Link>
         </div>
+
+        {emailSession.email && (
+          <EmailSessionNotice
+            email={emailSession.email}
+            error={emailSession.error}
+            onRetry={emailSession.retry}
+            onUseAnotherEmail={() => void emailSession.useAnotherEmail()}
+          />
+        )}
 
         {/* Error Display */}
         {currentError && (
@@ -206,7 +219,7 @@ export default function LoginPage() {
           <CardContent className="space-y-6">
             <Button
               onClick={connectWallet}
-              disabled={isWalletProcessing}
+              disabled={isWalletProcessing || emailSession.isSigningIn}
               className="w-full h-12 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
             >
               {isWalletProcessing ? (
