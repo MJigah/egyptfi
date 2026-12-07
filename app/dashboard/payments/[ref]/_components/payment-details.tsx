@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { AuthManager } from "@/lib/auth-utils"
 import { explorerTxUrl, type ExplorerEnvironment } from "@/lib/explorer"
-import { formatDateTime, formatUsd, truncateMiddle } from "@/lib/format"
+import { formatDateTime, formatMoney, truncateMiddle } from "@/lib/format"
 import { assetNetwork } from "../../../_components/payment-display"
 import { StatusPill } from "../../../_components/status-pill"
 import { useInvoices } from "../../../_hooks/use-invoices"
@@ -111,7 +111,7 @@ export function PaymentDetails({ reference }: { reference: string }) {
           </div>
           <StatusPill status={invoice.status} variant="text" className="text-base" />
         </div>
-        <p className="mt-6 font-display text-4xl font-medium text-foreground">{formatUsd(invoice.amount)}</p>
+        <p className="mt-6 font-display text-4xl font-medium text-foreground">{formatMoney(invoice.amount, invoice.currency)}</p>
         <p className="mt-1 text-sm text-muted-foreground">Customer pays, including the fee</p>
       </section>
 

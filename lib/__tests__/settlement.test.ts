@@ -20,7 +20,7 @@ describe("splitSettlement", () => {
 
 describe("toSettlementRows", () => {
   const invoices = [
-    { ref: "INV-1", amount: 1005, status: "confirmed", date: "2026-09-12" },
+    { ref: "INV-1", amount: 1005, currency: "NGN", status: "confirmed", date: "2026-09-12" },
     { ref: "INV-2", amount: 1200, status: "pending", date: "2026-09-05" },
     { ref: "INV-3", amount: 300, status: "failed", date: "2026-09-04" },
     { ref: "INV-4", amount: 2010, status: "completed", date: "2026-09-10" },
@@ -35,6 +35,7 @@ describe("toSettlementRows", () => {
     expect(toSettlementRows(invoices)[0]).toEqual({
       ref: "INV-1",
       gross: 1005,
+      currency: "NGN",
       fee: 5,
       net: 1000,
       status: "confirmed",

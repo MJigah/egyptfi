@@ -5,6 +5,7 @@ import { getPaymentStatusView } from "@/lib/payment-status"
 export interface SettlementSource {
   ref: string
   amount: number
+  currency?: string | null
   status?: string | null
   date?: string | null
 }
@@ -13,6 +14,8 @@ export interface SettlementRow {
   ref: string
   /** What the customer paid: the invoice amount, which already includes the fee. */
   gross: number
+  /** The invoice currency; gross, fee and net are all in it. */
+  currency: string | null | undefined
   /** Share of `gross` that is the platform fee. Derived, not stored. */
   fee: number
   /** `gross` minus `fee`: what reaches the merchant. Derived, not stored. */
@@ -39,6 +42,7 @@ export function toSettlementRows(invoices: readonly SettlementSource[]): Settlem
     .map((invoice) => ({
       ref: invoice.ref,
       gross: invoice.amount,
+      currency: invoice.currency,
       ...splitSettlement(invoice.amount),
       status: invoice.status,
       created: invoice.date,

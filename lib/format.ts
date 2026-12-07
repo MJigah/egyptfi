@@ -9,6 +9,24 @@ export function formatUsd(value: number): string {
   return usd.format(Number.isFinite(value) ? value : 0)
 }
 
+/**
+ * An amount in its own currency: "$1,200.00", "₦101.08". Falls back to "101.08 XYZ" for a code Intl does not
+ * know, and to USD when the currency is missing. Never labels an amount with a currency it is not in.
+ */
+export function formatMoney(value: number, currency: string | null | undefined): string {
+  const amount = Number.isFinite(value) ? value : 0
+  const code = (currency ?? "USD").trim().toUpperCase() || "USD"
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: code,
+      currencyDisplay: "narrowSymbol",
+    }).format(amount)
+  } catch {
+    return `${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${code}`
+  }
+}
+
 /** "Sept 5" style label, or an empty string when the input is not a valid date. */
 export function formatShortDate(input: string | number | Date | null | undefined): string {
   if (input === null || input === undefined || input === "") return ""

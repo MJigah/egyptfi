@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 import { EmptyState } from "@/components/empty-state"
-import { formatUsd } from "@/lib/format"
+import { formatMoney } from "@/lib/format"
 import { useInvoices } from "../_hooks/use-invoices"
 import { StatusPill } from "./status-pill"
 
@@ -99,7 +99,7 @@ export function PaymentSearch() {
                       <span className="block truncate text-xs text-muted-foreground">{inv.ref}</span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end">
-                      <span className="text-sm font-medium text-foreground">{formatUsd(inv.amount)}</span>
+                      <span className="text-sm font-medium text-foreground">{formatMoney(inv.amount, inv.currency)}</span>
                       <StatusPill status={inv.status} variant="text" className="text-xs" />
                     </span>
                   </Link>

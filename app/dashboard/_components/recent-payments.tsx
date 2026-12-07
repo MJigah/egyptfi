@@ -5,7 +5,7 @@ import { ChevronRight, ReceiptText, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { EmptyState } from "@/components/empty-state"
-import { formatShortDate, formatUsd } from "@/lib/format"
+import { formatMoney, formatShortDate } from "@/lib/format"
 import type { DashboardInvoice, InvoicesState } from "../_hooks/use-invoices"
 import { assetNetwork } from "./payment-display"
 import { StatusPill } from "./status-pill"
@@ -87,7 +87,7 @@ export function RecentPayments({ invoices }: { invoices: InvoicesState }) {
                       <p className="truncate">{inv.description || "Payment link"}</p>
                       <p className="mt-1.5 truncate text-sm">{inv.ref}</p>
                     </td>
-                    <td className="px-2.5 py-5">{formatUsd(inv.amount)}</td>
+                    <td className="px-2.5 py-5">{formatMoney(inv.amount, inv.currency)}</td>
                     <td className="px-2.5 py-5">{assetNetwork(inv)}</td>
                     <td className="px-2.5 py-5"><StatusPill status={inv.status} /></td>
                     <td className="px-2.5 py-5">{formatShortDate(inv.date)}</td>
@@ -104,7 +104,7 @@ export function RecentPayments({ invoices }: { invoices: InvoicesState }) {
                     <p className="mt-1.5 truncate">{inv.ref}</p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="text-xl font-semibold">{formatUsd(inv.amount)}</p>
+                    <p className="text-xl font-semibold">{formatMoney(inv.amount, inv.currency)}</p>
                     <StatusPill status={inv.status} variant="text" />
                   </div>
                 </li>
