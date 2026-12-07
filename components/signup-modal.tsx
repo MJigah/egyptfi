@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { PinField } from "@/components/auth/pin-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -65,8 +66,6 @@ export const SignupModal: React.FC<SignupModalProps> = ({
     pin: "",
     confirmPin: "",
   });
-  const pinRefs = useRef<(HTMLInputElement | null)[]>([]);
-  const confirmPinRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [isPending, setIsPending] = useState(false);
@@ -122,50 +121,6 @@ const [isResending, setIsResending] = useState(false);
 
   const validatePin = (pin: string) => {
     return /^\d{6}$/.test(pin);
-  };
-
-  const renderPinInputs = (
-    value: string,
-    onChange: (value: string) => void,
-    refs: React.MutableRefObject<(HTMLInputElement | null)[]>
-  ) => {
-    const digits = value.split("");
-
-    return (
-      <div className="flex justify-center space-x-2">
-        {Array.from({ length: 6 }, (_, index) => (
-          <input
-            key={index}
-            ref={(el) => {
-              refs.current[index] = el;
-            }}
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={1}
-            value={digits[index] || ""}
-            onChange={(e) => {
-              const newDigit = e.target.value.replace(/\D/g, "");
-              const newDigits = [...digits];
-              newDigits[index] = newDigit;
-              const newValue = newDigits.join("").slice(0, 6);
-              onChange(newValue);
-
-              // Auto-focus next input
-              if (newDigit && index < 5) {
-                refs.current[index + 1]?.focus();
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Backspace" && !digits[index] && index > 0) {
-                refs.current[index - 1]?.focus();
-              }
-            }}
-            className="w-12 h-12 text-center text-lg font-semibold border-2 border-muted rounded-lg focus:border-primary focus:outline-none"
-          />
-        ))}
-      </div>
-    );
   };
 
   const handleInputChange = (field: keyof SignupData, value: string) => {
@@ -500,11 +455,12 @@ const [isResending, setIsResending] = useState(false);
               </p>
             </div>
             <div className="space-y-2">
-              {renderPinInputs(
-                signupData.pin,
-                (value) => handleInputChange("pin", value),
-                pinRefs
-              )}
+              <PinField
+                value={signupData.pin}
+                onChange={(value) => handleInputChange("pin", value)}
+                label="Choose a 6-digit PIN"
+                autoFocus
+              />
             </div>
           </div>
         );
@@ -522,11 +478,12 @@ const [isResending, setIsResending] = useState(false);
               </p>
             </div>
             <div className="space-y-2">
-              {renderPinInputs(
-                signupData.confirmPin,
-                (value) => handleInputChange("confirmPin", value),
-                confirmPinRefs
-              )}
+              <PinField
+                value={signupData.confirmPin}
+                onChange={(value) => handleInputChange("confirmPin", value)}
+                label="Confirm your 6-digit PIN"
+                autoFocus
+              />
             </div>
           </div>
         );

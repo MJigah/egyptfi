@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSignIn, useAuth } from "@clerk/nextjs";
+import { PinField } from "@/components/auth/pin-field";
 import { saveMerchantLogin } from "@/lib/merchant-session";
 import { LOGIN_UNAVAILABLE_MESSAGE, readJson, type MerchantLoginResponse } from "@/lib/api-client";
 
@@ -37,13 +38,16 @@ interface LoginData {
   pin: string;
 }
 
+interface ClerkErrorShape {
+  errors?: { code?: string; message?: string }[];
+}
+
 export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   const [currentStep, setCurrentStep] = useState<LoginStep>("email");
   const [loginData, setLoginData] = useState<LoginData>({
     email: "",
     pin: "",
   });
-  const pinRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>("");
   const router = useRouter();
@@ -65,53 +69,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   };
 
   const validatePin = (pin: string) => {
-    console.log(pin);
-    
     return /^\d{6}$/.test(pin);
-  };
-
-  const renderPinInputs = (
-    value: string,
-    onChange: (value: string) => void,
-    refs: React.MutableRefObject<(HTMLInputElement | null)[]>
-  ) => {
-    const digits = value.split("");
-
-    return (
-      <div className="flex justify-center space-x-2">
-        {Array.from({ length: 6 }, (_, index) => (
-          <input
-            key={index}
-            ref={(el) => {
-              refs.current[index] = el;
-            }}
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={1}
-            value={digits[index] || ""}
-            onChange={(e) => {
-              const newDigit = e.target.value.replace(/\D/g, "");
-              const newDigits = [...digits];
-              newDigits[index] = newDigit;
-              const newValue = newDigits.join("").slice(0, 6);
-              onChange(newValue);
-
-              // Auto-focus next input
-              if (newDigit && index < 5) {
-                refs.current[index + 1]?.focus();
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Backspace" && !digits[index] && index > 0) {
-                refs.current[index - 1]?.focus();
-              }
-            }}
-            className="w-12 h-12 text-center text-lg font-semibold border-2 border-muted rounded-lg focus:border-primary focus:outline-none transition-colors"
-          />
-        ))}
-      </div>
-    );
   };
 
   const handleInputChange = (field: keyof LoginData, value: string) => {
@@ -126,8 +84,6 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
         return;
       }
       setCurrentStep("pin");
-      // Auto-focus first PIN input after transition
-      setTimeout(() => pinRefs.current[0]?.focus(), 100);
     }
   };
 
@@ -137,8 +93,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
     }
   };
 
-  const handleLogin = async () => {
-    if (!validatePin(loginData.pin)) {
+  const handleLogin = async (pin: string = loginData.pin) => {
+    if (!validatePin(pin)) {
       setError("PIN must be exactly 6 digits");
       return;
     }
@@ -154,7 +110,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
     try {
       // Create password from PIN (same format as signup)
-      const strongPassword = `${loginData.pin}EgyptFi2024!`;
+      const strongPassword = `${pin}EgyptFi2024!`;
 
       // Attempt to sign in with Clerk
       const result = await signIn.create({
@@ -201,13 +157,11 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
       } else {
         throw new Error(`Unexpected login status: ${result.status}`);
       }
-    } catch (err: any) {
-      console.error("Login error:", err);
-      
+    } catch (err: unknown) {
       let errorMessage = "Invalid email or PIN. Please try again.";
-      
-      if (err.errors && err.errors.length > 0) {
-        const clerkError = err.errors[0];
+      const clerkError = (err as ClerkErrorShape | null)?.errors?.[0];
+
+      if (clerkError) {
         if (clerkError.code === "form_password_incorrect") {
           errorMessage = "Incorrect PIN. Please try again.";
         } else if (clerkError.code === "form_identifier_not_found") {
@@ -218,7 +172,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
       } else if (err instanceof Error) {
         errorMessage = err.message;
       }
-      
+
       setError(errorMessage);
       setCurrentStep("pin"); // Go back to PIN step on error
     } finally {
@@ -279,17 +233,14 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
               </p>
             </div>
             <div className="space-y-4">
-              {renderPinInputs(
-                loginData.pin,
-                (value) => {
-                  handleInputChange("pin", value);
-                  // Auto-submit when all 6 digits are entered
-                  if (value.length === 6) {
-                    setTimeout(() => handleLogin(), 300);
-                  }
-                },
-                pinRefs
-              )}
+              <PinField
+                value={loginData.pin}
+                onChange={(value) => handleInputChange("pin", value)}
+                onComplete={(value) => void handleLogin(value)}
+                label="Your 6-digit PIN"
+                invalid={!!error}
+                autoFocus
+              />
               <div className="text-center">
                 <button
                   type="button"
@@ -408,7 +359,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             </Button>
 
             <Button
-              onClick={currentStep === "pin" ? handleLogin : handleNext}
+              onClick={() => void (currentStep === "pin" ? handleLogin() : handleNext())}
               disabled={
                 isLoading ||
                 (currentStep === "email" && !loginData.email) ||
