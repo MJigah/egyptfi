@@ -9,7 +9,7 @@ import { AuthDivider } from "@/components/auth/auth-divider"
 import { AuthHeading } from "@/components/auth/auth-heading"
 import { FloatingField } from "@/components/auth/floating-field"
 import { SocialButton, type SocialProvider } from "@/components/auth/social-button"
-import { CtaButton } from "@/components/landing/cta-button"
+import { CtaButton, ctaCompactClass } from "@/components/landing/cta-button"
 import type { AuthMode } from "@/lib/auth-errors"
 
 const schema = z.object({
@@ -88,11 +88,11 @@ export function EmailStep({
     <form
       noValidate
       onSubmit={handleSubmit(({ email }) => onSubmit(email))}
-      className="flex w-full flex-col gap-[60px]"
+      className="flex w-full flex-col gap-8"
     >
       <AuthHeading title={copy.title} subtitle={copy.subtitle} />
 
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-4">
         <FloatingField
           {...emailField}
           onChange={(event) => {
@@ -106,23 +106,23 @@ export function EmailStep({
           autoFocus
           disabled={busy}
           error={errors.email?.message ?? serverError}
-          icon={<Image src="/auth/icons/email.svg" alt="" width={18} height={18} aria-hidden />}
+          icon={<Image src="/auth/icons/email.svg" alt="" width={16} height={16} aria-hidden />}
         />
         <CtaButton
           type="submit"
           fullWidth
           loading={sending}
           disabled={busy}
-          arrowClassName="max-md:hidden"
-          className="h-[76px] rounded-[36px] text-base md:h-[86px] md:rounded-full"
+          arrowClassName="size-4 max-md:hidden"
+          className={ctaCompactClass}
         >
           {sending ? "Sending code…" : copy.cta}
         </CtaButton>
       </div>
 
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-4">
         <AuthDivider>{copy.divider}</AuthDivider>
-        <div className="flex gap-10">
+        <div className="flex gap-4">
           <SocialButton
             provider="apple"
             onClick={() => onOAuth("apple")}
@@ -138,22 +138,15 @@ export function EmailStep({
         </div>
       </div>
 
-      <div className="flex flex-col items-center gap-1 text-center font-sans text-base text-muted-foreground">
-        <p>
-          {copy.switchPrompt}{" "}
-          <Link
-            href={copy.switchHref}
-            className="inline-flex min-h-11 items-center px-1 text-foreground underline underline-offset-4"
-          >
-            {copy.switchLabel}
-          </Link>
-        </p>
-        {mode === "signin" && (
-          <Link href="/login/wallet" className="inline-flex min-h-11 items-center px-1 underline underline-offset-4">
-            Use a crypto wallet instead
-          </Link>
-        )}
-      </div>
+      <p className="text-center font-sans text-sm text-muted-foreground">
+        {copy.switchPrompt}{" "}
+        <Link
+          href={copy.switchHref}
+          className="inline-flex min-h-11 items-center px-1 text-foreground underline underline-offset-4"
+        >
+          {copy.switchLabel}
+        </Link>
+      </p>
     </form>
   )
 }

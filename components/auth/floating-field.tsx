@@ -31,7 +31,7 @@ export const FloatingField = forwardRef<HTMLInputElement, FloatingFieldProps>(fu
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="relative pt-2.5 [--field-h:76px] md:[--field-h:86px]">
+      <div className="relative pt-2.5 [--field-h:48px]">
         <input
           ref={ref}
           id={inputId}
@@ -39,7 +39,7 @@ export const FloatingField = forwardRef<HTMLInputElement, FloatingFieldProps>(fu
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           className={cn(
-            "peer block h-[var(--field-h)] w-full rounded-[36px] border-[0.6px] border-input bg-transparent px-[30px] font-inter text-base text-foreground outline-none md:rounded-full",
+            "peer block h-[var(--field-h)] w-full rounded-full border-[0.6px] border-input bg-transparent px-5 font-inter text-base text-foreground outline-none md:text-sm",
             "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
             "focus:border-ring focus:ring-[3px] focus:ring-ring/10",
             "disabled:cursor-not-allowed disabled:opacity-60",
@@ -50,11 +50,11 @@ export const FloatingField = forwardRef<HTMLInputElement, FloatingFieldProps>(fu
         <label
           htmlFor={inputId}
           className={cn(
-            "pointer-events-none absolute left-0 top-2.5 flex origin-left items-center gap-1 whitespace-nowrap bg-[var(--auth-bg)] px-1 font-inter text-base text-muted-foreground",
+            "pointer-events-none absolute left-0 top-2.5 flex origin-left items-center gap-1 whitespace-nowrap bg-[var(--auth-bg)] px-1 font-inter text-sm text-muted-foreground",
             "transition-transform duration-150 motion-reduce:transition-none",
-            "[transform:translate(26px,calc(var(--field-h)/2_-_50%))]",
-            "peer-focus:[transform:translate(22px,-50%)_scale(0.9)]",
-            "peer-[:not(:placeholder-shown)]:[transform:translate(22px,-50%)_scale(0.9)]",
+            "[transform:translate(16px,calc(var(--field-h)/2_-_50%))]",
+            "peer-focus:[transform:translate(16px,-50%)_scale(0.85)]",
+            "peer-[:not(:placeholder-shown)]:[transform:translate(16px,-50%)_scale(0.85)]",
           )}
         >
           {icon}
@@ -71,7 +71,7 @@ export const FloatingField = forwardRef<HTMLInputElement, FloatingFieldProps>(fu
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={transition.fast}
-            className="mt-3 flex items-start gap-2 px-[30px] font-inter text-sm text-destructive"
+            className="mt-2 flex items-start gap-2 px-5 font-inter text-sm text-destructive"
           >
             <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
             <span>{error}</span>

@@ -15,7 +15,9 @@ interface AuthShellProps {
 
 /**
  * Page frame for sign up and sign in (Figma node 1898:1734).
- * Desktop: art panel (655) and form column (545) side by side with 40px between them.
+ * The frame is one viewport tall and the page never scrolls. On a very short window the form column
+ * scrolls by itself, so no field or button is ever cut off.
+ * Desktop: two equal halves, the art panel flush to the window edges and the form (up to 400px) centred beside it.
  * Mobile: form only, the art is not rendered at all so no physics runs on phones.
  * `--auth-bg` is the page colour; floating field labels use it to cut the notch in their border.
  */
@@ -27,14 +29,14 @@ export function AuthShell({ showPanel = true, children }: AuthShellProps) {
   const panelVisible = showPanel && mounted && !isMobile
 
   return (
-    <main className="min-h-svh bg-[var(--auth-bg)] [--auth-bg:var(--surface)] md:[--auth-bg:var(--background)]">
-      <div className="mx-auto flex min-h-svh w-full max-w-[1440px] items-center gap-10 px-[18px] py-14 md:px-10 md:py-10 lg:p-[100px]">
+    <main className="h-dvh overflow-hidden bg-[var(--auth-bg)] [--auth-bg:var(--surface)] md:[--auth-bg:var(--background)]">
+      <div className="flex h-full w-full">
         <AnimatePresence initial={false}>
           {panelVisible && (
             <motion.div
               key="panel"
               aria-hidden
-              className="relative min-h-[560px] flex-[655_1_0] self-stretch overflow-clip bg-surface lg:min-h-[665px]"
+              className="relative h-full w-1/2 shrink-0 overflow-clip bg-surface"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -45,8 +47,13 @@ export function AuthShell({ showPanel = true, children }: AuthShellProps) {
           )}
         </AnimatePresence>
 
-        <motion.div layout="position" transition={spring} className="mx-auto w-full max-w-[545px] flex-[545_1_0] md:p-10">
-          {children}
+        {/* The side padding leaves room for focus rings and the button's hover scale inside the scroll box. */}
+        <motion.div
+          layout="position"
+          transition={spring}
+          className="flex h-full min-w-0 flex-1 flex-col overflow-y-auto px-5 py-6 md:px-3"
+        >
+          <div className="mx-auto my-auto w-full max-w-[400px]">{children}</div>
         </motion.div>
       </div>
     </main>

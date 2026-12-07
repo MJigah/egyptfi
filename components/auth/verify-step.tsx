@@ -45,22 +45,21 @@ export function VerifyStep({ email, error, resending, onSubmit, onResend, onChan
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-10 md:gap-[60px]">
+    <div className="flex w-full flex-col items-center gap-8">
       <AuthHeading
         title="Verify It’s You"
         subtitle={subtitle}
         subtitleFont="sans"
-        compactTitle
         subtitleDesktopOnly
       />
 
-      <div className="flex w-full flex-col items-center gap-10">
-        <Image src="/auth/icons/envelope.svg" alt="" width={70} height={70} aria-hidden className="dark:invert" />
-        <p className="max-w-full break-words text-center font-sans text-lg text-muted-foreground md:hidden">
+      <div className="flex w-full flex-col items-center gap-6">
+        <Image src="/auth/icons/envelope.svg" alt="" width={48} height={48} aria-hidden className="dark:invert" />
+        <p className="max-w-full break-words text-center font-sans text-sm text-muted-foreground md:hidden">
           {subtitle}
         </p>
 
-        <div className="flex w-full flex-col items-center gap-9">
+        <div className="flex w-full flex-col items-center gap-6">
           <OtpField value={code} onChange={setCode} onComplete={handleComplete} invalid={!!error} />
 
           <AnimatePresence initial={false}>
@@ -71,9 +70,9 @@ export function VerifyStep({ email, error, resending, onSubmit, onResend, onChan
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={transition.fast}
-                className="-mt-4 flex items-start gap-2 text-center font-sans text-base text-destructive"
+                className="flex items-start gap-2 text-center font-sans text-sm text-destructive"
               >
-                <AlertCircle aria-hidden className="mt-1 size-4 shrink-0" />
+                <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
                 <span>{error}</span>
               </motion.p>
             )}
@@ -84,7 +83,7 @@ export function VerifyStep({ email, error, resending, onSubmit, onResend, onChan
             <button
               type="button"
               onClick={onChangeEmail}
-              className="min-h-11 rounded-full px-4 font-sans text-base text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/20"
+              className="min-h-11 rounded-full px-4 font-sans text-sm text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/20"
             >
               Use a different email
             </button>

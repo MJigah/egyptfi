@@ -43,7 +43,7 @@ function GoogleMark() {
   )
 }
 
-/** "Apple" and "Google" pills from the design: outlined, 76px tall, icon plus label. */
+/** "Apple" and "Google" pills from the design: outlined, button height, icon plus label. */
 export function SocialButton({ provider, onClick, loading = false, disabled = false }: SocialButtonProps) {
   const isApple = provider === "apple"
   const inactive = disabled || loading
@@ -57,8 +57,8 @@ export function SocialButton({ provider, onClick, loading = false, disabled = fa
       whileTap={inactive ? undefined : { scale: 0.97 }}
       transition={transition.fast}
       className={cn(
-        "flex h-[76px] min-w-0 flex-1 items-center justify-center gap-2.5 rounded-[36px] border-[0.6px] border-input px-[30px] py-2.5",
-        "font-inter text-base text-muted-foreground outline-none",
+        "flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border-[0.6px] border-input px-4",
+        "font-inter text-sm text-muted-foreground outline-none",
         "transition-colors duration-150 hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/20",
         "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent",
       )}

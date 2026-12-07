@@ -20,7 +20,7 @@ function OtpSlot({ index, invalid, masked }: { index: number; invalid: boolean; 
     <div
       data-active={active}
       className={cn(
-        "relative flex h-[59px] min-w-0 flex-1 items-center justify-center rounded-2xl border-[0.6px] border-primary font-display text-2xl text-foreground",
+        "relative flex h-12 min-w-0 flex-1 items-center justify-center rounded-xl border-[0.6px] border-primary font-display text-lg text-foreground",
         "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
         active && "border-2 border-primary",
         invalid && "border-destructive data-[active=true]:border-destructive",
@@ -37,7 +37,7 @@ function OtpSlot({ index, invalid, masked }: { index: number; invalid: boolean; 
         </motion.span>
       )}
       {slot?.hasFakeCaret && (
-        <span aria-hidden className="absolute h-6 w-px bg-foreground motion-safe:animate-pulse" />
+        <span aria-hidden className="absolute h-5 w-px bg-foreground motion-safe:animate-pulse" />
       )}
     </div>
   )
@@ -96,7 +96,7 @@ export function OtpField({
         aria-invalid={invalid || undefined}
         containerClassName="w-full"
       >
-        <InputOTPGroup className="w-full gap-1.5 md:gap-[18px]">
+        <InputOTPGroup className="w-full gap-2 md:gap-3">
           {Array.from({ length: LENGTH }, (_, i) => (
             <OtpSlot key={i} index={i} invalid={invalid} masked={masked} />
           ))}

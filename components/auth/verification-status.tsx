@@ -14,7 +14,7 @@ import { spring } from "@/lib/motion"
  */
 export function VerifyingView() {
   return (
-    <div role="status" className="mx-auto flex w-full max-w-[334px] flex-col items-center gap-[34px]">
+    <div role="status" className="mx-auto flex w-full max-w-[334px] flex-col items-center gap-6">
       <div className="relative size-20">
         <motion.div
           aria-hidden
@@ -33,7 +33,7 @@ export function VerifyingView() {
           className="absolute left-[5px] top-[5px] dark:invert"
         />
       </div>
-      <p className="text-center font-sans text-lg text-muted-foreground">
+      <p className="text-center font-sans text-sm text-muted-foreground">
         We’re verifying your email and setting things up. Just a moment!
       </p>
     </div>
@@ -46,18 +46,18 @@ export function VerifyingView() {
  */
 export function SuccessView() {
   return (
-    <div role="status" className="mx-auto flex w-full max-w-[414px] flex-col items-center gap-[60px]">
+    <div role="status" className="mx-auto flex w-full max-w-[414px] flex-col items-center gap-6">
       <AuthHeading
         title="You’re set!"
         subtitle="Verification complete. You can proceed to your dashboard"
         subtitleFont="sans"
       />
       <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}>
-        <Image src="/auth/icons/check.svg" alt="" width={126} height={126} aria-hidden />
+        <Image src="/auth/icons/check.svg" alt="" width={80} height={80} aria-hidden />
       </motion.div>
       <Link
         href={AUTH_REDIRECT}
-        className="-mt-6 inline-flex min-h-11 items-center rounded-full px-4 font-sans text-lg text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20"
+        className="inline-flex min-h-11 items-center rounded-full px-4 font-sans text-sm text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20"
       >
         Go to dashboard
       </Link>
