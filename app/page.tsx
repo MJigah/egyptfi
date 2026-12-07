@@ -11,14 +11,11 @@ import { About } from "@/components/landing/about";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { StackLayer } from "@/components/landing/stack-layer";
 import { SignupModal } from "@/components/signup-modal";
-import { LoginModal } from "@/components/signin-modal";
 
 export default function HomePage() {
   const [showSignupModal, setShowSignupModal] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
 
   const handleGetStarted = () => setShowSignupModal(true);
-  const handleLogin = () => setShowLoginModal(true);
 
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
@@ -26,19 +23,14 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Outside the scroll stack: a layer's blur filter would trap a fixed child inside it. */}
+      <LandingNav onScrollToSection={scrollToSection} />
+
       <main>
         {/* Scroll stack: the hero and each "How it works" panel stick, the next slides over. */}
         <div className="relative">
-          {/* Nav sits over the hero, so the stickers can drop in behind it */}
           <StackLayer className="relative bg-background motion-safe:md:sticky motion-safe:md:top-[min(0px,calc(100svh-640px))]">
             <Hero onGetStarted={handleGetStarted} />
-            <div className="absolute inset-x-0 top-0 z-20 md:pt-[30px]">
-              <LandingNav
-                onGetStarted={handleGetStarted}
-                onLogin={handleLogin}
-                onScrollToSection={scrollToSection}
-              />
-            </div>
           </StackLayer>
           <HowItWorks />
         </div>
@@ -53,14 +45,6 @@ export default function HomePage() {
       <SignupModal
         isOpen={showSignupModal}
         onClose={() => setShowSignupModal(false)}
-      />
-      <LoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-        onSwitchToSignup={() => {
-          setShowLoginModal(false);
-          setShowSignupModal(true);
-        }}
       />
     </div>
   );

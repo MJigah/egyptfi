@@ -17,7 +17,7 @@ interface HeroProps {
  *  - CTA: Inter Regular 16px, white on #1a1c20, 215x80 pill
  *  - gaps: 56px heading to subtitle, 56px subtitle to CTA; sparkle 50px left of the heading
  * The text layer ignores pointer events so stickers behind it stay draggable; only the CTA is clickable.
- * The text block is centred in the hero (top padding offsets the overlaid nav; larger bottom padding lifts it slightly above true centre). The nav is overlaid by app/page.tsx.
+ * The text block is centred in the hero (top padding offsets the overlaid nav; larger bottom padding lifts it slightly above true centre). The nav is fixed over it (components/landing/landing-nav.tsx).
  */
 export function Hero({ onGetStarted }: HeroProps) {
   return (
