@@ -1,0 +1,1809 @@
+<section id="1461:4460" name="MARCHANT DASH BOARD" x="19859" y="-2459" width="19659" height="8384">
+  <frame id="1451:3299" name="OVERVIEW " x="1971" y="600" width="1440" height="1024">
+    <frame id="1992:3030" name="body " x="20" y="41" width="1400" height="936.800048828125">
+      <instance id="1453:3557" name="NAV BAR " x="0" y="0" width="264" height="864" />
+      <frame id="1992:3029" name="right section " x="284" y="0" width="1116" height="936.800048828125">
+        <symbol id="1477:1109" name="heading " x="0" y="0" width="1116" height="80" />
+        <frame id="1453:3389" name="data" x="0" y="104" width="1116" height="181">
+          <frame id="1452:3368" name="Frame 317" x="0" y="4" width="318" height="173">
+            <frame id="1452:3367" name="Frame 316" x="20" y="20" width="278" height="25">
+              <text id="1451:3357" name="Available balance" x="0" y="0" width="146" height="25" />
+              <frame id="2292:5251" name="Wallet" x="254" y="0.5" width="24" height="24" />
+            </frame>
+            <frame id="1452:3364" name="Frame 315" x="20" y="65" width="218" height="77">
+              <text id="1451:3358" name="$8,4200" x="0" y="0" width="218" height="48" />
+              <text id="1451:3359" name="Ready to withdraw" x="0" y="58" width="218" height="19" />
+            </frame>
+          </frame>
+          <frame id="1453:3369" name="Frame 318" x="419" y="4" width="278" height="173">
+            <frame id="1453:3370" name="Frame 316" x="20" y="20" width="238" height="25">
+              <text id="1453:3371" name="Pending settlement" x="0" y="0" width="164" height="25" />
+              <frame id="2296:5253" name="Clock" x="214" y="0.5" width="24" height="24" />
+            </frame>
+            <frame id="1453:3373" name="Frame 315" x="20" y="65" width="238" height="77">
+              <text id="1453:3374" name="$1,240" x="0" y="0" width="238" height="48" />
+              <text id="1453:3375" name="Being converted" x="0" y="58" width="238" height="19" />
+            </frame>
+          </frame>
+          <frame id="1453:3376" name="Frame 319" x="798" y="0" width="318" height="181">
+            <frame id="1453:3377" name="Frame 316" x="20" y="20" width="278" height="25">
+              <text id="1453:3378" name="Treasury" x="0" y="0" width="74" height="25" />
+              <frame id="2298:5255" name="LockSimple" x="254" y="0.5" width="24" height="24" />
+            </frame>
+            <frame id="1453:3380" name="Frame 315" x="20" y="65" width="278" height="96">
+              <text id="1453:3381" name="$3,000" x="0" y="0" width="278" height="48" />
+              <text id="1453:3382" name="Allocated to approved funds, not guaranteed" x="0" y="58" width="278" height="38" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1453:3388" name="upgrade " x="0" y="309" width="1116" height="122">
+          <frame id="1453:3386" name="Frame 320" x="30" y="30" width="524" height="62">
+            <text id="1453:3384" name="You&#39;re close to your Tier 2 transaction limit" x="0" y="0" width="524" height="30" />
+            <text id="1453:3385" name="$2,000.00 remaining this cycle." x="0" y="40" width="524" height="22" />
+          </frame>
+          <text id="1453:3387" name="Upgrade" x="994" y="47.5" width="92" height="27" />
+        </frame>
+        <frame id="1547:1467" name="Frame 424" x="0" y="455" width="1116" height="481.8000183105469">
+          <frame id="1453:3467" name="recend heading " x="0" y="0" width="1116" height="56">
+            <text id="1453:3390" name="Recent Transaction" x="10" y="10" width="239" height="36" />
+            <frame id="1453:3472" name="view all" x="1010" y="16" width="96" height="24">
+              <text id="1453:3473" name="View all" x="10" y="0" width="76" height="24" />
+            </frame>
+          </frame>
+          <frame id="1453:3440" name="Frame 333" x="0" y="99" width="1116" height="382.8000183105469">
+            <frame id="1453:3402" name="Frame 328" x="0" y="0" width="1116" height="53.599998474121094">
+              <frame id="1453:3393" name="Frame 323" x="0" y="0" width="250" height="39">
+                <text id="1453:3392" name="Payment" x="10" y="6" width="83" height="27" />
+              </frame>
+              <frame id="1453:3394" name="Frame 324" x="266" y="0" width="174" height="39">
+                <text id="1453:3395" name="Amount" x="10" y="6" width="75" height="27" />
+              </frame>
+              <frame id="1453:3396" name="Frame 325" x="456" y="0" width="209" height="39">
+                <text id="1453:3397" name="Asset Network" x="10" y="6" width="135" height="27" />
+              </frame>
+              <frame id="1453:3398" name="Frame 326" x="681" y="0" width="209" height="39">
+                <text id="1453:3399" name="Status" x="10" y="6" width="59" height="27" />
+              </frame>
+              <frame id="1453:3400" name="Frame 327" x="906" y="0" width="209" height="39">
+                <text id="1453:3401" name="Created" x="10" y="6" width="74" height="27" />
+              </frame>
+            </frame>
+            <frame id="1453:3439" name="Frame 332" x="0" y="73.5999984741211" width="1116" height="309.20001220703125">
+              <frame id="1453:3414" name="Frame 329" x="0" y="0" width="1116" height="94.5999984741211">
+                <frame id="1453:3403" name="Frame 323" x="0.5" y="8" width="250" height="64">
+                  <text id="1453:3404" name="Homepage redesign" x="10" y="6" width="188" height="27" />
+                  <text id="1453:3405" name="INV-0114" x="10" y="39" width="60" height="19" />
+                </frame>
+                <frame id="1453:3406" name="Frame 324" x="266.5" y="20.5" width="174" height="39">
+                  <text id="1453:3407" name="$1,200.00" x="10" y="6" width="91" height="27" />
+                </frame>
+                <frame id="1453:3408" name="Frame 325" x="456.5" y="20.5" width="209" height="39">
+                  <text id="1453:3409" name="USDC · Ethereum" x="10" y="6" width="161" height="27" />
+                </frame>
+                <frame id="1453:3410" name="Frame 326" x="681.5" y="0" width="209" height="80">
+                  <text id="1453:3411" name="Awaiting payment" x="20.5" y="26.5" width="168" height="27" />
+                </frame>
+                <frame id="1453:3412" name="Frame 327" x="906.5" y="20.5" width="209" height="39">
+                  <text id="1453:3413" name="Sept 5" x="10" y="6" width="59" height="27" />
+                </frame>
+              </frame>
+              <frame id="1453:3415" name="Frame 330" x="0" y="114.5999984741211" width="1116" height="94.5999984741211">
+                <frame id="1453:3416" name="Frame 323" x="0.5" y="8" width="250" height="64">
+                  <text id="1453:3417" name="Bulk consult retainer" x="10" y="6" width="194" height="27" />
+                  <text id="1453:3418" name="INV-1344" x="10" y="39" width="60" height="19" />
+                </frame>
+                <frame id="1453:3419" name="Frame 324" x="266.5" y="20.5" width="174" height="39">
+                  <text id="1453:3420" name="$4,800.00" x="10" y="6" width="91" height="27" />
+                </frame>
+                <frame id="1453:3421" name="Frame 325" x="456.5" y="20.5" width="209" height="39">
+                  <text id="1453:3422" name="USDC · Ethereum" x="10" y="6" width="161" height="27" />
+                </frame>
+                <frame id="1453:3423" name="Frame 326" x="681.5" y="0" width="209" height="80">
+                  <text id="1453:3424" name="Blocked" x="67.5" y="26.5" width="74" height="27" />
+                </frame>
+                <frame id="1453:3425" name="Frame 327" x="906.5" y="20.5" width="209" height="39">
+                  <text id="1453:3426" name="Sept 13" x="10" y="6" width="70" height="27" />
+                </frame>
+              </frame>
+              <frame id="1453:3427" name="Frame 331" x="0" y="229.1999969482422" width="1116" height="80">
+                <frame id="1453:3428" name="Frame 323" x="0.5" y="8" width="250" height="64">
+                  <text id="1453:3429" name="Brand system" x="10" y="6" width="128" height="27" />
+                  <text id="1453:3430" name="INV-0113" x="10" y="39" width="60" height="19" />
+                </frame>
+                <frame id="1453:3431" name="Frame 324" x="266.5" y="20.5" width="174" height="39">
+                  <text id="1453:3432" name="$3,000.00" x="10" y="6" width="91" height="27" />
+                </frame>
+                <frame id="1453:3433" name="Frame 325" x="456.5" y="20.5" width="209" height="39">
+                  <text id="1453:3434" name="USDC · Ethereum" x="10" y="6" width="161" height="27" />
+                </frame>
+                <frame id="1453:3435" name="Frame 326" x="681.5" y="0" width="209" height="80">
+                  <text id="1453:3436" name="Settled" x="72" y="26.5" width="65" height="27" />
+                </frame>
+                <frame id="1453:3437" name="Frame 327" x="906.5" y="20.5" width="209" height="39">
+                  <text id="1453:3438" name="Sept 12" x="10" y="6" width="70" height="27" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1454:3597" name="PAYMENT " x="4763" y="585" width="1440" height="1024">
+    <frame id="1992:3037" name="body" x="20" y="41" width="1400" height="864">
+      <instance id="1454:3598" name="NAV BAR " x="0" y="0" width="264" height="864" />
+      <frame id="1992:3036" name="right section " x="284" y="0" width="1116" height="622.800048828125">
+        <frame id="1454:3621" name="heading " x="0" y="0" width="1116" height="80">
+          <text id="1454:3622" name="Payment" x="10" y="25" width="89" height="30" />
+          <frame id="1477:1087" name="Frame 345" x="809" y="10" width="297" height="60">
+            <frame id="1477:1088" name="Frame 343" x="0" y="0" width="145" height="60">
+              <text id="1477:1089" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+            </frame>
+            <frame id="1477:1090" name="Frame 335" x="185" y="18" width="112" height="24">
+              <frame id="1477:1091" name="SunDim" x="0" y="0" width="24" height="24" />
+              <frame id="1477:1093" name="Bell" x="44" y="0" width="24" height="24" />
+              <frame id="1477:1095" name="UserCircle" x="88" y="0" width="24" height="24" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1454:3733" name="search " x="0" y="120" width="1116" height="80">
+          <frame id="1992:3035" name="Frame 457" x="0" y="0" width="477" height="80">
+            <frame id="1454:3723" name="search " x="0" y="0" width="334" height="80">
+              <frame id="1454:3724" name="MagnifyingGlass" x="30" y="28" width="24" height="24" />
+              <text id="1454:3722" name="Search payment, Network, Price" x="64" y="29" width="239" height="22" />
+            </frame>
+            <frame id="1454:3731" name="Frame 334" x="355" y="0" width="122" height="80">
+              <frame id="1454:3728" name="Funnel" x="25" y="28" width="24" height="24" />
+              <text id="1454:3730" name="Filter" x="59" y="29" width="38" height="22" />
+            </frame>
+          </frame>
+          <instance id="1992:3032" name="PRY BTN" x="876" y="2" width="240" height="76" />
+        </frame>
+        <frame id="1454:3632" name="Frame 333" x="0" y="240" width="1116" height="382.8000183105469">
+          <frame id="1454:3633" name="Frame 328" x="0" y="0" width="1116" height="53.599998474121094">
+            <frame id="1454:3634" name="Frame 323" x="0" y="0" width="250" height="39">
+              <text id="1454:3635" name="Payment" x="10" y="6" width="83" height="27" />
+            </frame>
+            <frame id="1454:3636" name="Frame 324" x="266" y="0" width="174" height="39">
+              <text id="1454:3637" name="Amount" x="10" y="6" width="75" height="27" />
+            </frame>
+            <frame id="1454:3638" name="Frame 325" x="456" y="0" width="209" height="39">
+              <text id="1454:3639" name="Asset Network" x="10" y="6" width="135" height="27" />
+            </frame>
+            <frame id="1454:3640" name="Frame 326" x="681" y="0" width="209" height="39">
+              <text id="1454:3641" name="Status" x="10" y="6" width="59" height="27" />
+            </frame>
+            <frame id="1454:3642" name="Frame 327" x="906" y="0" width="209" height="39">
+              <text id="1454:3643" name="Created" x="10" y="6" width="74" height="27" />
+            </frame>
+          </frame>
+          <frame id="1454:3644" name="Frame 332" x="0" y="73.5999984741211" width="1116" height="309.20001220703125">
+            <frame id="1454:3645" name="Frame 329" x="0" y="0" width="1116" height="94.5999984741211">
+              <frame id="1454:3646" name="Frame 323" x="0.5" y="8" width="250" height="64">
+                <text id="1454:3647" name="Homepage redesign" x="10" y="6" width="188" height="27" />
+                <text id="1454:3648" name="INV-0114" x="10" y="39" width="60" height="19" />
+              </frame>
+              <frame id="1454:3649" name="Frame 324" x="266.5" y="20.5" width="174" height="39">
+                <text id="1454:3650" name="$1,200.00" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1454:3651" name="Frame 325" x="456.5" y="20.5" width="209" height="39">
+                <text id="1454:3652" name="USDC · Ethereum" x="10" y="6" width="161" height="27" />
+              </frame>
+              <frame id="1986:1859" name="Frame 328" x="681.5" y="0" width="209" height="80">
+                <text id="1986:1860" name="Awaiting payment" x="20.5" y="26.5" width="168" height="27" />
+              </frame>
+              <frame id="1454:3655" name="Frame 327" x="906.5" y="20.5" width="209" height="39">
+                <text id="1454:3656" name="Sept 5" x="10" y="6" width="59" height="27" />
+              </frame>
+            </frame>
+            <frame id="1454:3657" name="Frame 330" x="0" y="114.5999984741211" width="1116" height="94.5999984741211">
+              <frame id="1454:3658" name="Frame 323" x="0.5" y="8" width="250" height="64">
+                <text id="1454:3659" name="Bulk consult retainer" x="10" y="6" width="194" height="27" />
+                <text id="1454:3660" name="INV-1344" x="10" y="39" width="60" height="19" />
+              </frame>
+              <frame id="1454:3661" name="Frame 324" x="266.5" y="20.5" width="174" height="39">
+                <text id="1454:3662" name="$4,800.00" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1454:3663" name="Frame 325" x="456.5" y="20.5" width="209" height="39">
+                <text id="1454:3664" name="USDC · Ethereum" x="10" y="6" width="161" height="27" />
+              </frame>
+              <frame id="1986:1862" name="Frame 328" x="681.5" y="0" width="209" height="80">
+                <text id="1986:1863" name="Blocked" x="67.5" y="26.5" width="74" height="27" />
+              </frame>
+              <frame id="1454:3667" name="Frame 327" x="906.5" y="20.5" width="209" height="39">
+                <text id="1454:3668" name="Sept 13" x="10" y="6" width="70" height="27" />
+              </frame>
+            </frame>
+            <frame id="1454:3669" name="Frame 331" x="0" y="229.1999969482422" width="1116" height="80">
+              <frame id="1454:3670" name="Frame 323" x="0.5" y="8" width="250" height="64">
+                <text id="1454:3671" name="Brand system" x="10" y="6" width="128" height="27" />
+                <text id="1454:3672" name="INV-0113" x="10" y="39" width="60" height="19" />
+              </frame>
+              <frame id="1454:3673" name="Frame 324" x="266.5" y="20.5" width="174" height="39">
+                <text id="1454:3674" name="$3,000.00" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1454:3675" name="Frame 325" x="456.5" y="20.5" width="209" height="39">
+                <text id="1454:3676" name="USDC · Ethereum" x="10" y="6" width="161" height="27" />
+              </frame>
+              <frame id="1986:1865" name="Frame 328" x="681.5" y="0" width="209" height="80">
+                <text id="1986:1866" name="Settled" x="72" y="26.5" width="65" height="27" />
+              </frame>
+              <frame id="1454:3679" name="Frame 327" x="906.5" y="20.5" width="209" height="39">
+                <text id="1454:3680" name="Sept 12" x="10" y="6" width="70" height="27" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1454:3748" name="SETTLEMENT " x="7489" y="585" width="1440" height="1024">
+    <frame id="1992:3060" name="body " x="20" y="41" width="1400" height="864">
+      <instance id="1454:3749" name="NAV BAR " x="0" y="0" width="264" height="864" />
+      <frame id="1992:3059" name="right sectio n " x="284" y="0" width="1116" height="636.7999877929688">
+        <frame id="1454:3750" name="heading " x="0" y="0" width="1116" height="80">
+          <text id="1454:3751" name="Settlement" x="10" y="25" width="114" height="30" />
+          <frame id="1477:1076" name="Frame 345" x="809" y="10" width="297" height="60">
+            <frame id="1477:1077" name="Frame 343" x="0" y="0" width="145" height="60">
+              <text id="1477:1078" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+            </frame>
+            <frame id="1477:1079" name="Frame 335" x="185" y="18" width="112" height="24">
+              <frame id="1477:1080" name="SunDim" x="0" y="0" width="24" height="24" />
+              <frame id="1477:1082" name="Bell" x="44" y="0" width="24" height="24" />
+              <frame id="1477:1084" name="UserCircle" x="88" y="0" width="24" height="24" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1454:3807" name="search " x="0" y="120" width="1116" height="80">
+          <frame id="1454:3808" name="search " x="0" y="0" width="334" height="80">
+            <frame id="1454:3809" name="MagnifyingGlass" x="30" y="28" width="24" height="24" />
+            <text id="1454:3811" name="Search payment, Network, Price" x="64" y="29" width="239" height="22" />
+          </frame>
+          <frame id="1454:3812" name="Frame 334" x="355" y="0" width="122" height="80">
+            <frame id="1454:3813" name="Funnel" x="25" y="28" width="24" height="24" />
+            <text id="1454:3815" name="Filter" x="59" y="29" width="38" height="22" />
+          </frame>
+        </frame>
+        <frame id="1454:3757" name="Frame 333" x="0" y="240" width="1116" height="396.79998779296875">
+          <frame id="1454:3758" name="Frame 328" x="0" y="0" width="1116" height="53.599998474121094">
+            <frame id="1454:3759" name="Frame 323" x="0" y="0" width="180" height="39">
+              <text id="1454:3760" name="Payment Ref" x="10" y="6" width="118" height="27" />
+            </frame>
+            <frame id="1454:3761" name="Frame 324" x="196" y="0" width="160" height="39">
+              <text id="1454:3762" name="Gross" x="10" y="6" width="54" height="27" />
+            </frame>
+            <frame id="1454:3855" name="Frame 328" x="372" y="0" width="174" height="39">
+              <text id="1454:3856" name="Fee" x="10" y="6" width="33" height="27" />
+            </frame>
+            <frame id="1454:3763" name="Frame 325" x="562" y="0" width="180" height="39">
+              <text id="1454:3764" name="Net settled" x="10" y="6" width="103" height="27" />
+            </frame>
+            <frame id="1454:3765" name="Frame 326" x="758" y="0" width="180" height="39">
+              <text id="1454:3766" name="Status" x="10" y="6" width="59" height="27" />
+            </frame>
+            <frame id="1454:3767" name="Frame 327" x="954" y="0" width="150" height="39">
+              <text id="1454:3768" name="Created" x="10" y="6" width="74" height="27" />
+            </frame>
+          </frame>
+          <frame id="1454:3769" name="Frame 332" x="0" y="73.5999984741211" width="1116" height="94.5999984741211">
+            <frame id="1454:3770" name="Frame 329" x="0" y="0" width="1116" height="94.5999984741211">
+              <frame id="1454:3771" name="Frame 323" x="6" y="20.5" width="180" height="39">
+                <text id="1454:3772" name="INV-0113" x="10" y="6" width="85" height="27" />
+              </frame>
+              <frame id="1454:3774" name="Frame 324" x="202" y="20.5" width="160" height="39">
+                <text id="1454:3775" name="$3,000.00" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1454:3857" name="Frame 328" x="378" y="20.5" width="174" height="39">
+                <text id="1454:3858" name="$27.00" x="10" y="6" width="63" height="27" />
+              </frame>
+              <frame id="1454:3776" name="Frame 325" x="568" y="20.5" width="180" height="39">
+                <text id="1454:3777" name="$2,973.00" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1987:1871" name="Frame 329" x="764" y="0" width="180" height="80">
+                <text id="1987:1872" name="Settled" x="57.5" y="26.5" width="65" height="27" />
+              </frame>
+              <frame id="1454:3780" name="Frame 327" x="960" y="20.5" width="150" height="39">
+                <text id="1454:3781" name="Sept 12" x="10" y="6" width="70" height="27" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1455:3859" name="Frame 333" x="0" y="188.1999969482422" width="1116" height="94.5999984741211">
+            <frame id="1455:3860" name="Frame 329" x="0" y="0" width="1116" height="94.5999984741211">
+              <frame id="1455:3861" name="Frame 323" x="6" y="20.5" width="180" height="39">
+                <text id="1455:3862" name="INV-0114`" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1455:3863" name="Frame 324" x="202" y="20.5" width="160" height="39">
+                <text id="1455:3864" name="$1,200.00" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1455:3865" name="Frame 328" x="378" y="22" width="174" height="36">
+                <text id="1455:3866" name="-" x="10" y="6" width="10" height="24" />
+              </frame>
+              <frame id="1455:3867" name="Frame 325" x="568" y="22" width="180" height="36">
+                <text id="1455:3868" name="-" x="10" y="6" width="10" height="24" />
+              </frame>
+              <frame id="1455:3869" name="Frame 326" x="764" y="0" width="180" height="80">
+                <text id="1455:3870" name="Delayed" x="52" y="26.5" width="76" height="27" />
+              </frame>
+              <frame id="1455:3871" name="Frame 327" x="960" y="20.5" width="150" height="39">
+                <text id="1455:3872" name="Sept 5" x="10" y="6" width="59" height="27" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1455:3873" name="Frame 334" x="0" y="302.79998779296875" width="1116" height="94">
+            <frame id="1455:3874" name="Frame 329" x="0" y="0" width="1116" height="94">
+              <frame id="1455:3875" name="Frame 323" x="6" y="20.5" width="180" height="39">
+                <text id="1455:3876" name="INV-0112" x="10" y="6" width="85" height="27" />
+              </frame>
+              <frame id="1455:3877" name="Frame 324" x="202" y="20.5" width="160" height="39">
+                <text id="1455:3878" name="$2,450.00" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1455:3879" name="Frame 328" x="378" y="20.5" width="174" height="39">
+                <text id="1455:3880" name="$22.00" x="10" y="6" width="63" height="27" />
+              </frame>
+              <frame id="1455:3881" name="Frame 325" x="568" y="20.5" width="180" height="39">
+                <text id="1455:3882" name="$2,427.00" x="10" y="6" width="91" height="27" />
+              </frame>
+              <frame id="1455:3883" name="Frame 326" x="764" y="0" width="180" height="80">
+                <text id="1455:3884" name="Settled" x="57.5" y="26.5" width="65" height="27" />
+              </frame>
+              <frame id="1455:3885" name="Frame 327" x="960" y="20.5" width="150" height="39">
+                <text id="1455:3886" name="Sept 10" x="10" y="6" width="70" height="27" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1456:4044" name="TREASURY " x="10626" y="585" width="1440" height="1024">
+    <instance id="1456:4045" name="NAV BAR " x="20" y="49" width="264" height="864" />
+    <frame id="1456:4046" name="heading " x="304" y="41" width="1116" height="80">
+      <text id="1456:4047" name="Treasury" x="10" y="24.5" width="108" height="31" />
+      <frame id="1477:1065" name="Frame 345" x="809" y="10" width="297" height="60">
+        <frame id="1477:1066" name="Frame 343" x="0" y="0" width="145" height="60">
+          <text id="1477:1067" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+        </frame>
+        <frame id="1477:1068" name="Frame 335" x="185" y="18" width="112" height="24">
+          <frame id="1477:1069" name="SunDim" x="0" y="0" width="24" height="24" />
+          <frame id="1477:1071" name="Bell" x="44" y="0" width="24" height="24" />
+          <frame id="1477:1073" name="UserCircle" x="88" y="0" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1457:4171" name="Frame 347" x="323" y="331" width="1099" height="76">
+      <text id="1456:4159" name="Active allocation" x="0" y="22.5" width="203" height="31" />
+      <instance id="1456:4161" name="PRY BTN" x="859" y="0" width="240" height="76" />
+    </frame>
+    <frame id="1456:4170" name="Frame 346" x="304" y="447" width="1116" height="136">
+      <frame id="1456:4166" name="Frame 345" x="30" y="38" width="388" height="60">
+        <text id="1456:4164" name="Stable Reserve — Conservative" x="0" y="0" width="388" height="27" />
+        <text id="1456:4165" name="$1,500.00 allocated · 30-day liquidity notice" x="0" y="43" width="388" height="17" />
+      </frame>
+      <instance id="1456:4167" name="SEC BTN " x="956" y="30" width="130" height="76" />
+    </frame>
+    <frame id="1457:4172" name="Frame 348" x="304" y="604" width="1116" height="126">
+      <frame id="1457:4173" name="Frame 345" x="30" y="30" width="388" height="66">
+        <text id="1457:4174" name="Withdrawal restricted" x="0" y="0" width="388" height="22" />
+        <text id="1457:4175" name="An amount is inside its liquidity notice period until Oct 3, 2026." x="0" y="32" width="388" height="34" />
+      </frame>
+    </frame>
+    <frame id="1457:4178" name="Frame 319" x="304" y="141" width="318" height="159">
+      <frame id="1457:4179" name="Frame 316" x="20" y="20" width="278" height="30">
+        <text id="1457:4180" name="Treasury balance" x="0" y="4" width="147" height="22" />
+        <frame id="2381:5357" name="Wallet" x="248" y="0" width="30" height="30" />
+      </frame>
+      <frame id="1457:4182" name="Frame 315" x="20" y="70" width="278" height="69">
+        <text id="1457:4183" name="$3,000" x="0" y="0" width="278" height="42" />
+        <text id="1457:4184" name="$1,500.00 eligible to allocate now" x="0" y="52" width="278" height="17" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1460:4389" name="INTEGRATION " x="13663" y="585" width="1440" height="1024">
+    <instance id="1460:4390" name="NAV BAR " x="20" y="49" width="264" height="864" />
+    <frame id="1460:4391" name="heading " x="304" y="41" width="1116" height="80">
+      <text id="1460:4392" name="Integration" x="10" y="24.5" width="134" height="31" />
+      <frame id="1477:1054" name="Frame 345" x="809" y="10" width="297" height="60">
+        <frame id="1477:1055" name="Frame 343" x="0" y="0" width="145" height="60">
+          <text id="1477:1056" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+        </frame>
+        <frame id="1477:1057" name="Frame 335" x="185" y="18" width="112" height="24">
+          <frame id="1477:1058" name="SunDim" x="0" y="0" width="24" height="24" />
+          <frame id="1477:1060" name="Bell" x="44" y="0" width="24" height="24" />
+          <frame id="1477:1062" name="UserCircle" x="88" y="0" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1470:827" name="Frame 368" x="304" y="177" width="1116" height="323">
+      <frame id="1470:802" name="Frame 359" x="30" y="30" width="1056" height="65.5">
+        <text id="1470:800" name="API keys" x="0" y="0" width="1056" height="22" />
+        <text id="1470:801" name="Test and live keys are kept separate." x="0" y="28" width="1056" height="17" />
+      </frame>
+      <frame id="1470:826" name="Frame 367" x="30" y="135.5" width="1056" height="157.5">
+        <frame id="1470:814" name="Frame 365" x="0" y="0" width="1056" height="80.5">
+          <frame id="1470:813" name="Frame 364" x="0" y="19" width="331" height="22">
+            <text id="1470:803" name="Live" x="0" y="0" width="58" height="22" />
+            <text id="1470:805" name="ef_live_••••••••••••7c21" x="89" y="0" width="242" height="22" />
+          </frame>
+          <frame id="1470:812" name="Frame 363" x="717.4000244140625" y="0" width="338.5999755859375" height="60">
+            <frame id="1470:807" name="Frame 360" x="0" y="0" width="91.19999694824219" height="60">
+              <text id="1470:806" name="Reveal" x="20.600000381469727" y="20.5" width="50" height="19" />
+            </frame>
+            <frame id="1470:808" name="Frame 361" x="121.19999694824219" y="0" width="91.19999694824219" height="60">
+              <text id="1470:809" name="Rotate" x="20.600000381469727" y="20.5" width="50" height="19" />
+            </frame>
+            <frame id="1470:810" name="Frame 362" x="242.39999389648438" y="0" width="96.19999694824219" height="60">
+              <text id="1470:811" name="Revoke" x="20.600000381469727" y="20.5" width="55" height="19" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1470:815" name="Frame 366" x="0" y="97.5" width="1056" height="60">
+          <frame id="1470:816" name="Frame 364" x="0" y="19" width="331" height="22">
+            <text id="1470:817" name="Test" x="0" y="0" width="58" height="22" />
+            <text id="1470:818" name="ef_test_••••••••••••0a9f" x="89" y="0" width="242" height="22" />
+          </frame>
+          <frame id="1470:819" name="Frame 363" x="717.4000244140625" y="0" width="338.5999755859375" height="60">
+            <frame id="1470:820" name="Frame 360" x="0" y="0" width="91.19999694824219" height="60">
+              <text id="1470:821" name="Reveal" x="20.600000381469727" y="20.5" width="50" height="19" />
+            </frame>
+            <frame id="1470:822" name="Frame 361" x="121.19999694824219" y="0" width="91.19999694824219" height="60">
+              <text id="1470:823" name="Rotate" x="20.600000381469727" y="20.5" width="50" height="19" />
+            </frame>
+            <frame id="1470:824" name="Frame 362" x="242.39999389648438" y="0" width="96.19999694824219" height="60">
+              <text id="1470:825" name="Revoke" x="20.600000381469727" y="20.5" width="55" height="19" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1472:836" name="VERIFICATION " x="16699" y="585" width="1440" height="1024">
+    <instance id="1472:837" name="NAV BAR " x="20" y="49" width="264" height="864" />
+    <frame id="1472:838" name="heading " x="304" y="41" width="1116" height="80">
+      <text id="1472:839" name="Verification" x="10" y="24.5" width="139" height="31" />
+      <frame id="1472:840" name="Frame 344" x="809" y="10" width="297" height="60">
+        <frame id="1472:841" name="Frame 343" x="0" y="0" width="145" height="60">
+          <text id="1472:842" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+        </frame>
+        <frame id="1472:843" name="Frame 335" x="185" y="18" width="112" height="24">
+          <frame id="1472:844" name="SunDim" x="0" y="0" width="24" height="24" />
+          <frame id="1472:846" name="Bell" x="44" y="0" width="24" height="24" />
+          <frame id="1477:1052" name="UserCircle" x="88" y="0" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1474:919" name="Frame 370" x="304" y="175" width="1116" height="151">
+      <text id="1473:913" name="Tier 2 — $2,000.00 remaining this cycle" x="30" y="30" width="1056" height="31" />
+      <frame id="1474:918" name="Frame 369" x="30" y="79" width="1056" height="5">
+        <rounded-rectangle id="1474:917" name="Rectangle 171" x="0" y="0" width="567" height="5" />
+      </frame>
+      <text id="1474:914" name="$7,000.00 of $9,000.00 used" x="30" y="102" width="1056" height="19" />
+    </frame>
+    <frame id="1474:932" name="Frame 375" x="304" y="386" width="1116" height="516.5">
+      <frame id="1474:933" name="Frame 376" x="30" y="30" width="1056" height="456.5">
+        <frame id="1474:925" name="Frame 373" x="0" y="0" width="1056" height="70.5">
+          <frame id="1476:988" name="Frame 383" x="0" y="0" width="289" height="50">
+            <frame id="1474:921" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1474:920" name="0" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1474:924" name="Frame 372" x="70" y="0" width="219" height="49">
+              <text id="1474:922" name="Tier 0 — Basic account" x="0" y="0" width="219" height="24" />
+              <text id="1474:923" name="Very limited access" x="0" y="32" width="219" height="17" />
+            </frame>
+          </frame>
+          <frame id="1476:992" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+        <frame id="1474:926" name="Frame 374" x="0" y="96.5" width="1056" height="70.5">
+          <frame id="1476:984" name="Frame 382" x="0" y="0" width="289" height="50">
+            <frame id="1474:927" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1474:928" name="1" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1474:929" name="Frame 372" x="70" y="0" width="219" height="49">
+              <text id="1474:930" name="Tier 1 — Basic identity" x="0" y="0" width="219" height="24" />
+              <text id="1474:931" name="Lower transaction capacity" x="0" y="32" width="219" height="17" />
+            </frame>
+          </frame>
+          <frame id="1476:985" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+        <frame id="1476:962" name="Frame 378" x="0" y="193" width="1056" height="70.5">
+          <frame id="1476:963" name="Frame 379" x="0" y="0" width="426" height="50">
+            <frame id="1476:964" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1476:965" name="2" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1476:966" name="Frame 372" x="70" y="0" width="356" height="49">
+              <text id="1476:967" name="Tier 2 — Enhanced identity &amp; address" x="0" y="0" width="356" height="24" />
+              <text id="1476:968" name="Lower transaction capacity" x="0" y="32" width="356" height="17" />
+            </frame>
+          </frame>
+          <frame id="1476:969" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+        <instance id="1477:1110" name="Component 10" x="0" y="289.5" width="1056" height="70.5" />
+        <frame id="1476:946" name="Frame 377" x="0" y="386" width="1056" height="70.5">
+          <frame id="1476:976" name="Frame 381" x="0" y="0" width="299" height="50">
+            <frame id="1476:947" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1476:948" name="4" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1476:949" name="Frame 372" x="70" y="0" width="229" height="49">
+              <text id="1476:950" name="Tier 4 — Business / KYB" x="0" y="0" width="229" height="24" />
+              <text id="1476:951" name="Highest approved capacity" x="0" y="32" width="229" height="17" />
+            </frame>
+          </frame>
+          <frame id="1476:977" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1477:1149" name="VERIFICATION 1" x="16699" y="1806" width="1440" height="1256">
+    <instance id="1477:1150" name="NAV BAR " x="20" y="49" width="264" height="864" />
+    <frame id="1477:1151" name="heading " x="304" y="41" width="1116" height="80">
+      <text id="1477:1152" name="Verification" x="10" y="24.5" width="139" height="31" />
+      <frame id="1477:1153" name="Frame 344" x="809" y="10" width="297" height="60">
+        <frame id="1477:1154" name="Frame 343" x="0" y="0" width="145" height="60">
+          <text id="1477:1155" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+        </frame>
+        <frame id="1477:1156" name="Frame 335" x="185" y="18" width="112" height="24">
+          <frame id="1477:1157" name="SunDim" x="0" y="0" width="24" height="24" />
+          <frame id="1477:1159" name="Bell" x="44" y="0" width="24" height="24" />
+          <frame id="1477:1161" name="UserCircle" x="88" y="0" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1477:1163" name="Frame 370" x="304" y="175" width="1116" height="151">
+      <text id="1477:1164" name="Tier 2 — $2,000.00 remaining this cycle" x="30" y="30" width="1056" height="31" />
+      <frame id="1477:1165" name="Frame 369" x="30" y="79" width="1056" height="5">
+        <rounded-rectangle id="1477:1166" name="Rectangle 171" x="0" y="0" width="567" height="5" />
+      </frame>
+      <text id="1477:1167" name="$7,000.00 of $9,000.00 used" x="30" y="102" width="1056" height="19" />
+    </frame>
+    <frame id="1477:1168" name="Frame 375" x="304" y="386" width="1116" height="677.5">
+      <frame id="1477:1169" name="Frame 376" x="30" y="30" width="1056" height="617.5">
+        <frame id="1477:1170" name="Frame 373" x="0" y="0" width="1056" height="70.5">
+          <frame id="1477:1171" name="Frame 383" x="0" y="0" width="289" height="50">
+            <frame id="1477:1172" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1477:1173" name="0" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1477:1174" name="Frame 372" x="70" y="0" width="219" height="49">
+              <text id="1477:1175" name="Tier 0 — Basic account" x="0" y="0" width="219" height="24" />
+              <text id="1477:1176" name="Very limited access" x="0" y="32" width="219" height="17" />
+            </frame>
+          </frame>
+          <frame id="1477:1177" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+        <frame id="1477:1179" name="Frame 374" x="0" y="96.5" width="1056" height="70.5">
+          <frame id="1477:1180" name="Frame 382" x="0" y="0" width="289" height="50">
+            <frame id="1477:1181" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1477:1182" name="1" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1477:1183" name="Frame 372" x="70" y="0" width="219" height="49">
+              <text id="1477:1184" name="Tier 1 — Basic identity" x="0" y="0" width="219" height="24" />
+              <text id="1477:1185" name="Lower transaction capacity" x="0" y="32" width="219" height="17" />
+            </frame>
+          </frame>
+          <frame id="1477:1186" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+        <instance id="1477:1517" name="Component 12" x="0" y="193" width="1056" height="231.5" />
+        <instance id="1477:1197" name="Component 10" x="0" y="450.5" width="1056" height="70.5" />
+        <frame id="1477:1198" name="Frame 377" x="0" y="547" width="1056" height="70.5">
+          <frame id="1477:1199" name="Frame 381" x="0" y="0" width="299" height="50">
+            <frame id="1477:1200" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1477:1201" name="4" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1477:1202" name="Frame 372" x="70" y="0" width="229" height="49">
+              <text id="1477:1203" name="Tier 4 — Business / KYB" x="0" y="0" width="229" height="24" />
+              <text id="1477:1204" name="Highest approved capacity" x="0" y="32" width="229" height="17" />
+            </frame>
+          </frame>
+          <frame id="1477:1205" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1477:1335" name="VERIFICATION 2" x="16699" y="3192" width="1440" height="1256">
+    <instance id="1477:1336" name="NAV BAR " x="20" y="49" width="264" height="864" />
+    <frame id="1477:1337" name="heading " x="304" y="41" width="1116" height="80">
+      <text id="1477:1338" name="Verification" x="10" y="24.5" width="139" height="31" />
+      <frame id="1477:1339" name="Frame 344" x="809" y="10" width="297" height="60">
+        <frame id="1477:1340" name="Frame 343" x="0" y="0" width="145" height="60">
+          <text id="1477:1341" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+        </frame>
+        <frame id="1477:1342" name="Frame 335" x="185" y="18" width="112" height="24">
+          <frame id="1477:1343" name="SunDim" x="0" y="0" width="24" height="24" />
+          <frame id="1477:1345" name="Bell" x="44" y="0" width="24" height="24" />
+          <frame id="1477:1347" name="UserCircle" x="88" y="0" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1477:1349" name="Frame 370" x="304" y="175" width="1116" height="151">
+      <text id="1477:1350" name="Tier 2 — $2,000.00 remaining this cycle" x="30" y="30" width="1056" height="31" />
+      <frame id="1477:1351" name="Frame 369" x="30" y="79" width="1056" height="5">
+        <rounded-rectangle id="1477:1352" name="Rectangle 171" x="0" y="0" width="567" height="5" />
+      </frame>
+      <text id="1477:1353" name="$7,000.00 of $9,000.00 used" x="30" y="102" width="1056" height="19" />
+    </frame>
+    <frame id="1477:1354" name="Frame 375" x="304" y="386" width="1116" height="705.5">
+      <frame id="1477:1355" name="Frame 376" x="30" y="30" width="1056" height="645.5">
+        <frame id="1477:1356" name="Frame 373" x="0" y="0" width="1056" height="70.5">
+          <frame id="1477:1357" name="Frame 383" x="0" y="0" width="289" height="50">
+            <frame id="1477:1358" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1477:1359" name="0" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1477:1360" name="Frame 372" x="70" y="0" width="219" height="49">
+              <text id="1477:1361" name="Tier 0 — Basic account" x="0" y="0" width="219" height="24" />
+              <text id="1477:1362" name="Very limited access" x="0" y="32" width="219" height="17" />
+            </frame>
+          </frame>
+          <frame id="1477:1363" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+        <frame id="1477:1365" name="Frame 374" x="0" y="96.5" width="1056" height="70.5">
+          <frame id="1477:1366" name="Frame 382" x="0" y="0" width="289" height="50">
+            <frame id="1477:1367" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1477:1368" name="1" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1477:1369" name="Frame 372" x="70" y="0" width="219" height="49">
+              <text id="1477:1370" name="Tier 1 — Basic identity" x="0" y="0" width="219" height="24" />
+              <text id="1477:1371" name="Lower transaction capacity" x="0" y="32" width="219" height="17" />
+            </frame>
+          </frame>
+          <frame id="1477:1372" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+        <instance id="1477:1452" name="Component 12" x="0" y="193" width="1056" height="70.5" />
+        <instance id="1477:1383" name="Component 10" x="0" y="289.5" width="1056" height="259.5" />
+        <frame id="1477:1384" name="Frame 377" x="0" y="575" width="1056" height="70.5">
+          <frame id="1477:1385" name="Frame 381" x="0" y="0" width="299" height="50">
+            <frame id="1477:1386" name="Frame 371" x="0" y="0" width="50" height="50">
+              <text id="1477:1387" name="4" x="10" y="13" width="30" height="24" />
+            </frame>
+            <frame id="1477:1388" name="Frame 372" x="70" y="0" width="229" height="49">
+              <text id="1477:1389" name="Tier 4 — Business / KYB" x="0" y="0" width="229" height="24" />
+              <text id="1477:1390" name="Highest approved capacity" x="0" y="32" width="229" height="17" />
+            </frame>
+          </frame>
+          <frame id="1477:1391" name="CaretDown" x="1006" y="0" width="50" height="50" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1491:979" name="CREATE PAYMENT " x="4763" y="4279" width="1440" height="1256">
+    <frame id="1992:3045" name="body " x="20" y="41" width="1400" height="864">
+      <instance id="1491:980" name="NAV BAR " x="0" y="0" width="264" height="864" />
+      <frame id="1992:3044" name="righ sectio " x="284" y="0" width="1116" height="594">
+        <frame id="1491:981" name="heading " x="0" y="0" width="1116" height="80">
+          <text id="1491:982" name="Create a Payment" x="10" y="24.5" width="220" height="31" />
+          <frame id="1491:983" name="Frame 344" x="809" y="10" width="297" height="60">
+            <frame id="1491:984" name="Frame 343" x="0" y="0" width="145" height="60">
+              <text id="1491:985" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+            </frame>
+            <frame id="1491:986" name="Frame 335" x="185" y="18" width="112" height="24">
+              <frame id="1491:987" name="SunDim" x="0" y="0" width="24" height="24" />
+              <frame id="1491:989" name="Bell" x="44" y="0" width="24" height="24" />
+              <frame id="1491:991" name="UserCircle" x="88" y="0" width="24" height="24" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1510:1206" name="Frame 393" x="0" y="134" width="1116" height="460">
+          <frame id="1510:1199" name="Frame 391" x="30" y="30" width="1056" height="269">
+            <frame id="1514:1207" name="Frame 394" x="74" y="0" width="908" height="123">
+              <frame id="1510:1154" name="Frame 390" x="0" y="0" width="424" height="123">
+                <instance id="1510:1147" name="AMOUNT COMPO " x="0" y="0" width="424" height="86" />
+                <text id="1510:1153" name="Customer pays the USDC equivalent at checkout." x="0" y="104" width="424" height="19" />
+              </frame>
+              <frame id="1510:1172" name="AMOUNT COMPO " x="484" y="0" width="424" height="86">
+                <frame id="1510:1173" name="SEC BTN " x="0" y="10" width="424" height="76">
+                  <frame id="1510:1174" name="Frame 1" x="30.600000381469727" y="29.5" width="272" height="17">
+                    <text id="1510:1177" name="e.g. Homepage redesign - final milestone" x="0" y="0" width="272" height="17" />
+                  </frame>
+                </frame>
+                <frame id="1510:1178" name="Frame 1" x="38.5" y="0" width="183" height="19">
+                  <text id="1510:1179" name="Description (optional)" x="10" y="0" width="163" height="19" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="1514:1208" name="Frame 395" x="74" y="183" width="908" height="86">
+              <frame id="1510:1180" name="AMOUNT COMPO " x="0" y="0" width="424" height="86">
+                <frame id="1510:1181" name="SEC BTN " x="0" y="10" width="424" height="76">
+                  <frame id="1510:1182" name="Frame 1" x="30.600000381469727" y="29.5" width="89" height="17">
+                    <text id="1510:1183" name="e.g. INV-0114" x="0" y="0" width="89" height="17" />
+                  </frame>
+                </frame>
+                <frame id="1510:1184" name="Frame 1" x="26" y="0" width="208" height="19">
+                  <text id="1510:1185" name="Your reference (optional)" x="10" y="0" width="188" height="19" />
+                </frame>
+              </frame>
+              <frame id="1510:1189" name="AMOUNT COMPO " x="484" y="0" width="424" height="86">
+                <frame id="1510:1190" name="SEC BTN " x="0" y="10" width="424" height="76">
+                  <frame id="1510:1191" name="Frame 1" x="30.600000381469727" y="26" width="362.79998779296875" height="24">
+                    <text id="1510:1192" name="24 hours" x="0" y="3.5" width="59" height="17" />
+                    <frame id="1510:1196" name="CaretRight" x="362.79998779296875" y="0" width="24" height="24" />
+                  </frame>
+                </frame>
+                <frame id="1510:1193" name="Frame 1" x="59" y="0" width="142" height="19">
+                  <text id="1510:1194" name="Link expire after" x="10" y="0" width="122" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1510:1205" name="Frame 392" x="30" y="354" width="1056" height="76">
+            <instance id="1510:1203" name="PRY BTN" x="74" y="0" width="296" height="76" />
+            <instance id="1510:1200" name="PRY BTN" x="424" y="0" width="558" height="76" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1519:1028" name="CREATE PAYMENT " x="4763" y="5829" width="1440" height="1256">
+    <frame id="1992:3048" name="body " x="20" y="41" width="1400" height="864">
+      <instance id="1519:1029" name="NAV BAR " x="0" y="0" width="264" height="864" />
+      <frame id="1992:3047" name="right section " x="284" y="0" width="1116" height="754">
+        <frame id="1519:1030" name="heading " x="0" y="0" width="1116" height="80">
+          <text id="1519:1031" name="Create a Payment" x="10" y="24.5" width="220" height="31" />
+          <frame id="1519:1032" name="Frame 344" x="809" y="10" width="297" height="60">
+            <frame id="1519:1033" name="Frame 343" x="0" y="0" width="145" height="60">
+              <text id="1519:1034" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+            </frame>
+            <frame id="1519:1035" name="Frame 335" x="185" y="18" width="112" height="24">
+              <frame id="1519:1036" name="SunDim" x="0" y="0" width="24" height="24" />
+              <frame id="1519:1038" name="Bell" x="44" y="0" width="24" height="24" />
+              <frame id="1519:1040" name="UserCircle" x="88" y="0" width="24" height="24" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1992:3046" name="Frame 460" x="0" y="134" width="1116" height="620">
+          <frame id="1523:1162" name="Frame 406" x="0" y="0" width="1116" height="44">
+            <frame id="1523:1163" name="CaretLeft" x="10" y="10" width="24" height="24" />
+            <text id="1523:1161" name="Back to create payment" x="44" y="12.5" width="180" height="19" />
+          </frame>
+          <frame id="1521:1148" name="Frame 404" x="0" y="84" width="1116" height="536">
+            <frame id="1521:1147" name="Frame 403" x="40" y="73" width="304" height="390">
+              <rounded-rectangle id="1523:1150" name="ChatGPT Image Sep 18, 2026, 04_22_29 PM 1" x="0" y="0" width="304" height="304" />
+              <frame id="1519:1125" name="PRY BTN" x="0" y="314" width="304" height="76">
+                <text id="1519:1127" name="Download QR" x="100.5" y="28.5" width="103" height="19" />
+              </frame>
+            </frame>
+            <frame id="1521:1146" name="Frame 402" x="395" y="30" width="681" height="476">
+              <frame id="1519:1132" name="Frame 397" x="0" y="0" width="681" height="84">
+                <text id="1519:1129" name="pay.egyptfi.com/ks/inv-0114" x="21" y="30" width="268" height="24" />
+                <frame id="1519:1131" name="Frame 396" x="585" y="11" width="85" height="62">
+                  <text id="1519:1130" name="Copy" x="20" y="20" width="45" height="22" />
+                </frame>
+              </frame>
+              <frame id="1521:1139" name="Frame 400" x="0" y="151" width="681" height="239">
+                <frame id="1521:1135" name="Frame 398" x="0" y="0" width="681" height="50">
+                  <text id="1521:1133" name="Amount" x="0" y="2.5" width="74" height="24" />
+                  <text id="1521:1134" name="$1,240.00" x="566" y="0" width="115" height="29" />
+                </frame>
+                <frame id="1521:1140" name="Frame 400" x="0" y="70" width="681" height="50">
+                  <text id="1521:1141" name="Description" x="0" y="2.5" width="108" height="24" />
+                  <text id="1521:1142" name="Homepage redesign — final milestone" x="246" y="0" width="435" height="29" />
+                </frame>
+                <frame id="1521:1143" name="Frame 401" x="0" y="140" width="681" height="50">
+                  <text id="1521:1144" name="Your reference" x="0" y="2.5" width="139" height="24" />
+                  <text id="1521:1145" name="INV-0114" x="575" y="0" width="106" height="29" />
+                </frame>
+                <frame id="1521:1136" name="Frame 399" x="0" y="210" width="681" height="29">
+                  <text id="1521:1137" name="Expires" x="0" y="2.5" width="69" height="24" />
+                  <text id="1521:1138" name="Sep 16, 2026 · 4:02 PM" x="415" y="0" width="266" height="29" />
+                </frame>
+              </frame>
+              <frame id="1523:1156" name="Frame 405" x="132.5" y="457" width="416" height="19">
+                <text id="1523:1157" name="Create another" x="0" y="0" width="116" height="19" />
+                <text id="1523:1158" name="View in payment" x="287" y="0" width="129" height="19" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1547:1484" name="PAYMENT DETAILS " x="4760" y="1804" width="1440" height="1024">
+    <frame id="1992:3040" name="body " x="20" y="41" width="1400" height="864">
+      <instance id="1547:1485" name="NAV BAR " x="0" y="0" width="264" height="864" />
+      <frame id="1992:3039" name="left section " x="284" y="0" width="1116" height="716">
+        <frame id="1547:1650" name="heading " x="0" y="0" width="1116" height="80">
+          <frame id="1547:1651" name="Frame 423" x="10" y="20" width="511" height="40">
+            <frame id="1547:1652" name="CaretLeft" x="0" y="0" width="40" height="40" />
+            <text id="1547:1654" name="Payment / Details" x="50" y="6.5" width="195" height="27" />
+          </frame>
+          <frame id="1547:1655" name="Frame 344" x="809" y="10" width="297" height="60">
+            <frame id="1547:1656" name="Frame 343" x="0" y="0" width="145" height="60">
+              <text id="1547:1657" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+            </frame>
+            <frame id="1547:1658" name="Frame 335" x="185" y="18" width="112" height="24">
+              <frame id="1547:1659" name="SunDim" x="0" y="0" width="24" height="24" />
+              <frame id="1547:1661" name="Bell" x="44" y="0" width="24" height="24" />
+              <frame id="1547:1663" name="UserCircle" x="88" y="0" width="24" height="24" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1992:3038" name="Frame 458" x="0" y="134" width="1116" height="582">
+          <frame id="1547:1527" name="Frame 422" x="0" y="0" width="1116" height="32">
+            <frame id="1547:1530" name="Frame 421" x="0" y="0" width="72" height="32">
+              <text id="1547:1531" name="Details" x="10" y="6" width="52" height="19" />
+            </frame>
+            <frame id="1547:1528" name="Frame 420" x="96" y="0" width="128" height="31">
+              <text id="1547:1529" name="Status History" x="10" y="6" width="108" height="19" />
+            </frame>
+          </frame>
+          <frame id="1547:1501" name="Frame 416" x="0" y="72" width="1116" height="510">
+            <frame id="1547:1502" name="Frame 415" x="30" y="30" width="1056" height="107">
+              <frame id="1547:1503" name="Frame 408" x="0" y="0" width="1056" height="59">
+                <text id="1547:1504" name="Brand system — phase 2" x="0" y="20" width="189" height="19" />
+                <frame id="1547:1505" name="Frame 407" x="961" y="0" width="95" height="59">
+                  <text id="1547:1506" name="Settled" x="20" y="20" width="55" height="19" />
+                </frame>
+              </frame>
+              <text id="1547:1507" name="$3,000.00" x="0" y="59" width="1056" height="48" />
+            </frame>
+            <frame id="1547:1508" name="Frame 411" x="30" y="163" width="1056" height="317">
+              <frame id="1547:1509" name="Frame 409" x="0" y="0" width="1056" height="44.599998474121094">
+                <text id="1547:1510" name="EgyptFi reference" x="0" y="2.5" width="134" height="19" />
+                <text id="1547:1511" name="EF-7C21F0A9" x="925" y="0" width="131" height="24" />
+              </frame>
+              <frame id="1547:1512" name="Frame 410" x="0" y="54.599998474121094" width="1056" height="44.599998474121094">
+                <text id="1547:1513" name="Your reference" x="0" y="2.5" width="112" height="19" />
+                <text id="1547:1514" name="INV-0113" x="970" y="0" width="86" height="24" />
+              </frame>
+              <frame id="1547:1515" name="Frame 411" x="0" y="109.19999694824219" width="1056" height="44.599998474121094">
+                <text id="1547:1516" name="Paid with" x="0" y="2.5" width="70" height="19" />
+                <text id="1547:1517" name="USDC · Ethereum" x="892" y="0" width="164" height="24" />
+              </frame>
+              <frame id="1547:1518" name="Frame 412" x="0" y="163.79998779296875" width="1056" height="44.599998474121094">
+                <text id="1547:1519" name="Gross amount" x="0" y="2.5" width="106" height="19" />
+                <text id="1547:1520" name="$3,000.00" x="958" y="0" width="98" height="24" />
+              </frame>
+              <frame id="1547:1521" name="Frame 413" x="0" y="218.39999389648438" width="1056" height="44.599998474121094">
+                <text id="1547:1522" name="Fee" x="0" y="2.5" width="28" height="19" />
+                <text id="1547:1523" name="$27.00" x="992" y="0" width="64" height="24" />
+              </frame>
+              <frame id="1547:1524" name="Frame 414" x="0" y="273" width="1056" height="44">
+                <text id="1547:1525" name="Net settled" x="0" y="2.5" width="85" height="19" />
+                <text id="1547:1526" name="$2,973.00" x="960" y="0" width="96" height="24" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1547:1571" name="PAYMENT DETAILS " x="4763" y="2961" width="1440" height="1024">
+    <frame id="1992:3043" name="body " x="20" y="41" width="1400" height="864">
+      <instance id="1547:1572" name="NAV BAR " x="0" y="0" width="264" height="864" />
+      <frame id="1992:3042" name="right sectio " x="284" y="0" width="1116" height="440.5">
+        <frame id="1547:1666" name="heading " x="0" y="0" width="1116" height="80">
+          <frame id="1547:1667" name="Frame 423" x="10" y="20" width="511" height="40">
+            <frame id="1547:1668" name="CaretLeft" x="0" y="0" width="40" height="40" />
+            <text id="1547:1670" name="Payment / Details" x="50" y="6.5" width="195" height="27" />
+          </frame>
+          <frame id="1547:1671" name="Frame 344" x="809" y="10" width="297" height="60">
+            <frame id="1547:1672" name="Frame 343" x="0" y="0" width="145" height="60">
+              <text id="1547:1673" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+            </frame>
+            <frame id="1547:1674" name="Frame 335" x="185" y="18" width="112" height="24">
+              <frame id="1547:1675" name="SunDim" x="0" y="0" width="24" height="24" />
+              <frame id="1547:1677" name="Bell" x="44" y="0" width="24" height="24" />
+              <frame id="1547:1679" name="UserCircle" x="88" y="0" width="24" height="24" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1992:3041" name="Frame 459" x="0" y="134" width="1116" height="306.5">
+          <frame id="1547:1606" name="Frame 422" x="0" y="0" width="1116" height="32">
+            <frame id="1547:1607" name="Frame 420" x="0" y="0" width="72" height="31">
+              <text id="1547:1608" name="Details" x="10" y="6" width="52" height="19" />
+            </frame>
+            <frame id="1547:1609" name="Frame 421" x="96" y="0" width="128" height="32">
+              <text id="1547:1610" name="Status History" x="10" y="6" width="108" height="19" />
+            </frame>
+          </frame>
+          <frame id="1547:1588" name="status " x="0" y="72" width="1116" height="234.5">
+            <frame id="1547:1589" name="Frame 417" x="0" y="0" width="1116" height="47">
+              <text id="1547:1590" name="Status History" x="0" y="10" width="148" height="27" />
+              <frame id="1547:1591" name="CaretLeft" x="1056" y="35.5" width="24" height="24" hidden="true" />
+            </frame>
+            <frame id="1547:1593" name="Frame 340" x="0" y="67" width="1116" height="167.5">
+              <frame id="1547:1594" name="Frame 337" x="0" y="0" width="1116" height="39.5">
+                <text id="1547:1595" name="Payment link created" x="0" y="0" width="159" height="19" />
+                <text id="1547:1596" name="Sep 12, 9:14 AM" x="994" y="0" width="122" height="19" />
+              </frame>
+              <frame id="1547:1597" name="Frame 338" x="0" y="49.5" width="1116" height="39.5">
+                <text id="1547:1598" name="Customer paid" x="0" y="0" width="111" height="19" />
+                <text id="1547:1599" name="Sep 12, 9:15 AM" x="995" y="0" width="121" height="19" />
+              </frame>
+              <frame id="1547:1600" name="Frame 340" x="0" y="99" width="1116" height="39.5">
+                <text id="1547:1601" name="Converting to USDC" x="0" y="0" width="153" height="19" />
+                <text id="1547:1602" name="ongoing" x="1054" y="0" width="62" height="19" />
+              </frame>
+              <frame id="1547:1603" name="Frame 339" x="0" y="148.5" width="1116" height="19">
+                <text id="1547:1604" name="Settled to Starknet balance" x="0" y="0" width="207" height="19" />
+                <text id="1547:1605" name="-" x="1108" y="0" width="8" height="19" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1457:4186" name="SELECT TREASURY " x="10626" y="1804" width="1440" height="1024">
+    <instance id="1457:4187" name="NAV BAR " x="20" y="49" width="264" height="864" />
+    <frame id="1546:1419" name="heading " x="304" y="41" width="1116" height="80">
+      <frame id="1546:1420" name="Frame 423" x="10" y="20" width="511" height="40">
+        <frame id="1546:1421" name="CaretLeft" x="0" y="0" width="40" height="40" />
+        <text id="1546:1423" name="Treasury / Product" x="50" y="6.5" width="193" height="27" />
+      </frame>
+      <frame id="1546:1424" name="Frame 344" x="809" y="10" width="297" height="60">
+        <frame id="1546:1425" name="Frame 343" x="0" y="0" width="145" height="60">
+          <text id="1546:1426" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+        </frame>
+        <frame id="1546:1427" name="Frame 335" x="185" y="18" width="112" height="24">
+          <frame id="1546:1428" name="SunDim" x="0" y="0" width="24" height="24" />
+          <frame id="1546:1430" name="Bell" x="44" y="0" width="24" height="24" />
+          <frame id="1546:1432" name="UserCircle" x="88" y="0" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1457:4201" name="Frame 346" x="304" y="264" width="1116" height="170">
+      <frame id="1457:4202" name="Frame 345" x="30" y="30" width="388" height="110">
+        <text id="1457:4203" name="Stable Reserve — Conservative" x="0" y="0" width="388" height="27" />
+        <text id="1457:4204" name="Lower-risk approved reserve product. Returns are not guaranteed." x="0" y="43" width="388" height="34" />
+        <frame id="1457:4266" name="Frame 349" x="0" y="93" width="196" height="17">
+          <text id="1457:4267" name="Lower Risk" x="0" y="0" width="72" height="17" />
+          <text id="1457:4268" name="30-day notice" x="102" y="0" width="94" height="17" />
+        </frame>
+      </frame>
+      <instance id="1457:4270" name="PRY BTN" x="956" y="47" width="130" height="76" />
+    </frame>
+    <frame id="1457:4273" name="Frame 350" x="304" y="464" width="1116" height="170">
+      <frame id="1457:4274" name="Frame 345" x="30" y="30" width="388" height="110">
+        <text id="1457:4275" name="Growth Reserve" x="0" y="0" width="388" height="27" />
+        <text id="1457:4276" name="Higher target return, longer liquidity notice. Eligibility required." x="0" y="43" width="388" height="34" />
+        <frame id="1457:4277" name="Frame 349" x="0" y="93" width="195" height="17">
+          <text id="1457:4278" name="Higher risk" x="0" y="0" width="72" height="17" />
+          <text id="1457:4279" name="90-day notice" x="102" y="0" width="93" height="17" />
+        </frame>
+      </frame>
+      <instance id="1457:4282" name="SEC BTN " x="956" y="47" width="130" height="76" />
+    </frame>
+  </frame>
+  <frame id="1457:4285" name="SELECT A TREASURY " x="10626" y="3023" width="1440" height="1024">
+    <instance id="1457:4286" name="NAV BAR " x="20" y="49" width="264" height="864" />
+    <frame id="1546:1435" name="heading " x="304" y="41" width="1116" height="80">
+      <frame id="1546:1436" name="Frame 423" x="10" y="20" width="511" height="40">
+        <frame id="1546:1437" name="CaretLeft" x="0" y="0" width="40" height="40" />
+        <text id="1546:1439" name="Treasury / Product / Details" x="50" y="6.5" width="291" height="27" />
+      </frame>
+      <frame id="1546:1440" name="Frame 344" x="809" y="10" width="297" height="60">
+        <frame id="1546:1441" name="Frame 343" x="0" y="0" width="145" height="60">
+          <text id="1546:1442" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+        </frame>
+        <frame id="1546:1443" name="Frame 335" x="185" y="18" width="112" height="24">
+          <frame id="1546:1444" name="SunDim" x="0" y="0" width="24" height="24" />
+          <frame id="1546:1446" name="Bell" x="44" y="0" width="24" height="24" />
+          <frame id="1546:1448" name="UserCircle" x="88" y="0" width="24" height="24" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="1460:4388" name="stable conservative " x="304" y="181" width="1116" height="555">
+      <text id="1458:4358" name="Stable Reserve — Conservative" x="0" y="0" width="1116" height="31" />
+      <frame id="1459:4371" name="Frame 355" x="0" y="71" width="626" height="179">
+        <frame id="1459:4361" name="Frame 351" x="20" y="26" width="335" height="19">
+          <ellipse id="1459:4360" name="Ellipse 6" x="0" y="6" width="7" height="7" />
+          <text id="1459:4359" name="Returns are not guaranteed and may vary." x="17" y="0" width="318" height="19" />
+        </frame>
+        <frame id="1459:4362" name="Frame 352" x="20" y="62" width="505" height="19">
+          <ellipse id="1460:4379" name="Ellipse 7" x="0" y="6" width="7" height="7" />
+          <text id="1459:4364" name="Funds are subject to a 30-day liquidity notice before withdrawal." x="17" y="0" width="488" height="19" />
+        </frame>
+        <frame id="1459:4365" name="Frame 353" x="20" y="98" width="586" height="19">
+          <ellipse id="1460:4381" name="Ellipse 7" x="0" y="6" width="7" height="7" />
+          <text id="1459:4367" name="Allocation is opt-in and can be reversed subject to the notice period above." x="17" y="0" width="569" height="19" />
+        </frame>
+        <frame id="1459:4368" name="Frame 354" x="20" y="134" width="464" height="19">
+          <ellipse id="1460:4383" name="Ellipse 7" x="0" y="6" width="7" height="7" />
+          <text id="1459:4370" name="Eligibility is reviewed on an ongoing basis and may change." x="17" y="0" width="447" height="19" />
+        </frame>
+      </frame>
+      <frame id="1460:4375" name="Frame 357" x="0" y="290" width="1116" height="79">
+        <text id="1460:4372" name="Amount to allocate" x="0" y="0" width="1116" height="19" />
+        <frame id="1460:4374" name="Frame 356" x="0" y="29" width="319" height="50">
+          <text id="1460:4373" name="0" x="20" y="17.5" width="8" height="15" />
+        </frame>
+      </frame>
+      <frame id="1460:4378" name="Frame 358" x="0" y="409" width="1116" height="30">
+        <rounded-rectangle id="1460:4377" name="Rectangle 169" x="0" y="9" width="15" height="12" />
+        <text id="1460:4376" name="I understand this is not guaranteed and subject to the liquidity terms above." x="25" y="0" width="328" height="30" />
+      </frame>
+      <instance id="1460:4385" name="PRY BTN" x="0" y="479" width="240" height="76" />
+    </frame>
+  </frame>
+  <frame id="1455:3887" name="SETTLEMENT DETIALS " x="7489" y="1804" width="1440" height="1024">
+    <frame id="1992:3062" name="body" x="20" y="41" width="1400" height="864">
+      <instance id="1455:3888" name="NAV BAR " x="0" y="0" width="264" height="864" />
+      <frame id="1992:3061" name="right section " x="284" y="0" width="1116" height="449">
+        <frame id="1547:1451" name="heading " x="0" y="0" width="1116" height="80">
+          <frame id="1547:1452" name="Frame 423" x="10" y="20" width="511" height="40">
+            <frame id="1547:1453" name="CaretLeft" x="0" y="0" width="40" height="40" />
+            <text id="1547:1455" name="Settlement / Details" x="50" y="5" width="206" height="30" />
+          </frame>
+          <frame id="1547:1456" name="Frame 344" x="809" y="10" width="297" height="60">
+            <frame id="1547:1457" name="Frame 343" x="0" y="0" width="145" height="60">
+              <text id="1547:1458" name="Tier 2 verified" x="20" y="20.5" width="105" height="19" />
+            </frame>
+            <frame id="1547:1459" name="Frame 335" x="185" y="18" width="112" height="24">
+              <frame id="1547:1460" name="SunDim" x="0" y="0" width="24" height="24" />
+              <frame id="1547:1462" name="Bell" x="44" y="0" width="24" height="24" />
+              <frame id="1547:1464" name="UserCircle" x="88" y="0" width="24" height="24" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1455:4014" name="Frame 341" x="0" y="120" width="1116" height="329">
+          <text id="1455:4003" name="Status History" x="30" y="30" width="1056" height="30" />
+          <frame id="1455:4013" name="Frame 340" x="30" y="108" width="1056" height="191">
+            <frame id="1455:4006" name="Frame 337" x="0" y="0" width="1056" height="50.5">
+              <text id="1455:4004" name="Payment confirmed" x="0" y="0" width="202" height="30" />
+              <text id="1455:4005" name="Sep 12, 9:14 AM" x="937" y="4" width="119" height="22" />
+            </frame>
+            <frame id="1455:4007" name="Frame 338" x="0" y="80.5" width="1056" height="50.5">
+              <text id="1455:4008" name="Converting to USDC" x="0" y="0" width="203" height="30" />
+              <text id="1455:4009" name="Sep 12, 9:15 AM" x="937" y="4" width="119" height="22" />
+            </frame>
+            <frame id="1455:4010" name="Frame 339" x="0" y="161" width="1056" height="30">
+              <text id="1455:4011" name="Settled to Starknet balance" x="0" y="0" width="276" height="30" />
+              <text id="1455:4012" name="Sep 12, 9:19 AM" x="937" y="4" width="119" height="22" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <symbol id="1453:3555" name="NAV BAR " x="1423" y="600" width="264" height="864" />
+  <frame id="2383:5364" name="Frame 507" x="1423" y="1500" width="264" height="70">
+    <text id="2383:5363" name="Logout btn should be here, and probably profile icon" x="10" y="10" width="244" height="50" />
+  </frame>
+  <frame id="2248:2258" name="NAV BAR " x="4097" y="600" width="390" height="859">
+    <frame id="2248:2259" name="Frame 306" x="20" y="30" width="350" height="60">
+      <frame id="2360:5340" name="Frame 506" x="0" y="10" width="109" height="40">
+        <frame id="2364:5345" name="iconoir:xmark" x="0" y="0" width="40" height="40" />
+        <text id="2248:2260" name="EGYPTFI" x="46" y="9" width="63" height="22" />
+      </frame>
+      <frame id="2370:5348" name="MagnifyingGlass" x="310" y="10" width="40" height="40" />
+    </frame>
+    <frame id="2248:2263" name="list " x="20" y="120" width="350" height="709">
+      <frame id="2252:5114" name="Frame 501" x="0" y="0" width="350" height="81">
+        <frame id="2248:2298" name="Frame 314" x="0" y="0" width="350" height="22">
+          <text id="2248:2301" name="HOME" x="0" y="0" width="48" height="22" />
+        </frame>
+        <frame id="2248:2264" name="Frame 307" x="0" y="32" width="350" height="49">
+          <frame id="2248:2265" name="DiamondsFour" x="30" y="12.5" width="24" height="24" />
+          <text id="2248:2267" name="Overview" x="74" y="12" width="79" height="25" />
+        </frame>
+      </frame>
+      <frame id="2252:5113" name="Frame 500" x="0" y="111" width="350" height="199">
+        <frame id="2252:5111" name="Frame 315" x="0" y="0" width="350" height="22">
+          <text id="2252:5112" name="MONEY" x="0" y="0" width="57" height="22" />
+        </frame>
+        <frame id="2248:2268" name="Frame 308" x="0" y="32" width="350" height="49">
+          <frame id="2248:2269" name="Wallet" x="30" y="12.5" width="24" height="24" />
+          <text id="2248:2271" name="Payment" x="74" y="12" width="75" height="25" />
+        </frame>
+        <frame id="2248:2272" name="Frame 309" x="0" y="91" width="350" height="49">
+          <frame id="2248:2273" name="HandCoins" x="30" y="12.5" width="24" height="24" />
+          <frame id="2248:2275" name="Coins" x="74" y="20" width="24" height="24" hidden="true" />
+          <text id="2248:2277" name="Settlement" x="74" y="12" width="92" height="25" />
+        </frame>
+        <frame id="2248:2278" name="Frame 310" x="0" y="150" width="350" height="49">
+          <frame id="2248:2279" name="LockSimple" x="30" y="12.5" width="24" height="24" />
+          <text id="2248:2281" name="Treasury" x="74" y="12" width="74" height="25" />
+        </frame>
+      </frame>
+      <frame id="2252:5115" name="Frame 502" x="0" y="340" width="350" height="140">
+        <frame id="2252:5116" name="Frame 315" x="0" y="0" width="350" height="22">
+          <text id="2252:5117" name="MANAGE" x="0" y="0" width="68" height="22" />
+        </frame>
+        <frame id="2252:5132" name="Frame 311" x="0" y="32" width="350" height="49">
+          <frame id="2252:5133" name="ChartLine" x="30" y="12.5" width="24" height="24" />
+          <text id="2252:5135" name="Analytics" x="74" y="12" width="75" height="25" />
+        </frame>
+        <frame id="2252:5137" name="Frame 312" x="0" y="91" width="350" height="49">
+          <frame id="2252:5138" name="CodeSimple" x="30" y="12.5" width="24" height="24" />
+          <text id="2252:5140" name="Integration" x="74" y="12" width="93" height="25" />
+        </frame>
+      </frame>
+      <frame id="2252:5158" name="Frame 504" x="0" y="510" width="350" height="199">
+        <frame id="2252:5159" name="Frame 315" x="0" y="0" width="350" height="22">
+          <text id="2252:5160" name="ACCOUNT" x="0" y="0" width="76" height="22" />
+        </frame>
+        <frame id="2252:5169" name="Frame 313" x="0" y="32" width="350" height="49">
+          <frame id="2252:5170" name="Shield" x="30" y="12.5" width="24" height="24" />
+          <text id="2252:5172" name="Verification" x="74" y="12" width="95" height="25" />
+        </frame>
+        <frame id="2372:5351" name="Frame 317" x="0" y="91" width="350" height="49">
+          <frame id="2372:5352" name="GearSix" x="30" y="12.5" width="24" height="24" />
+          <text id="2372:5354" name="Notification" x="74" y="12" width="98" height="25" />
+        </frame>
+        <frame id="2252:5174" name="Frame 316" x="0" y="150" width="350" height="49">
+          <frame id="2252:5175" name="GearSix" x="30" y="12.5" width="24" height="24" />
+          <text id="2252:5177" name="Setting" x="74" y="12" width="59" height="25" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <symbol id="1453:3556" name="NAV BAR " x="1704" y="600" width="132" height="856" />
+  <frame id="1965:1706" name="OVERVIEW " x="3525" y="600" width="390" height="1173">
+    <instance id="1965:1707" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1965:1708" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <frame id="1992:3031" name="body " x="0" y="89" width="390" height="991.7999877929688">
+      <symbol id="2177:2110" name="Frame 433" x="18" y="0" width="354" height="80" />
+      <frame id="1965:1756" name="Frame 449" x="18" y="104" width="354" height="35">
+        <text id="1965:1757" name="Overview" x="10" y="4" width="87" height="27" />
+      </frame>
+      <frame id="1965:1709" name="cards " x="18" y="163" width="354" height="133">
+        <frame id="1965:1710" name="Frame 317" x="0" y="0" width="167" height="133">
+          <frame id="1965:1711" name="Frame 316" x="11" y="11" width="145" height="24">
+            <text id="1965:1712" name="Available balance" x="0" y="4" width="97" height="16" />
+            <frame id="2304:5258" name="Wallet" x="121" y="0" width="24" height="24" />
+          </frame>
+          <frame id="1965:1714" name="Frame 315" x="11" y="55" width="145" height="62">
+            <text id="1965:1715" name="$8,4200" x="0" y="0" width="145" height="33" />
+            <text id="1965:1716" name="Ready to withdraw" x="0" y="43" width="145" height="19" />
+          </frame>
+        </frame>
+        <frame id="1965:1717" name="Frame 318" x="187" y="0" width="167" height="133">
+          <frame id="1965:1718" name="Frame 316" x="11" y="11" width="145" height="24">
+            <text id="1965:1719" name="Pending settlement" x="0" y="4" width="109" height="16" />
+            <frame id="2304:5261" name="Clock" x="121" y="0" width="24" height="24" />
+          </frame>
+          <frame id="1965:1721" name="Frame 315" x="11" y="55" width="145" height="59">
+            <text id="1965:1722" name="$1,200" x="0" y="0" width="145" height="33" />
+            <text id="1965:1723" name="Being converted" x="0" y="43" width="145" height="16" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="1992:1975" name="btn " x="19" y="320" width="352" height="60">
+        <frame id="1992:1972" name="Frame 451" x="6.5" y="0" width="154" height="60">
+          <frame id="1992:1976" name="Plus" x="20" y="21" width="18" height="18" />
+          <text id="1992:1971" name="Create Payment" x="42" y="22.5" width="92" height="15" />
+        </frame>
+        <frame id="1992:1973" name="Frame 452" x="188.5" y="0" width="157" height="60">
+          <frame id="1992:1979" name="LockSimple" x="25.5" y="21" width="18" height="18" />
+          <text id="1992:1974" name="Allocate Funds" x="47.5" y="22.5" width="84" height="15" />
+        </frame>
+      </frame>
+      <frame id="1965:1724" name="upgrade " x="0" y="404" width="390" height="139">
+        <frame id="1965:1725" name="Frame 320" x="20" y="30" width="227" height="79">
+          <text id="1965:1726" name="You&#39;re close to your Tier 2 transaction limit" x="0" y="0" width="227" height="50" />
+          <text id="1965:1727" name="$2,000.00 remaining this cycle." x="0" y="60" width="227" height="19" />
+        </frame>
+        <frame id="1965:1728" name="upgrade btn " x="303" y="49.5" width="67" height="40">
+          <text id="1965:1729" name="Upgrade" x="0" y="9" width="67" height="22" />
+        </frame>
+      </frame>
+      <frame id="1965:1734" name="recent transaction " x="0" y="567" width="390" height="424.79998779296875">
+        <frame id="1965:1735" name="recend heading " x="20" y="20" width="350" height="45">
+          <text id="1965:1736" name="Recent Transaction" x="0" y="10" width="165" height="25" />
+          <frame id="1965:1737" name="view all" x="258" y="11.5" width="92" height="22">
+            <text id="1965:1738" name="View all" x="0" y="0" width="60" height="22" />
+            <frame id="1975:1792" name="CaretRight" x="62" y="2" width="18" height="18" />
+          </frame>
+        </frame>
+        <frame id="1965:1739" name="Frame 333" x="20" y="85" width="350" height="319.79998779296875">
+          <frame id="1965:1740" name="Frame 328" x="0" y="0" width="350" height="48.599998474121094">
+            <frame id="1965:1741" name="Frame 323" x="0" y="0" width="160" height="34">
+              <text id="1965:1742" name="Payment" x="0" y="6" width="66" height="22" />
+            </frame>
+            <frame id="1965:1743" name="Frame 324" x="258" y="2.5" width="92" height="29">
+              <text id="1965:1744" name="Amount" x="0" y="6" width="52" height="17" />
+            </frame>
+          </frame>
+          <frame id="1965:1747" name="Frame 332" x="0" y="68.5999984741211" width="350" height="70.5999984741211">
+            <frame id="1965:1748" name="Frame 329" x="0" y="0" width="350" height="70.5999984741211">
+              <frame id="1965:1749" name="Frame 323" x="0" y="0" width="160" height="56">
+                <text id="1965:1750" name="Homepage redesign" x="0" y="6" width="132" height="19" />
+                <text id="1965:1751" name="INV-0114" x="0" y="31" width="60" height="19" />
+              </frame>
+              <frame id="1965:1754" name="Frame 326" x="258" y="8" width="92" height="40">
+                <frame id="1977:1795" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1965:1755" name="$1,200.00" x="0" y="0" width="92" height="27" />
+                  <text id="1977:1794" name="Pending" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1977:1796" name="Frame 333" x="0" y="159.1999969482422" width="350" height="70.5999984741211">
+            <frame id="1977:1797" name="Frame 329" x="0" y="0" width="350" height="70.5999984741211">
+              <frame id="1977:1798" name="Frame 323" x="0" y="0" width="160" height="56">
+                <text id="1977:1799" name="Bulk consult retainer" x="0" y="6" width="136" height="19" />
+                <text id="1977:1800" name="INV-0114" x="0" y="31" width="60" height="19" />
+              </frame>
+              <frame id="1977:1801" name="Frame 326" x="258" y="8" width="92" height="40">
+                <frame id="1977:1802" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1977:1803" name="$300.00" x="0" y="0" width="75" height="27" />
+                  <text id="1977:1804" name="Blocked" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1977:1805" name="Frame 334" x="0" y="249.79998779296875" width="350" height="70">
+            <frame id="1977:1806" name="Frame 329" x="0" y="0" width="350" height="70">
+              <frame id="1977:1807" name="Frame 323" x="0" y="0" width="160" height="56">
+                <text id="1977:1808" name="Homepage redesign" x="0" y="6" width="132" height="19" />
+                <text id="1977:1809" name="INV-0114" x="0" y="31" width="60" height="19" />
+              </frame>
+              <frame id="1977:1810" name="Frame 326" x="258" y="8" width="92" height="40">
+                <frame id="1977:1811" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1977:1812" name="$1,200.00" x="0" y="0" width="92" height="27" />
+                  <text id="1977:1813" name="Settled" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1990:1874" name="PAYMENT " x="6317" y="585" width="390" height="1024">
+    <instance id="1990:1875" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1990:1876" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <frame id="1992:3055" name="body " x="18" y="89" width="354" height="742.7999877929688">
+      <instance id="2177:2111" name="Frame 433" x="0" y="0" width="354" height="80" />
+      <frame id="1992:3050" name="Frame 451" x="0" y="110" width="354" height="48">
+        <frame id="1992:3051" name="CaretLeft" x="0" y="4" width="40" height="40" />
+        <text id="1992:3053" name="Payment" x="44" y="10.5" width="83" height="27" />
+      </frame>
+      <frame id="1990:1954" name="search " x="0" y="188" width="354" height="80">
+        <frame id="1990:1955" name="search " x="0" y="0" width="249" height="80">
+          <frame id="1990:1956" name="MagnifyingGlass" x="20" y="31" width="18" height="18" />
+          <text id="1990:1958" name="Search payment, Network, Price" x="48" y="32" width="179" height="16" />
+        </frame>
+        <frame id="1990:1959" name="Frame 334" x="255" y="0" width="99" height="80">
+          <frame id="1990:1960" name="Funnel" x="18.5" y="31" width="18" height="18" />
+          <text id="1990:1962" name="Filter" x="46.5" y="31.5" width="34" height="17" />
+        </frame>
+      </frame>
+      <frame id="1990:1902" name="recent transaction " x="0" y="298" width="354" height="444.79998779296875">
+        <frame id="1990:1903" name="recend heading " x="10" y="30" width="334" height="45">
+          <text id="1990:1904" name="Recent Transaction" x="0" y="10" width="165" height="25" />
+          <frame id="1990:1905" name="view all" x="258" y="11.5" width="92" height="22" hidden="true">
+            <text id="1990:1906" name="View all" x="0" y="0" width="60" height="22" />
+            <frame id="1990:1907" name="CaretRight" x="62" y="2" width="18" height="18" />
+          </frame>
+        </frame>
+        <frame id="1990:1909" name="Frame 333" x="10" y="95" width="334" height="319.79998779296875">
+          <frame id="1990:1910" name="Frame 328" x="0" y="0" width="334" height="48.599998474121094">
+            <frame id="1990:1911" name="Frame 323" x="0" y="0" width="160" height="34">
+              <text id="1990:1912" name="Payment" x="0" y="6" width="66" height="22" />
+            </frame>
+            <frame id="1990:1913" name="Frame 324" x="242" y="1.5" width="92" height="31">
+              <text id="1990:1914" name="Amount" x="0" y="6" width="53" height="19" />
+            </frame>
+          </frame>
+          <frame id="1990:1915" name="Frame 332" x="0" y="68.5999984741211" width="334" height="70.5999984741211">
+            <frame id="1990:1916" name="Frame 329" x="0" y="0" width="334" height="70.5999984741211">
+              <frame id="1990:1917" name="Frame 323" x="0" y="0" width="160" height="56">
+                <text id="1990:1918" name="Homepage redesign" x="0" y="6" width="132" height="19" />
+                <text id="1990:1919" name="INV-0114" x="0" y="31" width="60" height="19" />
+              </frame>
+              <frame id="1990:1920" name="Frame 326" x="242" y="8" width="92" height="40">
+                <frame id="1990:1921" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1990:1922" name="$1,200.00" x="0" y="0" width="92" height="27" />
+                  <text id="1990:1923" name="Pending" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1990:1924" name="Frame 333" x="0" y="159.1999969482422" width="334" height="70.5999984741211">
+            <frame id="1990:1925" name="Frame 329" x="0" y="0" width="334" height="70.5999984741211">
+              <frame id="1990:1926" name="Frame 323" x="0" y="0" width="160" height="56">
+                <text id="1990:1927" name="Bulk consult retainer" x="0" y="6" width="136" height="19" />
+                <text id="1990:1928" name="INV-0114" x="0" y="31" width="60" height="19" />
+              </frame>
+              <frame id="1990:1929" name="Frame 326" x="242" y="8" width="92" height="40">
+                <frame id="1990:1930" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1990:1931" name="$300.00" x="0" y="0" width="75" height="27" />
+                  <text id="1990:1932" name="Blocked" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1990:1933" name="Frame 334" x="0" y="249.79998779296875" width="334" height="70">
+            <frame id="1990:1934" name="Frame 329" x="0" y="0" width="334" height="70">
+              <frame id="1990:1935" name="Frame 323" x="0" y="0" width="160" height="56">
+                <text id="1990:1936" name="Homepage redesign" x="0" y="6" width="132" height="19" />
+                <text id="1990:1937" name="INV-0114" x="0" y="31" width="60" height="19" />
+              </frame>
+              <frame id="1990:1938" name="Frame 326" x="242" y="8" width="92" height="40">
+                <frame id="1990:1939" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1990:1940" name="$1,200.00" x="0" y="0" width="92" height="27" />
+                  <text id="1990:1941" name="Settled" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1992:2467" name="SETTLEMENT " x="9043" y="585" width="390" height="1024">
+    <instance id="1992:2468" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:2469" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <frame id="1992:3063" name="Frame 462" x="18" y="89" width="354" height="668.7999877929688">
+      <instance id="2177:2119" name="Frame 433" x="0" y="0" width="354" height="80" />
+      <frame id="1992:2634" name="Frame 451" x="0" y="110" width="354" height="48">
+        <frame id="1992:2635" name="CaretLeft" x="0" y="4" width="40" height="40" />
+        <text id="1992:2637" name="Settlement" x="44" y="10.5" width="102" height="27" />
+      </frame>
+      <frame id="1992:2516" name="search " x="0" y="188" width="354" height="80">
+        <frame id="1992:2517" name="search " x="0" y="0" width="249" height="80">
+          <frame id="1992:2518" name="MagnifyingGlass" x="20" y="31" width="18" height="18" />
+          <text id="1992:2520" name="Search payment, Network, Price" x="48" y="32.5" width="183" height="15" />
+        </frame>
+        <frame id="1992:2521" name="Frame 334" x="255" y="0" width="99" height="80">
+          <frame id="1992:2522" name="Funnel" x="18.5" y="31" width="18" height="18" />
+          <text id="1992:2524" name="Filter" x="46.5" y="31.5" width="34" height="17" />
+        </frame>
+      </frame>
+      <frame id="1992:2474" name="recent transaction " x="0" y="298" width="354" height="370.79998779296875">
+        <frame id="1992:2481" name="Frame 333" x="10" y="30" width="334" height="310.79998779296875">
+          <frame id="1992:2482" name="Frame 328" x="0" y="0" width="334" height="48.599998474121094">
+            <frame id="1992:2483" name="Frame 323" x="0" y="0" width="160" height="34">
+              <text id="1992:2484" name="Payment Ref" x="0" y="6" width="99" height="22" />
+            </frame>
+            <frame id="1992:2485" name="Frame 324" x="242" y="2.5" width="92" height="29">
+              <text id="1992:2486" name="Amount" x="0" y="6" width="52" height="17" />
+            </frame>
+          </frame>
+          <frame id="1992:2487" name="Frame 332" x="0" y="68.5999984741211" width="334" height="67.5999984741211">
+            <frame id="1992:2488" name="Frame 329" x="0" y="0" width="334" height="67.5999984741211">
+              <frame id="1992:2489" name="Frame 323" x="0" y="0" width="160" height="53">
+                <text id="1992:2490" name="INV-0113" x="0" y="6" width="60" height="19" />
+                <text id="1992:2491" name="Sep 12" x="0" y="31" width="38" height="16" />
+              </frame>
+              <frame id="1992:2492" name="Frame 326" x="242" y="6.5" width="92" height="40">
+                <frame id="1992:2493" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1992:2494" name="$3000.00" x="0" y="0" width="86" height="27" />
+                  <text id="1992:2535" name="Settled" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1992:2546" name="Frame 334" x="0" y="156.1999969482422" width="334" height="67.5999984741211">
+            <frame id="1992:2547" name="Frame 329" x="0" y="0" width="334" height="67.5999984741211">
+              <frame id="1992:2548" name="Frame 323" x="0" y="0" width="160" height="53">
+                <text id="1992:2549" name="INV-0114" x="0" y="6" width="60" height="19" />
+                <text id="1992:2550" name="Sep 5" x="0" y="31" width="31" height="16" />
+              </frame>
+              <frame id="1992:2551" name="Frame 326" x="242" y="6.5" width="92" height="40">
+                <frame id="1992:2552" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1992:2553" name="$1200.00" x="0" y="0" width="86" height="27" />
+                  <text id="1992:2554" name="Delayed" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1992:2537" name="Frame 333" x="0" y="243.79998779296875" width="334" height="67">
+            <frame id="1992:2538" name="Frame 329" x="0" y="0" width="334" height="67">
+              <frame id="1992:2539" name="Frame 323" x="0" y="0" width="160" height="53">
+                <text id="1992:2540" name="INV-0112" x="0" y="6" width="60" height="19" />
+                <text id="1992:2541" name="Sep 2" x="0" y="31" width="31" height="16" />
+              </frame>
+              <frame id="1992:2542" name="Frame 326" x="242" y="6.5" width="92" height="40">
+                <frame id="1992:2543" name="Frame 450" x="0" y="-6" width="92" height="52">
+                  <text id="1992:2544" name="$2400.00" x="0" y="0" width="86" height="27" />
+                  <text id="1992:2545" name="Settled" x="0" y="33" width="82" height="19" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1992:2639" name="TREASURY " x="12180" y="585" width="390" height="1024">
+    <instance id="1992:2640" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:2641" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <instance id="2177:2143" name="Frame 433" x="18" y="89" width="354" height="80" />
+    <frame id="1992:2680" name="Frame 451" x="18" y="181" width="354" height="48">
+      <frame id="1992:2681" name="CaretLeft" x="0" y="4" width="40" height="40" />
+      <text id="1992:2683" name="Treasury" x="44" y="10.5" width="82" height="27" />
+    </frame>
+    <frame id="1992:2703" name="Frame 319" x="20" y="241" width="341" height="153">
+      <frame id="1992:2704" name="Frame 316" x="20" y="20" width="301" height="24">
+        <text id="1992:2705" name="Treasury balance" x="0" y="1" width="147" height="22" />
+        <frame id="2381:5360" name="Wallet" x="277" y="0" width="24" height="24" />
+      </frame>
+      <frame id="1992:2707" name="Frame 315" x="20" y="64" width="301" height="69">
+        <text id="1992:2708" name="$3,000" x="0" y="0" width="301" height="42" />
+        <text id="1992:2709" name="$1,500.00 eligible to allocate now" x="0" y="52" width="301" height="17" />
+      </frame>
+    </frame>
+    <frame id="1992:2726" name="Frame 455" x="18" y="569" width="354" height="39">
+      <text id="1992:2711" name="Active allocation" x="10" y="10" width="125" height="19" />
+    </frame>
+    <instance id="1992:2712" name="PRY BTN" x="18" y="445" width="354" height="76" />
+    <frame id="1992:2714" name="Frame 346" x="18" y="626" width="354" height="148">
+      <frame id="1992:2715" name="Frame 345" x="10" y="30" width="194" height="88">
+        <text id="1992:2716" name="Stable Reserve — Conservative" x="0" y="0" width="162" height="38" />
+        <text id="1992:2717" name="$1,500.00 allocated · 30-day liquidity notice" x="0" y="54" width="194" height="34" />
+      </frame>
+      <frame id="1992:2724" name="SEC BTN " x="252" y="46" width="92" height="56">
+        <text id="1992:2725" name="Manage" x="19" y="19.5" width="54" height="17" />
+      </frame>
+    </frame>
+    <frame id="1992:2720" name="restriccted " x="18" y="787" width="354" height="143">
+      <frame id="1992:2721" name="Frame 345" x="10" y="30" width="191" height="83">
+        <text id="1992:2722" name="Withdrawal restricted" x="0" y="0" width="191" height="22" />
+        <text id="1992:2723" name="An amount is inside its liquidity notice period until Oct 3, 2026." x="0" y="32" width="191" height="51" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1992:2831" name="TREASURY " x="15217" y="585" width="390" height="772">
+    <instance id="1992:2832" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:2833" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <instance id="2180:2167" name="Frame 433" x="18" y="89" width="354" height="80" />
+    <frame id="1992:2838" name="Frame 451" x="18" y="181" width="354" height="48">
+      <frame id="1992:2839" name="CaretLeft" x="0" y="4" width="40" height="40" />
+      <text id="1992:2841" name="Integration" x="44" y="10.5" width="103" height="27" />
+    </frame>
+    <frame id="1992:2873" name="Frame 368" x="18" y="260" width="352" height="423">
+      <frame id="1992:2874" name="Frame 359" x="10" y="30" width="332" height="65.5">
+        <text id="1992:2875" name="API keys" x="0" y="0" width="332" height="22" />
+        <text id="1992:2876" name="Test and live keys are kept separate." x="0" y="28" width="332" height="17" />
+      </frame>
+      <frame id="1992:2877" name="Frame 367" x="10" y="135.5" width="332" height="257.5">
+        <frame id="1992:2878" name="Frame 365" x="0" y="0" width="332" height="130.5">
+          <frame id="1992:2879" name="Frame 364" x="0" y="45.5" width="169" height="19">
+            <text id="1992:2880" name="Live" x="0" y="1" width="27" height="17" />
+            <text id="1992:2881" name="ef_live_••••7c21" x="43" y="0" width="126" height="19" />
+          </frame>
+          <frame id="1992:2882" name="Frame 363" x="182" y="0" width="150" height="110">
+            <frame id="1992:2917" name="Frame 456" x="0" y="0" width="150" height="50">
+              <frame id="1992:2883" name="Frame 360" x="0" y="0" width="70" height="50">
+                <text id="1992:2884" name="Reveal" x="13.500000953674316" y="15.5" width="43" height="19" />
+              </frame>
+              <frame id="1992:2903" name="Frame 363" x="80" y="0" width="70" height="50">
+                <text id="1992:2904" name="Rotate" x="13.500000953674316" y="15.5" width="43" height="19" />
+              </frame>
+            </frame>
+            <frame id="1992:2906" name="Frame 364" x="80" y="60" width="70" height="50">
+              <text id="1992:2907" name="Revoke" x="11" y="15.5" width="48" height="19" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1992:2889" name="Frame 366" x="0" y="147.5" width="332" height="110">
+          <frame id="1992:2890" name="Frame 364" x="0" y="45.5" width="175" height="19">
+            <text id="1992:2891" name="Test" x="0" y="1" width="29" height="17" />
+            <text id="1992:2892" name="ef_test_••••0a9f" x="45" y="0" width="130" height="19" />
+          </frame>
+          <frame id="1992:2918" name="Frame 363" x="182" y="0" width="150" height="110">
+            <frame id="1992:2919" name="Frame 456" x="0" y="0" width="150" height="50">
+              <frame id="1992:2920" name="Frame 360" x="0" y="0" width="70" height="50">
+                <text id="1992:2921" name="Reveal" x="13.500000953674316" y="15.5" width="43" height="19" />
+              </frame>
+              <frame id="1992:2922" name="Frame 363" x="80" y="0" width="70" height="50">
+                <text id="1992:2923" name="Rotate" x="13.500000953674316" y="15.5" width="43" height="19" />
+              </frame>
+            </frame>
+            <frame id="1992:2924" name="Frame 364" x="80" y="60" width="70" height="50">
+              <text id="1992:2925" name="Revoke" x="11" y="15.5" width="48" height="19" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1992:2927" name="VERIFICATION " x="18279" y="585" width="390" height="1005">
+    <instance id="1992:2928" name="Status bar" x="0" y="0" width="390" height="77" />
+    <instance id="2180:2175" name="Frame 433" x="18" y="89" width="354" height="80" />
+    <frame id="1992:2934" name="Frame 451" x="18" y="181" width="354" height="48">
+      <frame id="1992:2935" name="CaretLeft" x="0" y="4" width="40" height="40" />
+      <text id="1992:2937" name="Verification" x="44" y="10.5" width="106" height="27" />
+    </frame>
+    <frame id="1992:2977" name="Tier " x="18" y="280" width="354" height="156">
+      <text id="1992:2978" name="Tier 2 — $2,000.00 remaining this cycle" x="30" y="30" width="294" height="38" />
+      <frame id="1992:2979" name="Frame 369" x="30" y="86" width="294" height="5">
+        <rounded-rectangle id="1992:2980" name="Rectangle 171" x="0" y="0" width="190" height="5" />
+      </frame>
+      <text id="1992:2981" name="$7,000.00 of $9,000.00 used" x="30" y="109" width="294" height="17" />
+    </frame>
+    <frame id="1992:2982" name="Frame 375" x="18" y="469" width="354" height="452.5">
+      <frame id="1992:2983" name="Frame 376" x="10" y="30" width="334" height="392.5">
+        <frame id="1992:2984" name="Frame 373" x="0" y="0" width="334" height="70.5">
+          <frame id="1992:2985" name="Frame 383" x="0" y="0" width="259" height="47">
+            <frame id="1992:2986" name="Frame 371" x="0" y="0" width="20" height="20">
+              <text id="1992:2987" name="0" x="9.5" y="2.5" width="1" height="15" />
+            </frame>
+            <frame id="1992:2988" name="Frame 372" x="40" y="0" width="219" height="47">
+              <text id="1992:2989" name="Tier 0 — Basic account" x="0" y="0" width="219" height="22" />
+              <text id="1992:2990" name="Very limited access" x="0" y="30" width="219" height="17" />
+            </frame>
+          </frame>
+          <frame id="1992:2991" name="CaretDown" x="284" y="0" width="50" height="50" />
+        </frame>
+        <frame id="1992:2993" name="Frame 374" x="0" y="96.5" width="334" height="70.5">
+          <frame id="1992:2994" name="Frame 382" x="0" y="1.5" width="240" height="47">
+            <frame id="1992:2995" name="Frame 371" x="0" y="0" width="20" height="20">
+              <text id="1992:2996" name="1" x="9.5" y="2.5" width="1" height="15" />
+            </frame>
+            <frame id="1992:2997" name="Frame 372" x="40" y="0" width="200" height="47">
+              <text id="1992:2998" name="Tier 1 — Basic identity" x="0" y="0" width="200" height="22" />
+              <text id="1992:2999" name="Lower transaction capacity" x="0" y="30" width="200" height="17" />
+            </frame>
+          </frame>
+          <frame id="1992:3000" name="CaretDown" x="284" y="0" width="50" height="50" />
+        </frame>
+        <frame id="1992:3002" name="Frame 378" x="0" y="193" width="334" height="89.5">
+          <frame id="1992:3003" name="Frame 379" x="0" y="0" width="240" height="69">
+            <frame id="1992:3004" name="Frame 371" x="0" y="0" width="20" height="20">
+              <text id="1992:3005" name="2" x="9.5" y="2.5" width="1" height="15" />
+            </frame>
+            <frame id="1992:3006" name="Frame 372" x="40" y="0" width="200" height="69">
+              <text id="1992:3007" name="Tier 2 — Enhanced identity &amp; address" x="0" y="0" width="200" height="44" />
+              <text id="1992:3008" name="Lower transaction capacity" x="0" y="52" width="200" height="17" />
+            </frame>
+          </frame>
+          <frame id="1992:3009" name="CaretDown" x="284" y="9.5" width="50" height="50" />
+        </frame>
+        <frame id="1992:3012" name="Frame 377" x="0" y="308.5" width="334" height="84">
+          <frame id="1992:3013" name="Frame 381" x="0" y="0" width="211" height="64">
+            <frame id="1992:3014" name="Frame 371" x="0" y="0" width="20" height="20">
+              <text id="1992:3015" name="4" x="9.5" y="2.5" width="1" height="15" />
+            </frame>
+            <frame id="1992:3016" name="Frame 372" x="40" y="0" width="171" height="64">
+              <text id="1992:3017" name="Tier 4 — Business / KYB" x="0" y="0" width="171" height="22" />
+              <text id="1992:3018" name="Highest approved capacity" x="0" y="30" width="171" height="34" />
+            </frame>
+          </frame>
+          <frame id="1992:3019" name="CaretDown" x="284" y="0" width="50" height="50" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1992:2727" name="PRODUCT LIST " x="12180" y="1804" width="390" height="1024">
+    <instance id="1992:2728" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:2729" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <instance id="2177:2151" name="Frame 433" x="18" y="89" width="354" height="80" />
+    <frame id="1992:2734" name="Frame 451" x="18" y="181" width="354" height="48">
+      <frame id="1992:2735" name="CaretLeft" x="0" y="4" width="40" height="40" />
+      <text id="1992:2737" name="Treasury / Product" x="44" y="10.5" width="173" height="27" />
+    </frame>
+    <frame id="1992:2769" name="Frame 346" x="18" y="271" width="354" height="212">
+      <frame id="1992:2770" name="Frame 345" x="10" y="30" width="226" height="152">
+        <text id="1992:2771" name="Stable Reserve — Conservative" x="0" y="0" width="226" height="44" />
+        <text id="1992:2772" name="Lower-risk approved reserve product. Returns are not guaranteed." x="0" y="60" width="226" height="57" />
+        <frame id="1992:2773" name="Frame 349" x="0" y="133" width="189" height="19">
+          <text id="1992:2774" name="Lower Risk" x="0" y="0" width="71" height="19" />
+          <text id="1992:2775" name="30-day notice" x="101" y="0" width="88" height="19" />
+        </frame>
+      </frame>
+      <frame id="1992:2778" name="PRY BTN" x="252" y="78" width="92" height="56">
+        <text id="1992:2779" name="PRIMARY BUTTON" x="22" y="18.5" width="48" height="19" />
+      </frame>
+    </frame>
+    <frame id="1992:2780" name="Frame 452" x="18" y="512" width="354" height="167">
+      <frame id="1992:2781" name="Frame 345" x="10" y="30" width="226" height="107">
+        <text id="1992:2782" name="Growth Reserve" x="0" y="0" width="226" height="22" />
+        <text id="1992:2783" name="Higher target return, longer liquidity notice. Eligibility required." x="0" y="38" width="226" height="34" />
+        <frame id="1992:2784" name="Frame 349" x="0" y="88" width="196" height="19">
+          <text id="1992:2785" name="Higher Risk" x="0" y="0" width="78" height="19" />
+          <text id="1992:2786" name="30-day notice" x="108" y="0" width="88" height="19" />
+        </frame>
+      </frame>
+      <instance id="1992:2789" name="SEC BTN " x="252" y="55.5" width="92" height="56" />
+    </frame>
+  </frame>
+  <frame id="1992:2792" name="PRODUCT LIST " x="12180" y="3023" width="390" height="1024">
+    <instance id="1992:2793" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:2794" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <instance id="2177:2159" name="Frame 433" x="18" y="89" width="354" height="80" />
+    <frame id="1992:2799" name="Frame 451" x="18" y="181" width="354" height="48">
+      <frame id="1992:2800" name="CaretLeft" x="0" y="4" width="40" height="40" />
+      <text id="1992:2802" name="Treasury / Product" x="44" y="10.5" width="173" height="27" />
+    </frame>
+    <frame id="1992:2803" name="Frame 346" x="18" y="271" width="354" height="212">
+      <frame id="1992:2804" name="Frame 345" x="10" y="30" width="226" height="152">
+        <text id="1992:2805" name="Stable Reserve — Conservative" x="0" y="0" width="226" height="44" />
+        <text id="1992:2806" name="Lower-risk approved reserve product. Returns are not guaranteed." x="0" y="60" width="226" height="57" />
+        <frame id="1992:2807" name="Frame 349" x="0" y="133" width="189" height="19">
+          <text id="1992:2808" name="Lower Risk" x="0" y="0" width="71" height="19" />
+          <text id="1992:2809" name="30-day notice" x="101" y="0" width="88" height="19" />
+        </frame>
+      </frame>
+      <frame id="1992:2810" name="PRY BTN" x="252" y="78" width="92" height="56">
+        <text id="1992:2811" name="PRIMARY BUTTON" x="22" y="18.5" width="48" height="19" />
+      </frame>
+    </frame>
+    <frame id="1992:2812" name="Frame 452" x="18" y="512" width="354" height="167">
+      <frame id="1992:2813" name="Frame 345" x="10" y="30" width="226" height="107">
+        <text id="1992:2814" name="Growth Reserve" x="0" y="0" width="226" height="22" />
+        <text id="1992:2815" name="Higher target return, longer liquidity notice. Eligibility required." x="0" y="38" width="226" height="34" />
+        <frame id="1992:2816" name="Frame 349" x="0" y="88" width="196" height="19">
+          <text id="1992:2817" name="Higher Risk" x="0" y="0" width="78" height="19" />
+          <text id="1992:2818" name="30-day notice" x="108" y="0" width="88" height="19" />
+        </frame>
+      </frame>
+      <instance id="1992:2819" name="SEC BTN " x="252" y="55.5" width="92" height="56" />
+    </frame>
+  </frame>
+  <frame id="1992:2555" name="SETTLEMENT -DETAILS " x="9043" y="1804" width="390" height="1024">
+    <instance id="1992:2556" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:2557" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <frame id="1992:3064" name="body " x="18" y="89" width="354" height="493">
+      <instance id="2177:2127" name="Frame 433" x="0" y="0" width="354" height="80" />
+      <frame id="1992:2629" name="Frame 451" x="0" y="110" width="354" height="48">
+        <frame id="1992:2630" name="CaretLeft" x="0" y="4" width="40" height="40" />
+        <text id="1992:2632" name="Settlement / Status History" x="44" y="10.5" width="255" height="27" />
+      </frame>
+      <frame id="1992:2617" name="Frame 341" x="0" y="188" width="354" height="305">
+        <text id="1992:2618" name="Status History" x="10" y="30" width="334" height="30" />
+        <frame id="1992:2619" name="Frame 340" x="10" y="108" width="334" height="167">
+          <frame id="1992:2620" name="Frame 337" x="0" y="0" width="334" height="42.5">
+            <text id="1992:2621" name="Payment confirmed" x="0" y="0" width="147" height="22" />
+            <text id="1992:2622" name="Sep 12, 9:14 AM" x="230" y="1.5" width="104" height="19" />
+          </frame>
+          <frame id="1992:2623" name="Frame 338" x="0" y="72.5" width="334" height="42.5">
+            <text id="1992:2624" name="Converting to USDC" x="0" y="0" width="148" height="22" />
+            <text id="1992:2625" name="Sep 12, 9:15 AM" x="230" y="1.5" width="104" height="19" />
+          </frame>
+          <frame id="1992:2626" name="Frame 339" x="0" y="145" width="334" height="22">
+            <text id="1992:2627" name="Settled to Starknet balance" x="0" y="0" width="201" height="22" />
+            <text id="1992:2628" name="Sep 12, 9:19 AM" x="230" y="1.5" width="104" height="19" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1992:1992" name="PAYMENT DETAILS " x="6317" y="1804" width="390" height="959">
+    <instance id="1992:1993" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:1994" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <frame id="1992:3049" name="Frame 461" x="18" y="89" width="354" height="874">
+      <instance id="2177:2135" name="Frame 433" x="0" y="0" width="354" height="80" />
+      <frame id="1992:2039" name="Frame 449" x="0" y="110" width="354" height="48">
+        <frame id="1992:2206" name="CaretLeft" x="0" y="4" width="40" height="40" />
+        <text id="1992:2040" name="Payment / Details" x="44" y="10.5" width="164" height="27" />
+      </frame>
+      <frame id="1992:2180" name="Frame 453" x="0" y="188" width="354" height="139">
+        <text id="1992:2178" name="Homepage redesign" x="20" y="20" width="314" height="19" />
+        <text id="1992:2172" name="$3000" x="20" y="45" width="314" height="41" />
+        <frame id="1992:2175" name="STATUS " x="20" y="92" width="314" height="27">
+          <frame id="1992:2176" name="ClockCountdown" x="87" y="4.5" width="18" height="18" />
+          <text id="1992:2174" name="Awaiting payment" x="109" y="4" width="118" height="19" />
+        </frame>
+      </frame>
+      <frame id="1992:2205" name="Frame 454" x="0" y="357" width="354" height="517">
+        <frame id="1992:2183" name="details " x="10" y="30" width="334" height="38">
+          <text id="1992:2181" name="Asset Network" x="0" y="2.5" width="108" height="22" />
+          <text id="1992:2182" name="USDC · Ethereum" x="169" y="0" width="165" height="27" />
+        </frame>
+        <frame id="1992:2184" name="details " x="10" y="90" width="334" height="38">
+          <text id="1992:2185" name="Your reference" x="0" y="2.5" width="111" height="22" />
+          <text id="1992:2186" name="INV-0113" x="247" y="0" width="87" height="27" />
+        </frame>
+        <frame id="1992:2187" name="details " x="10" y="150" width="334" height="38">
+          <text id="1992:2188" name="Gross amount" x="0" y="4" width="106" height="19" />
+          <text id="1992:2189" name="$3,000.00" x="242" y="0" width="92" height="27" />
+        </frame>
+        <frame id="1992:2190" name="details " x="10" y="210" width="334" height="38">
+          <text id="1992:2191" name="Fee" x="0" y="4" width="28" height="19" />
+          <text id="1992:2192" name="$27.00" x="271" y="0" width="63" height="27" />
+        </frame>
+        <frame id="1992:2193" name="details " x="10" y="270" width="334" height="38">
+          <text id="1992:2194" name="Net settled" x="0" y="4" width="85" height="19" />
+          <text id="1992:2195" name="$2,973.00" x="242" y="0" width="92" height="27" />
+        </frame>
+        <frame id="1992:2196" name="details " x="10" y="330" width="334" height="38">
+          <text id="1992:2197" name="Customer paid" x="0" y="4" width="111" height="19" />
+          <text id="1992:2198" name="Sep 12, 9:15 AM" x="183" y="0" width="151" height="27" />
+        </frame>
+        <frame id="1992:2199" name="details " x="10" y="390" width="334" height="38">
+          <text id="1992:2200" name="Link Created" x="0" y="4" width="96" height="19" />
+          <text id="1992:2201" name="Sep 12, 9:15 AM" x="183" y="0" width="151" height="27" />
+        </frame>
+        <frame id="1992:2202" name="details " x="10" y="450" width="334" height="37">
+          <text id="1992:2203" name="Convert to USDC" x="0" y="4" width="130" height="19" />
+          <text id="1992:2204" name="Ongoing" x="255" y="0" width="79" height="27" />
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1992:2209" name="CREATE PAYMENT " x="6317" y="4279" width="390" height="1024">
+    <instance id="1992:2210" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:2211" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <frame id="1992:3057" name="body " x="18" y="89" width="354" height="885">
+      <instance id="2184:2183" name="Frame 433" x="0" y="0" width="354" height="80" />
+      <frame id="1992:2216" name="Frame 449" x="0" y="110" width="354" height="48">
+        <frame id="1992:2217" name="CaretLeft" x="0" y="4" width="40" height="40" />
+        <text id="1992:2219" name="Create Payment" x="44" y="10.5" width="149" height="27" />
+      </frame>
+      <frame id="1992:2301" name="Frame 394" x="0" y="188" width="354" height="498">
+        <frame id="1992:2302" name="Frame 390" x="0" y="0" width="354" height="120">
+          <instance id="1992:2303" name="AMOUNT COMPO " x="0" y="0" width="354" height="86" />
+          <text id="1992:2304" name="Customer pays the USDC equivalent at checkout." x="0" y="104" width="354" height="16" />
+        </frame>
+        <frame id="1992:2305" name="AMOUNT COMPO " x="0" y="160" width="354" height="86">
+          <frame id="1992:2306" name="SEC BTN " x="0" y="10" width="354" height="76">
+            <frame id="1992:2307" name="Frame 1" x="30.600000381469727" y="28.5" width="266" height="19">
+              <text id="1992:2308" name="e.g. Homepage redesign - final milestone" x="0" y="0" width="266" height="19" />
+            </frame>
+          </frame>
+          <frame id="1992:2309" name="Frame 1" x="17.5" y="1.5" width="181" height="22">
+            <text id="1992:2310" name="Description (optional)" x="10" y="0" width="161" height="22" />
+          </frame>
+        </frame>
+        <frame id="1992:2354" name="Frame 390" x="0" y="286" width="354" height="86">
+          <frame id="1992:2355" name="AMOUNT COMPO " x="0" y="0" width="354" height="86">
+            <frame id="1992:2356" name="SEC BTN " x="0" y="10" width="354" height="76">
+              <frame id="1992:2357" name="Frame 1" x="30.600000381469727" y="27" width="99" height="22">
+                <text id="1992:2360" name="e.g. INV-0114" x="0" y="0" width="99" height="22" />
+              </frame>
+            </frame>
+            <frame id="1992:2361" name="Frame 1" x="26.5" y="-1.5" width="207" height="22">
+              <text id="1992:2362" name="Your reference (optional)" x="10" y="0" width="187" height="22" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="1992:2363" name="AMOUNT COMPO " x="0" y="412" width="354" height="86">
+          <frame id="1992:2364" name="SEC BTN " x="0" y="10" width="354" height="76">
+            <frame id="1992:2365" name="Frame 1" x="30.599998474121094" y="26" width="292.79998779296875" height="24">
+              <frame id="1992:2366" name="Frame 1" x="0" y="0" width="292.79998779296875" height="24">
+                <text id="1992:2367" name="24 hours" x="0" y="2.5" width="58" height="19" />
+                <frame id="1992:2368" name="CaretRight" x="292.79998779296875" y="0" width="24" height="24" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="1992:2370" name="Frame 1" x="37" y="-1.5" width="142" height="22">
+            <text id="1992:2371" name="Link expire after" x="10" y="0" width="122" height="22" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="1992:2348" name="Frame 392" x="0" y="716" width="354" height="169">
+        <instance id="1992:2350" name="PRY BTN" x="0" y="0" width="354" height="76" />
+        <instance id="1992:2349" name="PRY BTN" x="0" y="93" width="354" height="76" />
+      </frame>
+    </frame>
+  </frame>
+  <frame id="1992:2373" name="CREATE PAYMENT " x="6317" y="5829" width="390" height="1295">
+    <instance id="1992:2374" name="Status bar" x="0" y="0" width="390" height="77" />
+    <frame id="1992:2375" name="ClockAfternoon" x="243" y="528" width="24" height="24" />
+    <frame id="1992:3058" name="body " x="18" y="89" width="354" height="1169">
+      <instance id="2186:2191" name="Frame 433" x="0" y="0" width="354" height="80" />
+      <frame id="1992:2380" name="Frame 449" x="0" y="110" width="354" height="48">
+        <frame id="1992:2381" name="CaretLeft" x="0" y="4" width="40" height="40" />
+        <text id="1992:2383" name="Payment link" x="44" y="10.5" width="121" height="27" />
+      </frame>
+      <frame id="1992:2434" name="Frame 404" x="0" y="188" width="354" height="981">
+        <frame id="1992:2435" name="Frame 403" x="50.5" y="35" width="253" height="359">
+          <rounded-rectangle id="1992:2436" name="ChatGPT Image Sep 18, 2026, 04_22_29 PM 1" x="0" y="0" width="253" height="253" />
+          <frame id="1992:2437" name="PRY BTN" x="0" y="283" width="253" height="76">
+            <text id="1992:2438" name="Download QR" x="75" y="27" width="103" height="22" />
+          </frame>
+        </frame>
+        <frame id="1992:2439" name="Frame 402" x="10" y="445" width="334" height="501">
+          <frame id="1992:2440" name="Frame 397" x="0" y="0" width="334" height="87">
+            <text id="1992:2441" name="pay.egyptfi.com/ks/inv-0114" x="21" y="30" width="186" height="27" />
+            <frame id="1992:2442" name="Frame 396" x="240" y="11" width="83" height="65">
+              <text id="1992:2443" name="Copy" x="20" y="20" width="43" height="25" />
+            </frame>
+          </frame>
+          <frame id="1992:2444" name="Frame 400" x="0" y="154" width="334" height="258">
+            <frame id="1992:2445" name="Frame 398" x="0" y="0" width="334" height="48">
+              <text id="1992:2446" name="Amount" x="0" y="4" width="53" height="19" />
+              <text id="1992:2447" name="$1,240.00" x="242" y="0" width="92" height="27" />
+            </frame>
+            <frame id="1992:2448" name="Frame 400" x="0" y="68" width="334" height="75">
+              <text id="1992:2449" name="Description" x="0" y="17.5" width="75" height="19" />
+              <text id="1992:2450" name="Homepage redesign — final milestone" x="131" y="0" width="203" height="54" />
+            </frame>
+            <frame id="1992:2451" name="Frame 401" x="0" y="163" width="334" height="48">
+              <text id="1992:2452" name="Your reference" x="0" y="4" width="98" height="19" />
+              <text id="1992:2453" name="INV-0114" x="247" y="0" width="87" height="27" />
+            </frame>
+            <frame id="1992:2454" name="Frame 399" x="0" y="231" width="334" height="27">
+              <text id="1992:2455" name="Expires" x="0" y="4" width="48" height="19" />
+              <text id="1992:2456" name="Sep 16, 2026 · 4:02 PM" x="122" y="0" width="212" height="27" />
+            </frame>
+          </frame>
+          <frame id="1992:2457" name="Frame 405" x="0" y="479" width="334" height="22">
+            <text id="1992:2458" name="Create another" x="0" y="0" width="118" height="22" />
+            <text id="1992:2459" name="View in payment" x="205" y="0" width="129" height="22" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+  </frame>
+</section>
