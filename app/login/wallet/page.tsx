@@ -12,6 +12,14 @@ import { useAccount } from "@starknet-react/core"
 import { toast } from "sonner";
 import { useAccountDeployment } from "@/hooks/useAccountDeployment"
 import { AuthManager } from "@/lib/auth-utils"
+import { useWalletLogin, type WalletLoginStage } from "./_hooks/use-wallet-login"
+
+const STAGE_TEXT: Record<WalletLoginStage, string> = {
+  idle: "Authenticating...",
+  challenge: "Preparing your sign-in...",
+  signing: "Check your wallet and approve the sign-in message. It does not move any funds.",
+  verifying: "Verifying your signature...",
+}
 
 export default function LoginPage() {
   const [authMethod, setAuthMethod] = useState<"wallet" | null>(null)
@@ -22,7 +30,13 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
 
   const { address, isConnected } = useAccount()
+  const { signIn, stage } = useWalletLogin()
   const router = useRouter()
+
+  // Someone who already has a merchant session has nothing to do here (for example straight after email sign-in).
+  useEffect(() => {
+    if (AuthManager.getMerchantInfo()?.walletAddress) router.replace("/dashboard")
+  }, [router])
 
   // Check account deployment status
   const {
@@ -68,64 +82,20 @@ export default function LoginPage() {
         toast.error("Failed to verify wallet deployment. Proceeding with authentication.")
       }
 
-      try {
-        // Call the login API
-        const response = await fetch('/api/merchants/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ walletAddress: address })
-        });
-
-        const data = await response.json();
-
-        if (!data.success) {
-          toast.error(data.error || 'Authentication failed')
-          setError(data.error || 'Authentication failed')
-          setIsProcessing(false)
-          return
-        }
-
-        // Store authentication data
-        AuthManager.setMerchantInfo({
-          id: data.merchant.id,
-          businessName: data.merchant.business_name,
-          businessEmail: data.merchant.business_email,
-          walletAddress: data.merchant.wallet_address,
-          createdAt: data.merchant.created_at,
-          webhookUrl: data.merchant.webhook,
-          phone: data.merchant.phone,
-          defaultCurrency: data.merchant.local_currency,
-          businessLogo: data.merchant.business_logo
-        })
-
-        // Store API keys for both environments
-        AuthManager.setApiKeys("testnet", {
-          publicKey: data.merchant.apikeys.testnet.public_key,
-          // secretKey: data.merchant.apikeys.testnet.secret_key,
-          // jwt: data.merchant.apikeys.testnet.jwt
-        })
-
-        AuthManager.setApiKeys("mainnet", {
-          publicKey: data.merchant.apikeys.mainnet.public_key,
-          // secretKey: data.merchant.apikeys.mainnet.secret_key,
-          // jwt: data.merchant.apikeys.mainnet.jwt
-        })
-
-        AuthManager.setCurrentEnvironment("testnet")
-
-        toast.success("Welcome back! Redirecting to dashboard...")
-        setTimeout(() => {
-          router.push("/dashboard")
-        }, 1500)
-
-      } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : 'An error occurred during authentication'
-        toast.error(errorMessage)
-        setError(errorMessage)
+      const result = await signIn()
+      if (!result.ok) {
+        toast.error(result.error)
+        setError(result.error)
         setIsProcessing(false)
+        return
       }
+
+      toast.success("Welcome back! Redirecting to dashboard...")
+      setTimeout(() => {
+        router.push("/dashboard")
+      }, 1500)
     }
-  }, [authMethod, isConnected, address, hasProcessedConnection, isCheckingDeployment, isDeployed, deploymentError, router])
+  }, [authMethod, isConnected, address, hasProcessedConnection, isCheckingDeployment, isDeployed, deploymentError, router, signIn])
 
   // Process wallet connection when conditions are met
   useEffect(() => {
@@ -187,6 +157,18 @@ export default function LoginPage() {
                   Retry
                 </Button>
               )}
+              {error && (
+                <Button
+                  variant="link"
+                  className="ml-2 min-h-11 text-blue-600"
+                  onClick={() => {
+                    setError(null)
+                    setHasProcessedConnection(false)
+                  }}
+                >
+                  Try again
+                </Button>
+              )}
             </div>
           </div>
         )}
@@ -201,7 +183,7 @@ export default function LoginPage() {
                 <p className="text-sm text-blue-700">
                   {!hasProcessedConnection && "Initializing..."}
                   {hasProcessedConnection && isCheckingDeployment && "Checking account deployment..."}
-                  {hasProcessedConnection && !isCheckingDeployment && isProcessing && "Authenticating..."}
+                  {hasProcessedConnection && !isCheckingDeployment && isProcessing && STAGE_TEXT[stage]}
                 </p>
               </div>
             </div>

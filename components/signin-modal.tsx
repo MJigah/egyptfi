@@ -21,7 +21,8 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSignIn, useAuth } from "@clerk/nextjs";
-import { AuthManager } from "@/lib/auth-utils";
+import { saveMerchantLogin } from "@/lib/merchant-session";
+import { LOGIN_UNAVAILABLE_MESSAGE, readJson, type MerchantLoginResponse } from "@/lib/api-client";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -180,52 +181,17 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify({
-            clerk_user_id: clerkUserId,
-            email: loginData.email,
-          }),
+          body: JSON.stringify({ email: loginData.email }),
         });
 
-        if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(errorData.error || "Authentication failed");
-        }
+        const data = await readJson<MerchantLoginResponse>(response);
 
-        const data = await response.json();
-
-        if (!data.success) {
+        if (!data) throw new Error(LOGIN_UNAVAILABLE_MESSAGE);
+        if (!response.ok || !data.success || !data.merchant) {
           throw new Error(data.error || "Authentication failed");
         }
 
-        // Store authentication data
-        AuthManager.setMerchantInfo({
-          id: data.merchant.id,
-          businessName: data.merchant.business_name,
-          businessEmail: data.merchant.business_email,
-          walletAddress: data.merchant.wallet_address,
-          createdAt: data.merchant.created_at,
-          webhookUrl: data.merchant.webhook,
-          phone: data.merchant.phone,
-          defaultCurrency: data.merchant.local_currency,
-          businessLogo: data.merchant.business_logo,
-        });
-
-        // Store API keys for both environments
-        if (data.merchant.apikeys) {
-          if (data.merchant.apikeys.testnet) {
-            AuthManager.setApiKeys("testnet", {
-              publicKey: data.merchant.apikeys.testnet.public_key,
-            });
-          }
-
-          if (data.merchant.apikeys.mainnet) {
-            AuthManager.setApiKeys("mainnet", {
-              publicKey: data.merchant.apikeys.mainnet.public_key,
-            });
-          }
-        }
-
-        AuthManager.setCurrentEnvironment("testnet");
+        saveMerchantLogin(data.merchant);
 
         localStorage.setItem("clerkUserId", clerkUserId);
         localStorage.setItem("clerkToken", token);
