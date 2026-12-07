@@ -247,7 +247,7 @@ Replaces the withdrawal parts of the old screen (`withdrawal-history.tsx`, `With
 - [ ] Split or replace `WithdrawalDialog.tsx` (478 lines), `WithdrawFromPoolDialog.tsx` and `WithdrawFromVaultDialog.tsx` (183 each, near-identical) into one parameterised dialog.
 
 ### PIN entry
-- [ ] The PIN boxes in `PinVerificationDialog.tsx`, `signin-modal.tsx` and `signup-modal.tsx` are three hand-built copies. Replace them with one shared component built on `input-otp` (the same primitive as the email-code field), with the ink border you asked for on the code field. Masked input, paste and autofill handled. **Confirm first whether your "OTP component used for PIN" meant these; I only changed the email-code field.**
+- [x] **Shared PIN field (2026-12-07).** `components/auth/pin-field.tsx` (the email-code field with masking on, built on `input-otp`) replaces the three hand-built copies in `PinVerificationDialog.tsx`, `signin-modal.tsx` and `signup-modal.tsx`. Digits are now masked (the old boxes showed the PIN in clear text), paste works and strips separators, and a wrong PIN shakes and turns red. The sign-in modal's auto-submit now passes the completed PIN to `handleLogin` instead of reading stale state, and its `console.log(pin)` (it logged the PIN) and `console.error` are gone. Checked in headless Chrome (typing, masking, paste, invalid state); the three flows themselves were not run end to end (they need Clerk and a wallet).
 
 ### Treasury
 - [x] `app/dashboard/treasury/page.tsx` exists as the honest "not available yet" state (no balances, no strategies, no waitlist form). Nav and the Overview "Allocate Funds" button point to it, so nothing links to the old screen's hardcoded numbers any more. The full screen (pool and vault balances, strategies, deposit and withdraw) is **not built**: the Figma frames are unread and the data is blocked on the backend (next bullet).
@@ -342,7 +342,7 @@ Grouped so they can be picked up between phases. Items marked **ask** need your 
 - [ ] `NEXT_PUBLIC_EGYPTFI_TESTNET_SECRET` is used by the login route: a secret behind `NEXT_PUBLIC_` ships to the browser. Rename and move it server-side (**backend**, **ask**).
 - [ ] `middleware.ts` header logging and `makeAuthenticatedRequest` key logging (see 0.3).
 - [ ] **The yield waitlist form is fake.** `components/yield-waitlist.tsx` shows "You're on the list!" and stores nothing (no endpoint). Do not reuse it; remove it with the legacy screen.
-- [ ] **Clerk token in `localStorage`.** `components/signin-modal.tsx` stores `clerkToken` and `clerkUserId` (and `clerkUserId` was the sign-in attempt id, not the user id). `security-hygiene.md` forbids tokens in client storage; check what reads them, then remove.
+- [x] **Clerk token in `localStorage`** removed from both modals (nothing read it); sign-out clears copies left by older versions.
 - [ ] **Initiate route backend issues:** invoice row is inserted before the on-chain call (an encoding failure leaves an orphan pending invoice); description and reference limited to 31 ASCII characters by short-string encoding; 0.5% fee code comment says 1.08%; 500 responses include `Error: ...` text; it logs the API key header and amounts with `console.log`.
 - [ ] **Invoices GET** returns the webhook as `hostedUrl`, omits `tx_hash` for the seeded data, and has no pagination or per-payment endpoint.
 - [ ] Roughly 247 `console.*` calls in client code; remove as files are touched. The sign-in modal still has `catch (err: any)` and a `console.error`.
