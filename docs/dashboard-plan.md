@@ -231,6 +231,11 @@ Slices, each its own commit group, in this order:
 - **Phase 6 needs backend first:** no reporting or notifications endpoint exists. Analytics and Notifications stay as honest empty states.
 **Ready when the limit resets or you export frames:** Settlement (read-only balance, pending and history on `DataTable` first, withdraw second), Integration, Verification, then Branding and Settings once a design exists.
 
+### Settlement status (2026-12-07)
+**Built from the Figma frame (`1454:3748`, snapshot in `docs/figma/`):** `/dashboard/settlement` is a read-only **settlement history**: search plus a table of Payment ref, Gross, Fee, Net settled, Status, Created, stacked rows below `md`, skeleton, empty, no-match, error and success states. **The design has no withdraw action and no balance cards on this screen.** Withdrawal is therefore **not part of the new Settlement screen**; it still lives in the legacy dashboard, and the Figma file shows no new home for it. Decide where withdraw belongs before Phase 3's withdraw items are built.
+**Data limits (flagged on screen with a note):** the invoices API returns no fee, net, paid time or USDC amount, so fee and net are derived from the 0.5% the create route adds (`lib/settlement.ts`); only payments whose status is settled are listed (none of the 20 seeded invoices are, so locally it shows the empty state); there is no "Delayed" state because no data says a payment is delayed; there is no Filter. The `/api/merchants/transactions` route returns withdrawals (`to_address`), not per-payment settlements, and it logs the API key header with `console.log(apiKey)` (backend, **ask**: remove).
+**Not built:** Settlement details (frame `1455:3887`, not captured), the withdraw flow, `use-withdraw`, service unification, PIN component.
+
 ### Settlement
 Replaces the withdrawal parts of the old screen (`withdrawal-history.tsx`, `WithdrawalDialog.tsx`, 478 lines).
 - [ ] `app/dashboard/settlement/page.tsx`: balance available, pending settlement (`use-pending-settlement.ts` exists), settlement history table with the same table-to-cards behaviour as Phase 2.
