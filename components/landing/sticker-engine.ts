@@ -3,21 +3,22 @@ import { stickerAssets, type StickerAsset } from "@/components/landing/sticker-a
 import { markDegraded } from "@/lib/performance-tier"
 
 /**
- * What the engine draws and how big. Defaults reproduce the landing hero; other surfaces
- * (for example the auth pages) pass their own art and sizing instead of a second engine.
+ * What the engine draws. Defaults reproduce the landing hero; other surfaces (for example the auth
+ * pages) pass their own art instead of a second engine. Size is not part of a scene: see STICKER_SIZE.
  */
 export interface StickerScene {
   assets: StickerAsset[]
   /** Copies of the full set to drop. Defaults to 1 below 640px wide and 2 above. */
   copies?: number
-  /** Sticker size as a fraction of the container width, clamped to [minSize, maxSize] px. */
-  sizeRatio?: number
-  minSize?: number
-  maxSize?: number
 }
 
-/** Figma hero: one set of 11, about 187px each on the 1440px frame. */
-export const heroScene: StickerScene = { assets: stickerAssets, copies: 1, sizeRatio: 0.13, maxSize: 200 }
+export const heroScene: StickerScene = { assets: stickerAssets, copies: 1 }
+
+/**
+ * A sticker's longest edge: a share of the window width, not of its container, so a coin is the same
+ * size on every page that shows them. About 130px at 1440px wide and 60px on phones.
+ */
+const STICKER_SIZE = { viewportRatio: 0.09, min: 60, max: 140 }
 
 const STEP = 1000 / 60
 const TAP_MAX_MOVE = 6
@@ -94,8 +95,8 @@ export function loadImages(assets: StickerAsset[] = stickerAssets): Promise<HTML
   )
 }
 
-const stickerBase = (width: number, scene: StickerScene) =>
-  Math.min(scene.maxSize ?? 190, Math.max(scene.minSize ?? 84, width * (scene.sizeRatio ?? 0.12)))
+const stickerBase = () =>
+  Math.min(STICKER_SIZE.max, Math.max(STICKER_SIZE.min, window.innerWidth * STICKER_SIZE.viewportRatio))
 
 function spriteSize(assets: StickerAsset[], index: number, size: number) {
   const { width, height, hit } = assets[index]
@@ -142,7 +143,7 @@ export function startStatic(
   const render = () => {
     const box = container.getBoundingClientRect()
     sizeCanvas(canvas, ctx, box, 1.5)
-    const base = stickerBase(box.width, scene)
+    const base = stickerBase()
     images.forEach((img, i) => {
       const { w, h } = spriteSize(scene.assets, i, base)
       const x = ((i + 0.5) / images.length) * box.width
@@ -204,7 +205,7 @@ export function startPhysics(
   }
 
   const spawn = () => {
-    const base = stickerBase(width, scene)
+    const base = stickerBase()
     const copies = scene.copies ?? (width < 640 ? 1 : 2)
     const count = images.length * copies
     const order = Array.from({ length: count }, (_, i) => i).sort(() => Math.random() - 0.5)
@@ -361,7 +362,7 @@ export function startPhysics(
       if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId)
       canvas.style.cursor = e.pointerType === "mouse" && bodyAt(p) ? "grab" : "default"
     } else if (wasTap && press && !press.hit) {
-      const radius = stickerBase(width, scene) * 3.2
+      const radius = stickerBase() * 3.2
       for (const s of stickers) {
         const dx = s.body.position.x - p.x
         const dy = s.body.position.y - p.y

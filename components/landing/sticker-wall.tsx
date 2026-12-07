@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils"
 
 interface StickerWallProps {
   className?: string
-  /** Art and sizing. Pass a module-level constant so the effect does not restart. */
+  /** The art to drop. Pass a module-level constant so the effect does not restart. */
   scene?: StickerScene
 }
 
