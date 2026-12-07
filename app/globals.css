@@ -72,6 +72,16 @@
   --copy-subtle: #9a9696;
   --hairline: #eeeaea;
 
+  /* Status tokens: text is darker than the Figma oranges and reds so pills keep >= 4.5:1 */
+  --success: #166534;
+  --success-soft: #e8f6ed;
+  --warning: #92400e;
+  --warning-soft: #fbf1e6;
+  --info: #1d4ed8;
+  --info-soft: #e6eefb;
+  --destructive-soft: #fbe9e9;
+  --destructive-text: #b91c1c;
+
   /* Fonts are provided by next/font in app/layout.tsx */
   --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
@@ -126,6 +136,15 @@
   --copy-tertiary: #bfbbbb;
   --copy-subtle: #8a8686;
   --hairline: #232327;
+
+  --success: #6ee7a0;
+  --success-soft: #12261b;
+  --warning: #f5b65c;
+  --warning-soft: #2a1f10;
+  --info: #8fb4ff;
+  --info-soft: #14203a;
+  --destructive-soft: #2e1515;
+  --destructive-text: #ff8a8a;
 }
 
 @theme inline {
@@ -183,6 +202,14 @@
   --color-copy-tertiary: var(--copy-tertiary);
   --color-copy-subtle: var(--copy-subtle);
   --color-hairline: var(--hairline);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-text: var(--destructive-text);
   --font-display: var(--font-heading);
   --font-sans: var(--font-body);
   --font-inter: var(--font-ui);
