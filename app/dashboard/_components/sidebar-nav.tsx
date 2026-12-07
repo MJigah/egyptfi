@@ -1,15 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useSearchParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { PanelLeft } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { NAV_GROUP_LABELS, NAV_ITEMS, isNavItemActive, type NavGroup, type NavItem } from "./nav-items"
 
 function useActiveKey() {
   const pathname = usePathname()
-  const tab = useSearchParams().get("tab")
-  return NAV_ITEMS.find((item) => isNavItemActive(item, pathname, tab))?.key ?? null
+  return NAV_ITEMS.find((item) => isNavItemActive(item, pathname))?.key ?? null
 }
 
 interface NavLinkProps {

@@ -44,13 +44,13 @@ export function ProfileMenu() {
           </DropdownMenuItem>
         )}
         <DropdownMenuItem asChild className="min-h-11">
-          <Link href="/dashboard/legacy?tab=branding">
+          <Link href="/dashboard/settings#branding">
             <Palette className="mr-2 size-4" aria-hidden />
             Branding
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild className="min-h-11">
-          <Link href="/dashboard/legacy?tab=settings">
+          <Link href="/dashboard/settings">
             <Settings className="mr-2 size-4" aria-hidden />
             Setting
           </Link>

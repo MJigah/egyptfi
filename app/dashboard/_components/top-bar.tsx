@@ -20,8 +20,7 @@ const ROUTE_TITLES: Record<string, string> = {
 function pageTitle(pathname: string): string {
   if (ROUTE_TITLES[pathname]) return ROUTE_TITLES[pathname]
   if (/^\/dashboard\/payments\/[^/]+$/.test(pathname)) return "Payment details"
-  const match = NAV_ITEMS.filter((item) => !item.href.includes("?"))
-    .filter((item) => (item.href === "/dashboard" ? pathname === item.href : pathname.startsWith(item.href)))
+  const match = NAV_ITEMS.filter((item) => (item.href === "/dashboard" ? pathname === item.href : pathname.startsWith(item.href)))
     .sort((a, b) => b.href.length - a.href.length)[0]
   return match?.label ?? "Dashboard"
 }
