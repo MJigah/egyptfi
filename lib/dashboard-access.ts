@@ -27,6 +27,19 @@ export function dashboardAccess({
   return connectedWallet ? "wallet-mismatch" : "needs-wallet"
 }
 
+export type WalletLink = "checking" | "connected" | "disconnected" | "mismatch"
+
+/** How the connected wallet relates to the merchant's registered one, whatever the merchant may view. */
+export function walletLink({
+  registeredWallet,
+  connectedWallet,
+  isWalletSettling,
+}: Pick<AccessInput, "registeredWallet" | "connectedWallet" | "isWalletSettling">): WalletLink {
+  if (!registeredWallet || isWalletSettling) return "checking"
+  if (!connectedWallet) return "disconnected"
+  return connectedWallet.toLowerCase() === registeredWallet.toLowerCase() ? "connected" : "mismatch"
+}
+
 interface EmailAddressLike {
   emailAddress: string
   verification?: { status?: string | null } | null

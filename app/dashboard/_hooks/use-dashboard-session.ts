@@ -5,7 +5,13 @@ import { usePathname } from "next/navigation"
 import { useUser } from "@clerk/nextjs"
 import { useAccount } from "@starknet-react/core"
 import { useSession, type MerchantSession } from "@/components/session/session-provider"
-import { dashboardAccess, ownsVerifiedEmail, type DashboardAccess } from "@/lib/dashboard-access"
+import {
+  dashboardAccess,
+  ownsVerifiedEmail,
+  walletLink,
+  type DashboardAccess,
+  type WalletLink,
+} from "@/lib/dashboard-access"
 
 export type { MerchantSession }
 
@@ -14,6 +20,7 @@ export interface DashboardSession {
   merchant: MerchantSession | null
   /** The connected wallet, which an email sign-in may not have. Use `merchant.walletAddress` for balances. */
   walletAddress: string | null
+  wallet: WalletLink
 }
 
 /** The old dashboard is where withdrawals still live, so it keeps asking for the wallet. */
@@ -36,13 +43,17 @@ export function useDashboardSession(): DashboardSession {
     if (!walletSettling) setSettled(true)
   }, [walletSettling])
 
-  const status = dashboardAccess({
+  const walletState = {
     registeredWallet: merchant?.walletAddress ?? null,
     connectedWallet: address ?? null,
     isWalletSettling: !settled || walletSettling,
+  }
+
+  const status = dashboardAccess({
+    ...walletState,
     ownsMerchantEmail: !isLoaded ? null : !!merchant && ownsVerifiedEmail(user?.emailAddresses ?? [], merchant.businessEmail),
     requiresWallet: pathname.startsWith(WALLET_ONLY_PREFIX),
   })
 
-  return { status, merchant, walletAddress: address ?? null }
+  return { status, merchant, walletAddress: address ?? null, wallet: walletLink(walletState) }
 }

@@ -1,4 +1,4 @@
-import { dashboardAccess, ownsVerifiedEmail } from "../dashboard-access"
+import { dashboardAccess, ownsVerifiedEmail, walletLink } from "../dashboard-access"
 
 const base = {
   registeredWallet: "0xabc",
@@ -30,6 +30,24 @@ describe("dashboardAccess", () => {
     expect(dashboardAccess({ ...base, registeredWallet: null })).toBe("checking")
     expect(dashboardAccess({ ...base, isWalletSettling: true })).toBe("checking")
     expect(dashboardAccess({ ...base, ownsMerchantEmail: null })).toBe("checking")
+  })
+})
+
+describe("walletLink", () => {
+  const wallet = { registeredWallet: "0xabc", connectedWallet: null, isWalletSettling: false }
+
+  it("asks for a wallet when none is connected", () => {
+    expect(walletLink(wallet)).toBe("disconnected")
+  })
+
+  it("tells the registered wallet from any other, ignoring case", () => {
+    expect(walletLink({ ...wallet, connectedWallet: "0xABC" })).toBe("connected")
+    expect(walletLink({ ...wallet, connectedWallet: "0xdef" })).toBe("mismatch")
+  })
+
+  it("waits while the merchant or the wallet is still loading", () => {
+    expect(walletLink({ ...wallet, registeredWallet: null })).toBe("checking")
+    expect(walletLink({ ...wallet, isWalletSettling: true })).toBe("checking")
   })
 })
 

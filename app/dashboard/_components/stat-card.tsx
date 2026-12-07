@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react"
+import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
@@ -12,6 +13,8 @@ interface StatCardProps {
   /** Shown instead of the figure when the data failed to load. */
   error?: string | null
   onRetry?: () => void
+  /** Shown instead of the figure when the user has to do something before there is one. */
+  prompt?: { message: string; actionLabel: string; onAction: () => void }
   className?: string
 }
 
@@ -24,6 +27,7 @@ export function StatCard({
   isLoading,
   error,
   onRetry,
+  prompt,
   className,
 }: StatCardProps) {
   return (
@@ -43,6 +47,13 @@ export function StatCard({
           <span className="sr-only">Loading {label}</span>
           <Skeleton className="h-9 w-32" />
           <Skeleton className="h-4 w-24" />
+        </div>
+      ) : prompt ? (
+        <div className="space-y-3">
+          <p className="text-xs text-muted-foreground md:text-sm">{prompt.message}</p>
+          <Button className="min-h-11 w-full rounded-full px-2 md:w-auto md:px-5" onClick={prompt.onAction}>
+            {prompt.actionLabel}
+          </Button>
         </div>
       ) : error ? (
         <div className="space-y-2" role="alert">

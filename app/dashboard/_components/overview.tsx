@@ -16,9 +16,24 @@ import { VerificationBanner } from "./tier-banner"
 const money = (value: number) => formatUsd(value)
 
 export function Overview() {
-  const { balance, kyc } = useDashboard()
+  const { session, balance, kyc, setWalletModalOpen } = useDashboard()
   const invoices = useInvoices()
   const pending = usePendingSettlement()
+  const openWalletModal = () => setWalletModalOpen(true)
+  const walletPrompt = {
+    disconnected: {
+      message: "Connect your wallet to see your balance.",
+      actionLabel: "Connect wallet",
+      onAction: openWalletModal,
+    },
+    mismatch: {
+      message: "This wallet isn't the one registered to your account.",
+      actionLabel: "Switch wallet",
+      onAction: openWalletModal,
+    },
+    checking: undefined,
+    connected: undefined,
+  }[session.wallet]
 
   return (
     <div className="space-y-6">
@@ -27,7 +42,8 @@ export function Overview() {
           <StatCard
             label="Available balance"
             icon={Wallet}
-            isLoading={balance.isLoading && balance.usdc === null}
+            isLoading={session.wallet === "checking" || (balance.isLoading && balance.usdc === null)}
+            prompt={walletPrompt}
             error={balance.error}
             onRetry={() => void balance.refetch()}
             value={<AnimatedNumber value={balance.usdc ?? 0} format={money} />}
