@@ -16,11 +16,11 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh bg-background">
-      <div className="mx-auto flex w-full max-w-[1440px] gap-5 px-4 py-4 md:px-5 md:py-6">
+      <div className="flex w-full">
         <SidebarNav collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
         <div className="min-w-0 flex-1">
           <TopBar />
-          <main id="main" className="pt-2 md:pt-4">
+          <main id="main" className="px-4 py-4 md:px-5 md:py-6">
             <SessionGate
               session={session}
               onConnectWallet={() => setWalletModalOpen(true)}

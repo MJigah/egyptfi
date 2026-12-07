@@ -32,7 +32,7 @@ export function TopBar() {
   const title = pathname.startsWith("/dashboard/legacy") ? null : pageTitle(pathname)
 
   return (
-    <header className="flex min-h-20 items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 flex min-h-20 items-center justify-between gap-4 bg-background shadow-bar px-4 md:px-5">
       <div className="flex items-center gap-2 md:hidden">
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>

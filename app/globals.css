@@ -71,6 +71,7 @@
   --copy-tertiary: #666565;
   --copy-subtle: #9a9696;
   --hairline: #eeeaea;
+  --bar-shadow: 0 3px 8px -4px rgb(0 0 0 / 0.18);
 
   /* Status tokens: text is darker than the Figma oranges and reds so pills keep >= 4.5:1 */
   --success: #166534;
@@ -136,6 +137,7 @@
   --copy-tertiary: #bfbbbb;
   --copy-subtle: #8a8686;
   --hairline: #232327;
+  --bar-shadow: 0 3px 8px -4px rgb(0 0 0 / 0.7);
 
   --success: #6ee7a0;
   --success-soft: #12261b;
@@ -214,6 +216,7 @@
   --font-sans: var(--font-body);
   --font-inter: var(--font-ui);
   --shadow-layer: 0 -6px 16px -8px rgb(0 0 0 / 0.18);
+  --shadow-bar: var(--bar-shadow);
   --animate-marquee: marquee 40s linear infinite;
   --animate-float: float var(--float-duration, 2.8s) var(--float-delay, 0s) infinite;
 

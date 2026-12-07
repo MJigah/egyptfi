@@ -54,7 +54,7 @@ export function SidebarNav({ collapsed, onToggle }: SidebarNavProps) {
   return (
     <aside
       className={cn(
-        "hidden shrink-0 flex-col bg-muted py-8 md:sticky md:top-6 md:flex md:h-[calc(100dvh-3rem)] md:self-start md:overflow-y-auto",
+        "hidden shrink-0 flex-col bg-muted pt-4.5 pb-8 md:sticky md:top-0 md:flex md:h-dvh md:self-start md:overflow-y-auto",
         collapsed ? "w-20 px-2" : "w-66 px-5",
       )}
     >
