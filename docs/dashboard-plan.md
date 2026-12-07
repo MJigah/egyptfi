@@ -38,20 +38,8 @@ Status legend: `[x]` done, `[ ]` to do, **(ask)** needs your OK before I start, 
 - **Local database.** `egyptfi` was created from `database/egyptfi_db.sql` (schema only) plus `add_btc_preference.sql`, `add_clerk_user_id.sql` and `add_kyc_fields.sql`. It is **currently empty** (cleared on request), so login answers "No merchant found" until a merchant is registered or data is loaded.
 - **Landing page, toasts, error boundaries, motion provider** (see `BACKLOG.md`).
 
-### Placeholders in the new shell today
-| Nav item | Opens now | Notes |
-|---|---|---|
-| Overview | real page (`app/dashboard/page.tsx`) | Treasury card shows $0.00 on purpose |
-| Payment | `/dashboard/legacy?tab=payments` | old 2,384-line screen |
-| Settlement | `/dashboard/legacy?tab=settlement` | maps to the payments tab (no settlement tab exists) |
-| Treasury | `/dashboard/legacy?tab=yields` | hardcoded mock strategies |
-| Analytics | `/dashboard/analytics` | empty-state placeholder |
-| Integration | `/dashboard/legacy?tab=developer` | `ApiKeysDisplay` (757 lines) |
-| Verification | `/dashboard/legacy?tab=verification` | maps to payments tab and opens the KYC dialog |
-| Notification | `/dashboard/notifications` | empty-state placeholder (mobile-only nav item) |
-| Setting | `/dashboard/legacy?tab=settings` | branding and settings tabs of the old screen |
-
-Each phase below swaps its `href` in `app/dashboard/_components/nav-items.ts` to the real route. **Phase 5 deletes `app/dashboard/legacy/`.**
+### Where each nav item goes (updated 2026-12-07)
+Every item opens a real route. Treasury and Notification are still honest "not available yet" states. The old screen (`/dashboard/legacy`) is linked from one place only, "Withdraw on the old dashboard" on Settings, because withdrawal has no home in the new design. **Do not delete `legacy/` until it does.**
 
 ---
 
@@ -249,8 +237,8 @@ Slices, each its own commit group, in this order:
 - Manage / withdraw of an allocation is drawn as a button only; its screen and rules (the notice period) are not designed.
 **Compliance flags to confirm before launch:** the design's copy ("Returns are not guaranteed", liquidity notice periods, eligibility reviews) reads as a regulated investment-style product; get the wording and the eligibility rules approved by whoever owns compliance, and keep the disclosures server-supplied and versioned so the screen never shows terms the server did not agree to.
 
-### Analytics, Notifications, Treasury, Integration, Verification, Settings: still not built
-Analytics has **no Figma frame** and its numbers cannot be summed across currencies (see the currency finding in section 9); Notifications has no frame and no endpoint; Integration and Verification are built; Treasury has its design and backend contract recorded and stays a placeholder; Settings and Branding have no frame. Nothing was guessed for any of them.
+### Still not built
+Treasury (waits for the backend contract above), Notifications (no frame, no endpoint), Settlement details and the Figma version of Payment details (frames not captured; the Figma call limit was still in force on the last try).
 
 ### Settlement status (2026-12-07)
 **Built from the Figma frame (`1454:3748`, snapshot in `docs/figma/`):** `/dashboard/settlement` is a read-only **settlement history**: search plus a table of Payment ref, Gross, Fee, Net settled, Status, Created, stacked rows below `md`, skeleton, empty, no-match, error and success states. **The design has no withdraw action and no balance cards on this screen.** Withdrawal is therefore **not part of the new Settlement screen**; it still lives in the legacy dashboard, and the Figma file shows no new home for it. Decide where withdraw belongs before Phase 3's withdraw items are built.
@@ -311,6 +299,18 @@ Replaces the KYC dialog in the old screen and aligns with `app/kyc/page.tsx` (50
 
 ## 7. Phase 5: Branding, Settings and legacy removal  (nav: Setting)
 
+### Phase 5 status (2026-12-07)
+**Built without a Figma frame**, from the patterns of the other new screens: `/dashboard/settings` has Business (name, phone, default currency; email read-only), Logo (upload, replace, remove; PNG, JPG, WebP up to 5 MB), Webhook (https only, empty removes it) and Payout wallet (read-only with copy). Saves go through `PUT /api/merchants/profile` and `/api/merchants/upload-logo`, then update the stored sign-in so the shell shows the change. Checked on a temporary page in headless Chrome with a stubbed route (1280, 360 dark, invalid webhook blocked, save body and stored name); **not run against the real routes**.
+**Deliberately left out:** values are read from the stored sign-in, never from the profile GET (see below), so a change made on another device appears after the next sign-in; wallet change (the route is unsafe); Bitcoin flow preference (no safe way to read the current choice); optimistic update (a pending button instead); an in-app "leave with unsaved changes" prompt (only reload and tab close warn).
+**Not done:** legacy deletion (blocked on withdraw, and needs your OK).
+
+### Security findings in the Settings routes (backend, **fix before launch**; from reading the code, not run)
+All four authenticate with the **public** API key, which is meant to sit in client code.
+1. `GET /api/merchants/profile` returns the encrypted wallet private key, the stored PIN value and the Clerk user id.
+2. `POST /api/merchants/update-wallet` updates whichever `merchantId` the body names, not the caller's: any merchant's key can overwrite another merchant's wallet address, PIN and key material.
+3. `/api/merchants/upload-logo` trusts the browser-sent MIME type and keeps the file's extension, so an HTML or SVG file can be written under `public/`.
+4. `PUT /api/merchants/profile` logs the API key.
+
 ### Branding
 Replaces the branding tab (legacy lines about 1866 to 2086).
 - [ ] `app/dashboard/settings/branding/page.tsx` (or a section of one settings page; follow Figma): business name, logo, default currency.
@@ -340,7 +340,9 @@ Replaces the settings tab (legacy lines from about 2086).
 
 ## 8. Phase 6 (proposed, not in the original phase list): Analytics and Notifications
 
-These two nav items are empty-state placeholders today. They were not assigned to a phase, so this is my suggestion; tell me if they should be deferred.
+### Phase 6 status (2026-12-07)
+**Analytics built** from the payment list only (no reporting endpoint, no Figma frame): payments created, settled (with share), awaiting; totals per currency, never added together; counts per month. Tables instead of charts. Logic and tests: `lib/analytics.ts`. Checked in headless Chrome with sample rows (1280, 360 dark).
+**Notifications not built:** it needs your decision below (derive from payments, or a new endpoint).
 
 ### Analytics
 - [ ] `app/dashboard/analytics/page.tsx`: volume over time, payment count, conversion (created vs paid), settlement trend, by-currency breakdown.
