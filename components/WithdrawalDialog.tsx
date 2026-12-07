@@ -259,7 +259,6 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
   };
 
   const handleWithdraw = async () => {
-    console.log("tumi");
     // if (kycStatus !== "verified") {
     //   toast({
     //     title: "KYC Required",
@@ -280,7 +279,6 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
       });
       return;
     }
-    console.log(amountNum);
 
     if (!withdrawPin) {
       toast({
@@ -290,7 +288,6 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
       });
       return;
     }
-    console.log(withdrawPin);
     if (!isValidStarknetAddress(customSettlementAddress)) {
       toast({
         title: "Invalid wallet address",
@@ -299,18 +296,12 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
       });
       return;
     }
-    console.log(customSettlementAddress);
     setIsWithdrawing(true);
     try {
       const bearerToken = await getToken();
-      console.log("bearertoken", bearerToken);
       if (!bearerToken) {
         throw new Error("No bearer token found");
       }
-      console.log("tumi");
-      console.log("user", user?.id);
-      console.log("external ID", user?.externalId);
-      console.log("bearer token", bearerToken);
       // Fetch wallet if not loaded
       let wallet = senderWallet;
       if (!wallet) {
@@ -320,7 +311,6 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
         });
       }
 
-      console.log("wallet", wallet);
       const result = await transferAsync({
         params: {
           encryptKey: withdrawPin,
@@ -333,7 +323,6 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
         },
         bearerToken,
       });
-      console.log(result);
 
       // await WithdrawalService.createWithdrawal({
       //   merchantWallet: merchantwallet,
@@ -349,7 +338,6 @@ const WithdrawalDialog: React.FC<WithdrawalDialogProps> = ({
 
       await refetchMerchantInfo();
     } catch (error) {
-      console.error("Withdrawal failed:", error);
       toast({
         title: "Withdrawal failed",
         description:
