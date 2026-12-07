@@ -4,7 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Menu } from "lucide-react"
-import { SignedIn, SignedOut } from "@clerk/nextjs"
+import { SessionSignedIn, SessionSignedOut } from "@/components/session/session-provider"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { AccountMenu } from "@/components/landing/account-menu"
@@ -70,7 +70,7 @@ export function LandingNav({ onGetStarted, onLogin, onScrollToSection }: Landing
       </nav>
 
       <div className="flex items-center gap-3">
-        <SignedOut>
+        <SessionSignedOut>
           <Button
             variant="ghost"
             onClick={onLogin}
@@ -83,12 +83,12 @@ export function LandingNav({ onGetStarted, onLogin, onScrollToSection }: Landing
               Get Started
             </CtaButton>
           </div>
-        </SignedOut>
-        <SignedIn>
+        </SessionSignedOut>
+        <SessionSignedIn>
           <div className="hidden md:block">
             <AccountMenu className={ctaCompactClass} />
           </div>
-        </SignedIn>
+        </SessionSignedIn>
 
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
@@ -122,7 +122,7 @@ export function LandingNav({ onGetStarted, onLogin, onScrollToSection }: Landing
               ))}
             </div>
             <div className="mt-6 flex flex-col gap-3 px-3">
-              <SignedOut>
+              <SessionSignedOut>
                 <Button
                   variant="outline"
                   className="h-12 rounded-full"
@@ -142,14 +142,14 @@ export function LandingNav({ onGetStarted, onLogin, onScrollToSection }: Landing
                 >
                   Get Started
                 </Button>
-              </SignedOut>
-              <SignedIn>
+              </SessionSignedOut>
+              <SessionSignedIn>
                 <Button asChild className="h-12 rounded-full">
                   <Link href="/dashboard" onClick={() => setMenuOpen(false)}>
                     Dashboard
                   </Link>
                 </Button>
-              </SignedIn>
+              </SessionSignedIn>
             </div>
           </SheetContent>
         </Sheet>

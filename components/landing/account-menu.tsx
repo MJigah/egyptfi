@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { LayoutDashboard, User, LogOut, UserCog } from "lucide-react"
-import { useClerk, useUser } from "@clerk/nextjs"
+import { useClerk } from "@clerk/nextjs"
+import { useSession } from "@/components/session/session-provider"
 import { CtaButton } from "@/components/landing/cta-button"
 import {
   DropdownMenu,
@@ -19,9 +20,9 @@ interface AccountMenuProps {
 
 /** Signed-in nav control: the Dashboard button opens a menu with the dashboard, account settings and sign out. */
 export function AccountMenu({ className }: AccountMenuProps) {
-  const { signOut, openUserProfile } = useClerk()
-  const { user } = useUser()
-  const email = user?.primaryEmailAddress?.emailAddress
+  const { openUserProfile } = useClerk()
+  const { merchant, signOut } = useSession()
+  const email = merchant?.businessEmail
 
   return (
     <DropdownMenu>
@@ -51,7 +52,7 @@ export function AccountMenu({ className }: AccountMenuProps) {
           Manage account
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="min-h-11 cursor-pointer gap-3" onSelect={() => signOut({ redirectUrl: "/" })}>
+        <DropdownMenuItem className="min-h-11 cursor-pointer gap-3" onSelect={() => void signOut()}>
           <LogOut aria-hidden className="size-4" />
           Sign out
         </DropdownMenuItem>

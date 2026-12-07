@@ -3,6 +3,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 import { NetworkStatusProvider } from "@/components/NetworkStatusProvider";
+import { AuthGate } from "@/components/session/auth-gate";
+import { SessionProvider } from "@/components/session/session-provider";
 import { ChipiProvider } from "@chipi-stack/nextjs";
 import { ClerkProvider } from '@clerk/nextjs'
 import { Inter, Manrope, Open_Sans } from "next/font/google";
@@ -45,7 +47,9 @@ export default function RootLayout({
           <Providers>
          
               <ChipiProvider>
-                {children}
+                <SessionProvider>
+                  <AuthGate>{children}</AuthGate>
+                </SessionProvider>
                 <Toaster position="top-right" closeButton />
               </ChipiProvider>
             
