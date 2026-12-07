@@ -372,7 +372,8 @@ Grouped so they can be picked up between phases. Items marked **ask** need your 
 - [ ] **Mixed currencies reach the contract unconverted? (backend, check).** The initiate route accepts any `local_currency` (the old screen offered NGN, EUR, GBP, GHS, KES) and passes the amount to `create_payment` scaled to 6 decimals with no exchange step visible in the route, so a ₦101.08 invoice may be recorded on-chain as 101.08 USDC. I only read the route; confirm how the hosted payment page converts before trusting multi-currency totals. This is also why Analytics volume cannot be summed across invoices: it needs per-currency totals.
 - [ ] **Initiate route backend issues:** invoice row is inserted before the on-chain call (an encoding failure leaves an orphan pending invoice); description and reference limited to 31 ASCII characters by short-string encoding; 0.5% fee code comment says 1.08%; 500 responses include `Error: ...` text; it logs the API key header and amounts with `console.log`.
 - [ ] **Invoices GET** returns the webhook as `hostedUrl`, omits `tx_hash` for the seeded data, and has no pagination or per-payment endpoint.
-- [ ] **`components/WithdrawalDialog.tsx` logs the withdrawal PIN and the Clerk bearer token to the browser console.** Remove those lines.
+- [x] `components/WithdrawalDialog.tsx` no longer logs the PIN, bearer token or wallet record.
+- [ ] **Sign-up logs secrets to the browser console:** `createWalletWithMerchantUpdate` in `lib/wallet-auth-integration.ts` (run by `signup-modal.tsx`) prints the plain PIN or encryption key, the Clerk token and the API key. `services/merchantRegistrationService.ts` also prints new secret keys.
 - [ ] Roughly 247 `console.*` calls in client code; remove as files are touched. The sign-in modal still has `catch (err: any)` and a `console.error`.
 
 ### Foundations (P2)
