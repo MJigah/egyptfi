@@ -25,3 +25,13 @@ export function saveMerchantLogin(merchant: LoginMerchant): void {
   if (mainnet) AuthManager.setApiKeys("mainnet", { publicKey: mainnet.public_key })
   AuthManager.setCurrentEnvironment("testnet")
 }
+
+type StoredMerchant = NonNullable<ReturnType<typeof AuthManager.getMerchantInfo>>
+
+/** Saves changed profile fields and tells the session, which listens for storage changes, to re-read them. */
+export function updateStoredMerchant(changes: Partial<StoredMerchant>): void {
+  const current = AuthManager.getMerchantInfo()
+  if (!current) return
+  AuthManager.setMerchantInfo({ ...current, ...changes })
+  window.dispatchEvent(new Event("storage"))
+}
