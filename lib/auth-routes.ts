@@ -19,3 +19,17 @@ function matchesPrefix(pathname: string, prefixes: string[]): boolean {
 export function isGatedPath(pathname: string | null | undefined): boolean {
   return !!pathname && matchesPrefix(pathname, GATED_PREFIXES)
 }
+
+/**
+ * Whether to send a visitor on to finish signing in instead of showing "Sign in to continue": they are on
+ * a gated route with an email, Apple or Google session but no merchant session yet. Not when a merchant
+ * session disappeared while they were there, which means they signed out (possibly in another tab).
+ */
+export function shouldFinishSignIn(visit: {
+  pathname: string | null | undefined
+  clerkSignedIn: boolean
+  hasMerchant: boolean
+  hadMerchant: boolean
+}): boolean {
+  return isGatedPath(visit.pathname) && visit.clerkSignedIn && !visit.hasMerchant && !visit.hadMerchant
+}

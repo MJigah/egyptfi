@@ -14,7 +14,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { useAuth, useClerk } from "@clerk/nextjs"
 import { useDisconnect } from "@starknet-react/core"
 import { AuthManager } from "@/lib/auth-utils"
-import { SIGN_IN_ROUTE, isGatedPath } from "@/lib/auth-routes"
+import { SIGN_IN_ROUTE, WALLET_LOGIN_ROUTE, isGatedPath, shouldFinishSignIn } from "@/lib/auth-routes"
 
 export type MerchantSession = NonNullable<ReturnType<typeof AuthManager.getMerchantInfo>>
 
@@ -45,10 +45,10 @@ function readStoredMerchant(): MerchantSession | null {
 
 /**
  * One source of truth for who is signed in, shared by every page. Identity is the merchant session
- * (written by wallet login) verified against the server on gated routes. A Clerk session without a
- * merchant session is stale, so it is ended silently when a gated route is opened without one. Public pages
- * and the sign-in flow leave it alone: the sign-in dialog holds a Clerk session for a moment before the
- * merchant session is saved, and ending it there would cancel that sign-in.
+ * (written at sign-in) verified against the server on gated routes. Opening a gated route with a Clerk
+ * session but no merchant session sends the visitor to the step that creates one, which either opens the
+ * dashboard or says why it cannot. The Clerk session is only ended when the visitor asks to sign in again
+ * or sign out.
  */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const router = useRouter()
@@ -63,6 +63,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [merchant, setMerchant] = useState<MerchantSession | null>(null)
   const [verification, setVerification] = useState<Verification>("unknown")
   const [attempt, setAttempt] = useState(0)
+  const [hadMerchant, setHadMerchant] = useState(false)
   const clerkSignOut = useRef<Promise<void> | null>(null)
 
   const refreshStored = useCallback(() => {
@@ -115,15 +116,28 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [clerk])
 
   useEffect(() => {
-    if (!hydrated || !isLoaded || !isSignedIn || !gated) return
-    if (merchant) return
-    void endClerkSession()
-  }, [hydrated, isLoaded, isSignedIn, gated, merchant, endClerkSession])
+    if (!hydrated) return
+    if (merchant) setHadMerchant(true)
+    else if (!gated) setHadMerchant(false)
+  }, [hydrated, merchant, gated])
+
+  const finishingSignIn =
+    hydrated &&
+    shouldFinishSignIn({
+      pathname,
+      clerkSignedIn: isLoaded && !!isSignedIn,
+      hasMerchant: !!merchant,
+      hadMerchant,
+    })
+
+  useEffect(() => {
+    if (finishingSignIn) router.replace(WALLET_LOGIN_ROUTE)
+  }, [finishingSignIn, router])
 
   const status: SessionStatus = !hydrated
     ? "checking"
     : !merchant
-      ? gated && !isLoaded
+      ? gated && (!isLoaded || finishingSignIn)
         ? "checking"
         : "signed-out"
       : !gated || verification === "valid"

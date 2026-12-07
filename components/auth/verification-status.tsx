@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { AuthHeading } from "@/components/auth/auth-heading"
+import { AUTH_REDIRECT } from "@/lib/auth-routes"
 import { spring } from "@/lib/motion"
 
 /**
@@ -39,7 +40,10 @@ export function VerifyingView() {
   )
 }
 
-/** "You're set!" screen. The page redirects to the dashboard shortly; the link is the manual way. */
+/**
+ * "You're set!" screen. The page moves on shortly; the link is the manual way. Both go to the step that
+ * creates the merchant session, which then opens the dashboard. Linking straight there skips it.
+ */
 export function SuccessView() {
   return (
     <div role="status" className="mx-auto flex w-full max-w-[414px] flex-col items-center gap-[60px]">
@@ -52,7 +56,7 @@ export function SuccessView() {
         <Image src="/auth/icons/check.svg" alt="" width={126} height={126} aria-hidden />
       </motion.div>
       <Link
-        href="/dashboard"
+        href={AUTH_REDIRECT}
         className="-mt-6 inline-flex min-h-11 items-center rounded-full px-4 font-sans text-lg text-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20"
       >
         Go to dashboard
