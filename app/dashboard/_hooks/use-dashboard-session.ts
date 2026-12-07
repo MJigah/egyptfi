@@ -1,44 +1,48 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
+import { useUser } from "@clerk/nextjs"
 import { useAccount } from "@starknet-react/core"
 import { useSession, type MerchantSession } from "@/components/session/session-provider"
+import { dashboardAccess, ownsVerifiedEmail, type DashboardAccess } from "@/lib/dashboard-access"
 
 export type { MerchantSession }
 
-export type SessionStatus = "checking" | "ready" | "needs-wallet" | "wallet-mismatch"
-
 export interface DashboardSession {
-  status: SessionStatus
+  status: DashboardAccess
   merchant: MerchantSession | null
+  /** The connected wallet, which an email sign-in may not have. Use `merchant.walletAddress` for balances. */
   walletAddress: string | null
-  retry: () => void
 }
 
+/** The old dashboard is where withdrawals still live, so it keeps asking for the wallet. */
+const WALLET_ONLY_PREFIX = "/dashboard/legacy"
+
 /**
- * Wallet check for the dashboard. Who the merchant is, and whether their session is valid, is the
+ * Access check for the dashboard. Who the merchant is, and whether their session is valid, is the
  * app-wide gate's job (components/session); by the time this runs a verified merchant exists.
  */
 export function useDashboardSession(): DashboardSession {
   const { merchant } = useSession()
+  const pathname = usePathname()
+  const { isLoaded, user } = useUser()
   const { address, status: walletStatus } = useAccount()
-  const [attempt, setAttempt] = useState(0)
   const [settled, setSettled] = useState(false)
 
   const walletSettling = walletStatus === "connecting" || walletStatus === "reconnecting"
 
   useEffect(() => {
     if (!walletSettling) setSettled(true)
-  }, [walletSettling, attempt])
+  }, [walletSettling])
 
-  const retry = useCallback(() => setAttempt((n) => n + 1), [])
+  const status = dashboardAccess({
+    registeredWallet: merchant?.walletAddress ?? null,
+    connectedWallet: address ?? null,
+    isWalletSettling: !settled || walletSettling,
+    ownsMerchantEmail: !isLoaded ? null : !!merchant && ownsVerifiedEmail(user?.emailAddresses ?? [], merchant.businessEmail),
+    requiresWallet: pathname.startsWith(WALLET_ONLY_PREFIX),
+  })
 
-  let status: SessionStatus = "checking"
-  if (merchant && settled && !walletSettling) {
-    if (!address) status = "needs-wallet"
-    else if (merchant.walletAddress.toLowerCase() !== address.toLowerCase()) status = "wallet-mismatch"
-    else status = "ready"
-  }
-
-  return { status, merchant, walletAddress: address ?? null, retry }
+  return { status, merchant, walletAddress: address ?? null }
 }

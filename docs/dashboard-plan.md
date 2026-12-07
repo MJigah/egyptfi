@@ -41,6 +41,8 @@ Status legend: `[x]` done, `[ ]` to do, **(ask)** needs your OK before I start, 
 ### Where each nav item goes (updated 2026-12-07)
 Every item opens a real route. Treasury and Notification are still honest "not available yet" states. The old screen (`/dashboard/legacy`) is linked from one place only, "Withdraw on the old dashboard" on Settings, because withdrawal has no home in the new design. **Do not delete `legacy/` until it does.**
 
+**Access (2026-12-07, your decision):** signing in with the merchant's verified email is enough for the new screens, including their non-money actions (create a payment link, rotate API keys, edit settings). `/dashboard/legacy`, where withdrawals live, still needs the merchant wallet, and so do sign-ins without that email. Logic and tests: `lib/dashboard-access.ts`. This is a screen-level rule; the API still authenticates with the public key.
+
 ---
 
 ## 2. Rules every phase follows
@@ -370,6 +372,7 @@ Grouped so they can be picked up between phases. Items marked **ask** need your 
 - [ ] **Mixed currencies reach the contract unconverted? (backend, check).** The initiate route accepts any `local_currency` (the old screen offered NGN, EUR, GBP, GHS, KES) and passes the amount to `create_payment` scaled to 6 decimals with no exchange step visible in the route, so a ₦101.08 invoice may be recorded on-chain as 101.08 USDC. I only read the route; confirm how the hosted payment page converts before trusting multi-currency totals. This is also why Analytics volume cannot be summed across invoices: it needs per-currency totals.
 - [ ] **Initiate route backend issues:** invoice row is inserted before the on-chain call (an encoding failure leaves an orphan pending invoice); description and reference limited to 31 ASCII characters by short-string encoding; 0.5% fee code comment says 1.08%; 500 responses include `Error: ...` text; it logs the API key header and amounts with `console.log`.
 - [ ] **Invoices GET** returns the webhook as `hostedUrl`, omits `tx_hash` for the seeded data, and has no pagination or per-payment endpoint.
+- [ ] **`components/WithdrawalDialog.tsx` logs the withdrawal PIN and the Clerk bearer token to the browser console.** Remove those lines.
 - [ ] Roughly 247 `console.*` calls in client code; remove as files are touched. The sign-in modal still has `catch (err: any)` and a `console.error`.
 
 ### Foundations (P2)

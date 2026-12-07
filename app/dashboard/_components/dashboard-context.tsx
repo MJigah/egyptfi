@@ -23,7 +23,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   const { signOut } = useSession()
   const session = useDashboardSession()
   const ready = session.status === "ready"
-  const balance = useMerchantBalance(ready ? session.walletAddress : null)
+  const balance = useMerchantBalance(ready ? (session.merchant?.walletAddress ?? null) : null)
   const kyc = useKycStatus(ready)
   const [isWalletModalOpen, setWalletModalOpen] = useState(false)
   const [isAccountModalOpen, setAccountModalOpen] = useState(false)

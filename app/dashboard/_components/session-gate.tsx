@@ -38,8 +38,8 @@ function GateMessage({
 }
 
 /**
- * Wallet gate for the dashboard. Sign-in and session validity are handled by the app-wide
- * AuthGate; this only makes sure the right wallet is connected before balances are shown.
+ * Wallet gate for the dashboard. Sign-in and session validity are handled by the app-wide AuthGate. An
+ * email sign-in passes this to view; a wallet sign-in, and any screen that moves money, needs the wallet.
  */
 export function SessionGate({ session, onConnectWallet, onSignOut, children }: SessionGateProps) {
   const { status, merchant, walletAddress } = session
