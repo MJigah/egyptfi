@@ -64,3 +64,6 @@ contract/target/
 
 # macOS
 .DS_Store
+
+# local docs (the /docs route in app/docs stays tracked)
+/docs/
